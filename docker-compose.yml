@@ -2,7 +2,7 @@ version: '3.8'
 
 services:
   whatsapp-hbys-bot:
-    build: /DATA/AppData/Sedat_Py/wp-hbys
+    build: .
     container_name: whatsapp_hbys_bot
     restart: unless-stopped
     network_mode: "host"
