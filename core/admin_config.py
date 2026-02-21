@@ -11,10 +11,20 @@ logger = logging.getLogger("AdminConfig")
 CONFIG_FILE = os.getenv("CONFIG_FILE", "/data/config.json")
 
 
+def _safe_url(value: str, default: str = "") -> str:
+    """Return value only if it looks like a real URL, otherwise return default"""
+    if not value:
+        return default
+    # If it doesn't start with http/https it's probably an unexpanded env var name
+    if not value.startswith(("http://", "https://")):
+        return default
+    return value
+
+
 def _env_defaults() -> dict:
     """Load defaults from environment variables"""
     return {
-        "evolution_api_url": os.getenv("EVOLUTION_API_URL", "http://localhost:8080"),
+        "evolution_api_url": _safe_url(os.getenv("EVOLUTION_API_URL", ""), ""),
         "evolution_api_key": os.getenv("EVOLUTION_API_KEY", ""),
         "evolution_instance_name": os.getenv("EVOLUTION_INSTANCE_NAME", "default"),
         "db_server": os.getenv("DB_SERVER", "localhost"),
