@@ -193,6 +193,8 @@ class CommandProcessor:
             param = args[0].lower()
             if param in ["dun", "dün", "yesterday"]:
                 start_date = end_date = datetime.now() - timedelta(days=1)
+            elif param in ["yarin", "yarın", "tomorrow"]:
+                start_date = end_date = datetime.now() + timedelta(days=1)
             elif param in ["hafta", "buhafta", "week"]:
                 start_date = datetime.now() - timedelta(days=datetime.now().weekday())
             elif param in ["ay", "buay", "month"]:
@@ -245,6 +247,8 @@ class CommandProcessor:
             else:
                 help_msg += f"👉 `{config['keywords'][0]}` (Bugün)\n"
                 help_msg += f"👉 `{config['keywords'][0]} dün` (Dün)\n"
+                if any(k in config["keywords"] for k in ["!randevu", "!randevular"]):
+                    help_msg += f"👉 `{config['keywords'][0]} yarın` (Yarın)\n"
                 help_msg += f"👉 `{config['keywords'][0]} hafta` (Bu Haftanın Başı - Bugün)\n"
                 help_msg += f"👉 `{config['keywords'][0]} ay` (Bu Ayın Başı - Bugün)\n"
                 help_msg += f"👉 `{config['keywords'][0]} YYYY-MM-DD` (Belirli tarih)\n"
@@ -276,6 +280,16 @@ class CommandProcessor:
                     "CAST(GETDATE() AS DATE)",
                     "DATEADD(day, -1, CAST(GETDATE() AS DATE))"
                 )
+            elif param in ["yarin", "yarın", "tomorrow"]:
+                # Restricted to randevu commands only
+                if any(k in config["keywords"] for k in ["!randevu", "!randevular"]):
+                    start_date = datetime.now() + __import__("datetime").timedelta(days=1)
+                    end_date = start_date
+                    
+                    query = query.replace(
+                        "CAST(GETDATE() AS DATE)",
+                        "DATEADD(day, 1, CAST(GETDATE() AS DATE))"
+                    )
             elif param in ["hafta", "buhafta", "week"]:
                 start_date = datetime.now() - __import__("datetime").timedelta(days=datetime.now().weekday())
                 end_date = datetime.now()
@@ -324,24 +338,36 @@ class CommandProcessor:
                         )
                 except ValueError:
                     pass  # Use default query (today)
-                    
+
+        # Restriction: Only !randevu can query future dates
+        is_randevu = any(k in config["keywords"] for k in ["!randevu", "!randevular", "!appointment"])
+        today = datetime.now()
+        
+        if not is_randevu:
+            if start_date > today:
+                start_date = today
+            if end_date > today:
+                end_date = today
+
         # Apply standard variable replacements to support {START_DATE} format queries
-        start_str = start_date.strftime("%Y-%m-%d 00:00:00")
-        end_str = end_date.strftime("%Y-%m-%d 23:59:59")
-        query = query.replace("{START_DATE}", start_str)
-        query = query.replace("{END_DATE}", end_str)
+        query = query.replace("{START_DATE}", start_date.strftime("%Y-%m-%d 00:00:00"))
+        query = query.replace("{END_DATE}", end_date.strftime("%Y-%m-%d 23:59:59"))
         
         try:
             results = db.execute_query(query)
             
             if not results:
-                return f"Sonuc bulunamadi.\nKomut: {config['keywords'][0]}"
+                # Custom "no data" message showing the date
+                date_str = start_date.strftime("%d.%m.%Y")
+                if start_date.date() != end_date.date():
+                    date_str = f"{date_str} - {end_date.strftime('%d.%m.%Y')}"
+                return f"📌 {date_str} tarihi için sonuç bulunamadı.\nKomut: {config['keywords'][0]}"
             
             return self._format_results(results, config["description"], start_date, end_date)
             
         except Exception as e:
             logger.error(f"Query execution error: {e}")
-            return f"Sorgu hatasi: {str(e)}"
+            return f"❌ Sorgu hatası: {str(e)}"
     
     def _format_results(
         self, 
