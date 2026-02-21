@@ -169,13 +169,10 @@ async def _handle_message(payload: dict) -> dict:
     # Check if group message
     is_group = "@g.us" in remote_jid
     if is_group:
-        # For groups, extract participant
-        participant = data.get("participant", "")
-        if participant:
-            sender_number = participant.split("@")[0]
-        logger.info(f"Group message from {sender_number} in {remote_jid}")
-    else:
-        logger.info(f"Message from {sender_number}: {text[:50]}...")
+        logger.debug(f"Ignoring group message from {remote_jid}")
+        return {"status": "ignored_group"}
+    
+    logger.info(f"Message from {sender_number}: {text[:50]}...")
     
     # Process command
     response_text = processor.process(text, sender_number)
