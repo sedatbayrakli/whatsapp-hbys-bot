@@ -53,7 +53,15 @@ class CommandProcessor:
         if not parts:
             return None
         
+        # Support both '!' and '/' as command prefixes
+        if not (text.startswith("!") or text.startswith("/")):
+            return None
+            
+        # Normalize command: treat '/' as '!' internally
         command = parts[0].lower()
+        if command.startswith("/"):
+            command = "!" + command[1:]
+            
         args = parts[1:] if len(parts) > 1 else []
         
         # Check if sender is authorized
