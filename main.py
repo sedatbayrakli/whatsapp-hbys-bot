@@ -258,6 +258,22 @@ async def admin_save_config(request: Request):
     raise HTTPException(status_code=500, detail="Kayıt başarısız")
 
 
+@app.post("/admin/restart")
+async def admin_restart(request: Request):
+    """Restart the bot process (JWT required)"""
+    import asyncio, sys, os
+    auth = request.headers.get("Authorization", "")
+    if not auth.startswith("Bearer ") or not verify_token(auth[7:]):
+        raise HTTPException(status_code=401, detail="Yetkisiz erişim")
+    
+    async def do_restart():
+        await asyncio.sleep(1)
+        os.execv(sys.executable, [sys.executable] + sys.argv)
+    
+    asyncio.create_task(do_restart())
+    return {"status": "ok", "message": "Bot yeniden başlatılıyor..."}
+
+
 # ── Legacy Admin endpoints ─────────────────────────────────────────────
 @app.get("/admin/commands")
 async def list_commands():
