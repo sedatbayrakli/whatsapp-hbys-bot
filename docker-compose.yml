@@ -9,6 +9,8 @@ services:
       - "8001:8001"
     networks:
       - dis_nw
+    volumes:
+      - bot_config:/data
     environment:
       - DB_SERVER=${DB_SERVER}
       - DB_USER=${DB_USER}
@@ -23,6 +25,14 @@ services:
       - ALLOWED_NUMBERS=${ALLOWED_NUMBERS}
       - ADMIN_NUMBERS=${ADMIN_NUMBERS}
       - WEBHOOK_VERIFY_TOKEN=${WEBHOOK_VERIFY_TOKEN:-hbys_webhook_secret_2024}
+
+      # Admin panel credentials (initial only - managed via panel after first login)
+      - ADMIN_USERNAME=${ADMIN_USERNAME:-admin}
+      - ADMIN_PASSWORD=${ADMIN_PASSWORD:-hbys_admin_2024}
+
+volumes:
+  bot_config:
+    driver: local
 
 networks:
   dis_nw:

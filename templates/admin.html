@@ -1,0 +1,805 @@
+<!DOCTYPE html>
+<html lang="tr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HBYS Bot · Admin Panel</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box
+        }
+
+        :root {
+            --bg: #0f1117;
+            --surface: #1a1d27;
+            --surface2: #232638;
+            --border: #2d3250;
+            --accent: #6366f1;
+            --accent2: #818cf8;
+            --success: #10b981;
+            --danger: #ef4444;
+            --text: #e2e8f0;
+            --text2: #94a3b8;
+            --text3: #64748b;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            min-height: 100vh
+        }
+
+        /* ── LOGIN ── */
+        #login-screen {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            background: radial-gradient(ellipse at 60% 30%, #1e1b4b 0%, var(--bg) 60%);
+        }
+
+        .login-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 24px;
+            padding: 48px 40px;
+            width: 380px;
+            box-shadow: 0 24px 64px rgba(0, 0, 0, .6);
+        }
+
+        .login-card .logo {
+            font-size: 32px;
+            margin-bottom: 8px
+        }
+
+        .login-card h1 {
+            font-size: 22px;
+            font-weight: 700;
+            margin-bottom: 4px
+        }
+
+        .login-card p {
+            color: var(--text2);
+            font-size: 13px;
+            margin-bottom: 32px
+        }
+
+        .field {
+            margin-bottom: 18px
+        }
+
+        .field label {
+            display: block;
+            font-size: 12px;
+            font-weight: 500;
+            color: var(--text2);
+            margin-bottom: 6px;
+            text-transform: uppercase;
+            letter-spacing: .05em
+        }
+
+        .field input {
+            width: 100%;
+            padding: 12px 16px;
+            background: var(--surface2);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            color: var(--text);
+            font-size: 14px;
+            outline: none;
+            transition: border .2s;
+            font-family: inherit;
+        }
+
+        .field input:focus {
+            border-color: var(--accent)
+        }
+
+        .btn-primary {
+            width: 100%;
+            padding: 13px;
+            background: var(--accent);
+            color: #fff;
+            border: none;
+            border-radius: 10px;
+            font-size: 15px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all .2s;
+            font-family: inherit;
+        }
+
+        .btn-primary:hover {
+            background: var(--accent2);
+            transform: translateY(-1px)
+        }
+
+        .error-msg {
+            background: rgba(239, 68, 68, .1);
+            border: 1px solid rgba(239, 68, 68, .3);
+            color: #fca5a5;
+            border-radius: 8px;
+            padding: 10px 14px;
+            font-size: 13px;
+            margin-bottom: 16px;
+            display: none
+        }
+
+        /* ── MAIN APP ── */
+        #app {
+            display: none;
+            min-height: 100vh
+        }
+
+        .sidebar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            bottom: 0;
+            width: 240px;
+            background: var(--surface);
+            border-right: 1px solid var(--border);
+            display: flex;
+            flex-direction: column;
+            padding: 24px 16px;
+            z-index: 10;
+        }
+
+        .sidebar-logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 0 8px;
+            margin-bottom: 32px
+        }
+
+        .sidebar-logo .icon {
+            font-size: 22px
+        }
+
+        .sidebar-logo span {
+            font-size: 15px;
+            font-weight: 700;
+            color: var(--text)
+        }
+
+        .sidebar-logo small {
+            display: block;
+            font-size: 11px;
+            color: var(--text3);
+            font-weight: 400
+        }
+
+        nav a {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 10px 12px;
+            border-radius: 10px;
+            color: var(--text2);
+            text-decoration: none;
+            font-size: 13.5px;
+            font-weight: 500;
+            transition: all .15s;
+            margin-bottom: 4px;
+            cursor: pointer;
+        }
+
+        nav a:hover {
+            background: var(--surface2);
+            color: var(--text)
+        }
+
+        nav a.active {
+            background: rgba(99, 102, 241, .15);
+            color: var(--accent2)
+        }
+
+        .sidebar-footer {
+            margin-top: auto;
+            padding: 0 8px
+        }
+
+        .status-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: var(--success);
+            display: inline-block;
+            margin-right: 6px;
+            animation: pulse 2s infinite
+        }
+
+        @keyframes pulse {
+
+            0%,
+            100% {
+                opacity: 1
+            }
+
+            50% {
+                opacity: .4
+            }
+        }
+
+        main {
+            margin-left: 240px;
+            padding: 32px;
+            min-height: 100vh
+        }
+
+        .page {
+            display: none
+        }
+
+        .page.active {
+            display: block
+        }
+
+        h2 {
+            font-size: 20px;
+            font-weight: 700;
+            margin-bottom: 4px
+        }
+
+        .subtitle {
+            color: var(--text2);
+            font-size: 13px;
+            margin-bottom: 28px
+        }
+
+        .card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 24px;
+            margin-bottom: 20px;
+        }
+
+        .card h3 {
+            font-size: 13px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: .06em;
+            color: var(--text3);
+            margin-bottom: 18px
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+            margin-bottom: 16px
+        }
+
+        .form-row.full {
+            grid-template-columns: 1fr
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 12px;
+            font-weight: 500;
+            color: var(--text2);
+            margin-bottom: 6px
+        }
+
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 10px 14px;
+            background: var(--surface2);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            color: var(--text);
+            font-size: 13.5px;
+            outline: none;
+            transition: border .2s;
+            font-family: inherit;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            border-color: var(--accent)
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 80px;
+            line-height: 1.6
+        }
+
+        .form-group .hint {
+            font-size: 11px;
+            color: var(--text3);
+            margin-top: 5px
+        }
+
+        .save-bar {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 16px 24px;
+            background: var(--surface);
+            border-top: 1px solid var(--border);
+            position: sticky;
+            bottom: 0;
+            margin: 0 -32px -32px;
+        }
+
+        .btn-save {
+            padding: 10px 24px;
+            background: var(--accent);
+            color: #fff;
+            border: none;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all .2s;
+            font-family: inherit;
+        }
+
+        .btn-save:hover {
+            background: var(--accent2)
+        }
+
+        .save-status {
+            font-size: 13px;
+            color: var(--text2)
+        }
+
+        .save-status.ok {
+            color: var(--success)
+        }
+
+        .save-status.err {
+            color: var(--danger)
+        }
+
+        /* Dashboard stats */
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 16px;
+            margin-bottom: 24px
+        }
+
+        .stat {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            padding: 20px
+        }
+
+        .stat .label {
+            font-size: 12px;
+            color: var(--text3);
+            font-weight: 500;
+            margin-bottom: 8px
+        }
+
+        .stat .value {
+            font-size: 24px;
+            font-weight: 700
+        }
+
+        .stat .value.green {
+            color: var(--success)
+        }
+
+        .stat .value.red {
+            color: var(--danger)
+        }
+
+        .stat .value.blue {
+            color: var(--accent2)
+        }
+
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            padding: 3px 10px;
+            border-radius: 20px;
+            font-size: 11px;
+            font-weight: 600
+        }
+
+        .badge.green {
+            background: rgba(16, 185, 129, .1);
+            color: #6ee7b7
+        }
+
+        .badge.red {
+            background: rgba(239, 68, 68, .1);
+            color: #fca5a5
+        }
+
+        .logout-btn {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 10px 12px;
+            border-radius: 10px;
+            color: var(--text3);
+            font-size: 13px;
+            font-weight: 500;
+            cursor: pointer;
+            border: none;
+            background: none;
+            transition: all .15s;
+            width: 100%;
+            font-family: inherit;
+            margin-top: 8px;
+        }
+
+        .logout-btn:hover {
+            background: rgba(239, 68, 68, .1);
+            color: #fca5a5
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- LOGIN -->
+    <div id="login-screen">
+        <div class="login-card">
+            <div class="logo">🤖</div>
+            <h1>HBYS Bot Admin</h1>
+            <p>Yönetim paneline erişmek için giriş yapın</p>
+            <div class="error-msg" id="login-error">Kullanıcı adı veya şifre hatalı</div>
+            <div class="field">
+                <label>Kullanıcı Adı</label>
+                <input id="username" type="text" placeholder="admin" autocomplete="username">
+            </div>
+            <div class="field">
+                <label>Şifre</label>
+                <input id="password" type="password" placeholder="••••••••" autocomplete="current-password">
+            </div>
+            <button class="btn-primary" onclick="login()">Giriş Yap</button>
+        </div>
+    </div>
+
+    <!-- APP -->
+    <div id="app">
+        <aside class="sidebar">
+            <div class="sidebar-logo">
+                <div class="icon">🤖</div>
+                <div><span>HBYS Bot</span><small>Admin Panel</small></div>
+            </div>
+            <nav>
+                <a class="active" onclick="showPage('dashboard')">📊 Dashboard</a>
+                <a onclick="showPage('evolution')">📡 Evolution API</a>
+                <a onclick="showPage('database')">🗄️ Veritabanı</a>
+                <a onclick="showPage('security')">🔒 Güvenlik</a>
+                <a onclick="showPage('admin-account')">👤 Admin Hesabı</a>
+            </nav>
+            <div class="sidebar-footer">
+                <div style="font-size:12px;color:var(--text3);margin-bottom:12px">
+                    <span class="status-dot"></span>Sistem Çalışıyor
+                </div>
+                <button class="logout-btn" onclick="logout()">🚪 Çıkış Yap</button>
+            </div>
+        </aside>
+
+        <main>
+            <!-- DASHBOARD -->
+            <div class="page active" id="page-dashboard">
+                <h2>Dashboard</h2>
+                <p class="subtitle">Sistem durumu ve genel bilgiler</p>
+                <div class="stats">
+                    <div class="stat">
+                        <div class="label">VERİTABANI</div>
+                        <div class="value green" id="stat-db">✓ Bağlı</div>
+                    </div>
+                    <div class="stat">
+                        <div class="label">EVOLUTION API</div>
+                        <div class="value blue" id="stat-api">Kontrol ediliyor...</div>
+                    </div>
+                    <div class="stat">
+                        <div class="label">İZİNLİ NUMARA</div>
+                        <div class="value" id="stat-numbers">-</div>
+                    </div>
+                </div>
+                <div class="card">
+                    <h3>Mevcut Ayarlar</h3>
+                    <table style="width:100%;border-collapse:collapse;font-size:13px">
+                        <tr style="color:var(--text3)">
+                            <td style="padding:6px 0;width:200px">Evolution API URL</td>
+                            <td id="info-evo-url" style="color:var(--text)">-</td>
+                        </tr>
+                        <tr style="color:var(--text3)">
+                            <td style="padding:6px 0">Instance Adı</td>
+                            <td id="info-evo-inst" style="color:var(--text)">-</td>
+                        </tr>
+                        <tr style="color:var(--text3)">
+                            <td style="padding:6px 0">Veritabanı</td>
+                            <td id="info-db" style="color:var(--text)">-</td>
+                        </tr>
+                        <tr style="color:var(--text3)">
+                            <td style="padding:6px 0">İzinli Numaralar</td>
+                            <td id="info-allowed" style="color:var(--text)">-</td>
+                        </tr>
+                    </table>
+                </div>
+            </div>
+
+            <!-- EVOLUTION API -->
+            <div class="page" id="page-evolution">
+                <h2>Evolution API</h2>
+                <p class="subtitle">WhatsApp API bağlantı ayarları</p>
+                <form class="card" id="form-evolution">
+                    <h3>Bağlantı Bilgileri</h3>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>API URL</label>
+                            <input id="evo-url" placeholder="http://istek_evolution_api:3800">
+                            <div class="hint">Container adı veya IP adresi</div>
+                        </div>
+                        <div class="form-group">
+                            <label>Instance Adı</label>
+                            <input id="evo-instance" placeholder="sedat">
+                        </div>
+                    </div>
+                    <div class="form-row full">
+                        <div class="form-group">
+                            <label>API Key</label>
+                            <input id="evo-key" placeholder="API anahtarınız">
+                        </div>
+                    </div>
+                </form>
+                <div class="save-bar">
+                    <button class="btn-save" onclick="saveAll()">💾 Kaydet</button>
+                    <span class="save-status" id="save-status-evolution"></span>
+                </div>
+            </div>
+
+            <!-- DATABASE -->
+            <div class="page" id="page-database">
+                <h2>Veritabanı</h2>
+                <p class="subtitle">MSSQL bağlantı ayarları</p>
+                <form class="card" id="form-database">
+                    <h3>Bağlantı Bilgileri</h3>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Sunucu IP / Hostname</label>
+                            <input id="db-server" placeholder="195.175.92.134">
+                        </div>
+                        <div class="form-group">
+                            <label>Port</label>
+                            <input id="db-port" placeholder="1433" type="number">
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Kullanıcı Adı</label>
+                            <input id="db-user" placeholder="sa">
+                        </div>
+                        <div class="form-group">
+                            <label>Şifre</label>
+                            <input id="db-password" type="password" placeholder="••••••••">
+                        </div>
+                    </div>
+                    <div class="form-row full">
+                        <div class="form-group">
+                            <label>Veritabanı Adı</label>
+                            <input id="db-name" placeholder="Mediline_2020">
+                        </div>
+                    </div>
+                </form>
+                <div class="save-bar">
+                    <button class="btn-save" onclick="saveAll()">💾 Kaydet</button>
+                    <span class="save-status" id="save-status-database"></span>
+                </div>
+            </div>
+
+            <!-- SECURITY -->
+            <div class="page" id="page-security">
+                <h2>Güvenlik</h2>
+                <p class="subtitle">Bot erişim kontrolleri</p>
+                <form class="card" id="form-security">
+                    <h3>Erişim Kontrolleri</h3>
+                    <div class="form-row full">
+                        <div class="form-group">
+                            <label>İzinli Numaralar</label>
+                            <textarea id="allowed-numbers" placeholder="905497600209&#10;905348439378"></textarea>
+                            <div class="hint">Her satıra bir numara. Boş bırakırsanız herkes kullanabilir.</div>
+                        </div>
+                    </div>
+                    <div class="form-row full">
+                        <div class="form-group">
+                            <label>Admin Numaralar (!sql komutu için)</label>
+                            <textarea id="admin-numbers" placeholder="905497600209"></textarea>
+                            <div class="hint">Her satıra bir numara.</div>
+                        </div>
+                    </div>
+                    <div class="form-row full">
+                        <div class="form-group">
+                            <label>Webhook Verify Token</label>
+                            <input id="webhook-token" placeholder="secure_token">
+                        </div>
+                    </div>
+                </form>
+                <div class="save-bar">
+                    <button class="btn-save" onclick="saveAll()">💾 Kaydet</button>
+                    <span class="save-status" id="save-status-security"></span>
+                </div>
+            </div>
+
+            <!-- ADMIN ACCOUNT -->
+            <div class="page" id="page-admin-account">
+                <h2>Admin Hesabı</h2>
+                <p class="subtitle">Panel giriş bilgilerini değiştirin</p>
+                <form class="card">
+                    <h3>Giriş Bilgileri</h3>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Kullanıcı Adı</label>
+                            <input id="admin-username" placeholder="admin">
+                        </div>
+                        <div class="form-group">
+                            <label>Yeni Şifre</label>
+                            <input id="admin-password" type="password" placeholder="Değiştirmek için yazın">
+                            <div class="hint">Boş bırakırsanız mevcut şifre korunur.</div>
+                        </div>
+                    </div>
+                </form>
+                <div class="save-bar">
+                    <button class="btn-save" onclick="saveAll()">💾 Kaydet</button>
+                    <span class="save-status" id="save-status-admin-account"></span>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script>
+        let token = localStorage.getItem('hbys_token');
+        let cfg = {};
+
+        if (token) showApp();
+
+        async function login() {
+            const username = document.getElementById('username').value;
+            const password = document.getElementById('password').value;
+            const err = document.getElementById('login-error');
+            err.style.display = 'none';
+
+            const r = await fetch('/admin/login', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ username, password })
+            });
+
+            if (r.ok) {
+                const d = await r.json();
+                token = d.token;
+                localStorage.setItem('hbys_token', token);
+                showApp();
+            } else {
+                err.style.display = 'block';
+            }
+        }
+
+        document.addEventListener('keydown', e => {
+            if (e.key === 'Enter' && document.getElementById('login-screen').style.display !== 'none') login();
+        });
+
+        async function showApp() {
+            document.getElementById('login-screen').style.display = 'none';
+            document.getElementById('app').style.display = 'block';
+            await loadConfig();
+            updateDashboard();
+        }
+
+        async function loadConfig() {
+            const r = await fetch('/admin/config', { headers: { 'Authorization': 'Bearer ' + token } });
+            if (r.status === 401) { logout(); return; }
+            cfg = await r.json();
+
+            // Fill forms
+            document.getElementById('evo-url').value = cfg.evolution_api_url || '';
+            document.getElementById('evo-instance').value = cfg.evolution_instance_name || '';
+            document.getElementById('evo-key').value = cfg.evolution_api_key || '';
+
+            document.getElementById('db-server').value = cfg.db_server || '';
+            document.getElementById('db-port').value = cfg.db_port || '1433';
+            document.getElementById('db-user').value = cfg.db_user || '';
+            document.getElementById('db-password').value = '';
+            document.getElementById('db-name').value = cfg.db_name || '';
+
+            const allowed = (cfg.allowed_numbers || '').split(',').filter(Boolean).join('\n');
+            const admin = (cfg.admin_numbers || '').split(',').filter(Boolean).join('\n');
+            document.getElementById('allowed-numbers').value = allowed;
+            document.getElementById('admin-numbers').value = admin;
+            document.getElementById('webhook-token').value = cfg.webhook_verify_token || '';
+
+            document.getElementById('admin-username').value = cfg.admin_username || 'admin';
+            document.getElementById('admin-password').value = '';
+        }
+
+        function updateDashboard() {
+            document.getElementById('info-evo-url').textContent = cfg.evolution_api_url || '-';
+            document.getElementById('info-evo-inst').textContent = cfg.evolution_instance_name || '-';
+            document.getElementById('info-db').textContent = (cfg.db_server || '') + '/' + (cfg.db_name || '');
+            const nums = (cfg.allowed_numbers || '').split(',').filter(Boolean);
+            document.getElementById('info-allowed').textContent = nums.length ? nums.join(', ') : 'Herkese açık';
+            document.getElementById('stat-numbers').textContent = nums.length ? nums.length + ' kişi' : 'Herkese açık';
+            checkHealth();
+        }
+
+        async function checkHealth() {
+            try {
+                const r = await fetch('/health');
+                const d = await r.json();
+                document.getElementById('stat-db').textContent = d.database?.status === 'ok' ? '✓ Bağlı' : '✗ Hata';
+                document.getElementById('stat-db').className = 'value ' + (d.database?.status === 'ok' ? 'green' : 'red');
+                document.getElementById('stat-api').textContent = d.evolution_api?.status === 'ok' ? '✓ Bağlı' : '✗ Hata';
+                document.getElementById('stat-api').className = 'value ' + (d.evolution_api?.status === 'ok' ? 'green' : 'red');
+            } catch { }
+        }
+
+        async function saveAll() {
+            const newPass = document.getElementById('admin-password').value;
+            const payload = {
+                evolution_api_url: document.getElementById('evo-url').value,
+                evolution_instance_name: document.getElementById('evo-instance').value,
+                evolution_api_key: document.getElementById('evo-key').value,
+                db_server: document.getElementById('db-server').value,
+                db_port: parseInt(document.getElementById('db-port').value) || 1433,
+                db_user: document.getElementById('db-user').value,
+                db_password: document.getElementById('db-password').value || cfg.db_password,
+                db_name: document.getElementById('db-name').value,
+                allowed_numbers: document.getElementById('allowed-numbers').value.split('\n').filter(Boolean).join(','),
+                admin_numbers: document.getElementById('admin-numbers').value.split('\n').filter(Boolean).join(','),
+                webhook_verify_token: document.getElementById('webhook-token').value,
+                admin_username: document.getElementById('admin-username').value,
+                admin_password: newPass || cfg.admin_password,
+            };
+
+            const activePage = document.querySelector('.page.active').id.replace('page-', '');
+            const statusEl = document.getElementById('save-status-' + activePage);
+            statusEl.textContent = 'Kaydediliyor...';
+            statusEl.className = 'save-status';
+
+            const r = await fetch('/admin/config', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + token },
+                body: JSON.stringify(payload)
+            });
+
+            if (r.ok) {
+                cfg = payload;
+                statusEl.textContent = '✓ Kaydedildi! Değişikliklerin geçerli olması için botu yeniden başlatın.';
+                statusEl.className = 'save-status ok';
+            } else {
+                statusEl.textContent = '✗ Kayıt başarısız';
+                statusEl.className = 'save-status err';
+            }
+            setTimeout(() => { statusEl.textContent = ''; }, 5000);
+        }
+
+        function showPage(name) {
+            document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+            document.querySelectorAll('nav a').forEach(a => a.classList.remove('active'));
+            document.getElementById('page-' + name).classList.add('active');
+            event.currentTarget.classList.add('active');
+            if (name === 'dashboard') updateDashboard();
+        }
+
+        function logout() {
+            localStorage.removeItem('hbys_token');
+            token = null;
+            document.getElementById('app').style.display = 'none';
+            document.getElementById('login-screen').style.display = 'flex';
+        }
+    </script>
+</body>
+
+</html>

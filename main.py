@@ -3,16 +3,20 @@ WhatsApp MSSQL Bot - Main Application
 FastAPI webhook server for Evolution API integration
 """
 from fastapi import FastAPI, Request, HTTPException, Query
-from fastapi.responses import JSONResponse
+from fastapi.responses import JSONResponse, HTMLResponse
+from fastapi.templating import Jinja2Templates
 import uvicorn
 import logging
 from datetime import datetime
 from typing import Optional
+import os
 
 from config import settings
 from core.database import db
 from core.evolution import evolution
 from core.commands import processor
+from core.admin_config import get_config, save_config
+from core.auth import create_token, verify_token, verify_credentials
 
 # Configure Logging
 logging.basicConfig(
@@ -31,6 +35,10 @@ app = FastAPI(
     description="WhatsApp bot for MSSQL database queries via Evolution API",
     version="1.0.0"
 )
+
+# Templates
+templates_dir = os.path.join(os.path.dirname(__file__), "templates")
+templates = Jinja2Templates(directory=templates_dir)
 
 
 @app.on_event("startup")
@@ -205,7 +213,52 @@ async def _handle_connection_update(payload: dict) -> dict:
     return {"status": "connection_update", "state": state}
 
 
-# Admin endpoints
+# ── Admin Panel ─────────────────────────────────────────────────────────
+
+@app.get("/admin", response_class=HTMLResponse)
+async def admin_panel(request: Request):
+    """Serve the admin panel HTML"""
+    return templates.TemplateResponse("admin.html", {"request": request})
+
+
+@app.post("/admin/login")
+async def admin_login(request: Request):
+    """Authenticate admin and return JWT token"""
+    body = await request.json()
+    username = body.get("username", "")
+    password = body.get("password", "")
+    cfg = get_config()
+    if verify_credentials(username, password, cfg):
+        return {"token": create_token(username)}
+    raise HTTPException(status_code=401, detail="Geçersiz kullanıcı adı veya şifre")
+
+
+@app.get("/admin/config")
+async def admin_get_config(request: Request):
+    """Return current config (JWT required)"""
+    auth = request.headers.get("Authorization", "")
+    if not auth.startswith("Bearer ") or not verify_token(auth[7:]):
+        raise HTTPException(status_code=401, detail="Yetkisiz erişim")
+    cfg = get_config()
+    # Mask password fields for display
+    safe = dict(cfg)
+    safe["admin_password"] = "\u2022" * 8 if safe.get("admin_password") else ""
+    return safe
+
+
+@app.post("/admin/config")
+async def admin_save_config(request: Request):
+    """Save config to persistent JSON file (JWT required)"""
+    auth = request.headers.get("Authorization", "")
+    if not auth.startswith("Bearer ") or not verify_token(auth[7:]):
+        raise HTTPException(status_code=401, detail="Yetkisiz erişim")
+    body = await request.json()
+    if save_config(body):
+        return {"status": "ok", "message": "Ayarlar kaydedildi"}
+    raise HTTPException(status_code=500, detail="Kayıt başarısız")
+
+
+# ── Legacy Admin endpoints ─────────────────────────────────────────────
 @app.get("/admin/commands")
 async def list_commands():
     """List all available commands"""
