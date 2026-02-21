@@ -161,22 +161,26 @@ class EvolutionClient:
         """Check if the WhatsApp instance is connected"""
         info = self.get_instance_info()
         
-        if "error" not in info:
-            instances = info if isinstance(info, list) else [info]
-            for data in instances:
-                # Support various Evolution API response formats
-                inst_data = data.get("instance", data)
-                instance_name = inst_data.get("name") or inst_data.get("instanceName")
-                
-                if instance_name == self.instance:
-                    state = inst_data.get("connectionStatus", "") or data.get("connectionStatus", "")
-                    return state.lower() in ["open", "connected", "connecting"]
+        if "error" in info:
+            return False
+        
+        # API responded with data - try to find our instance state
+        instances = info if isinstance(info, list) else [info]
+        
+        for data in instances:
+            inst_data = data.get("instance", data)
+            instance_name = inst_data.get("name") or inst_data.get("instanceName", "")
             
-            # Fallback if parsing fails but API returned data
-            if isinstance(info, list) and len(info) > 0:
+            # If we find our exact instance, check its state
+            if instance_name == self.instance:
+                state = inst_data.get("connectionStatus", "") or data.get("connectionStatus", "")
+                if state:
+                    return state.lower() in ["open", "connected", "connecting"]
+                # Found instance but no state → assume connected since API responded
                 return True
-                
-        return False
+        
+        # Couldn't find exact instance name but API responded fine → assume connected
+        return len(instances) > 0
 
 
 # Global client instance
