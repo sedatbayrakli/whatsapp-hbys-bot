@@ -1,0 +1,404 @@
+2026-02-21 01:02:51,665 - WhatsAppBot - INFO - Starting WhatsApp MSSQL Bot...
+2026-02-21 01:02:52,515 - Database - INFO - Connected to MSSQL: 192.168.10.10:1433/Rami2020
+2026-02-21 01:02:52,516 - WhatsAppBot - INFO - Database connection established
+2026-02-21 01:02:52,752 - WhatsAppBot - WARNING - Evolution API connection check failed
+2026-02-21 01:03:26,213 - WhatsAppBot - INFO - Received webhook payload
+2026-02-21 01:03:26,213 - WhatsAppBot - INFO - Message from 905551234567: !ciro...
+2026-02-21 01:03:26,291 - EvolutionAPI - INFO - Sending message to 905551234567@s.whatsapp.net
+2026-02-21 01:03:26,332 - EvolutionAPI - ERROR - Failed to send message: 404 - 
+2026-02-21 01:03:26,333 - WhatsAppBot - ERROR - Failed to send response: 
+2026-02-21 01:26:56,030 - WhatsAppBot - INFO - Received webhook payload
+2026-02-21 01:29:11,769 - WhatsAppBot - INFO - Received webhook payload
+2026-02-21 01:29:31,852 - WhatsAppBot - INFO - Shutting down...
+2026-02-21 01:29:31,852 - Database - INFO - Disconnected from MSSQL
+2026-02-21 01:29:35,064 - WhatsAppBot - INFO - Starting WhatsApp MSSQL Bot...
+2026-02-21 01:29:35,919 - Database - INFO - Connected to MSSQL: 192.168.10.10:1433/Rami2020
+2026-02-21 01:29:35,919 - WhatsAppBot - INFO - Database connection established
+2026-02-21 01:29:36,119 - WhatsAppBot - WARNING - Evolution API connection check failed
+2026-02-21 01:30:22,959 - WhatsAppBot - INFO - Received webhook payload
+2026-02-21 01:30:22,959 - WhatsAppBot - WARNING - Raw Payload: {'event': 'messages.upsert', 'instance': 'sedat', 'data': {'key': {'remoteJid': '905497600209@s.whatsapp.net', 'remoteJidAlt': '265257314418826@lid', 'fromMe': True, 'id': '3B1611C6C7C4DBEF1FDB', 'participant': '', 'addressingMode': 'pn'}, 'pushName': 'Sedat Bayraklı', 'status': 'SERVER_ACK', 'message': {'conversation': '!ciro'}, 'messageType': 'conversation', 'messageTimestamp': 1771626622, 'instanceId': '69207082-e139-401c-8137-effd95ae20a8', 'source': 'unknown'}, 'destination': 'https://unshrived-introversive-franchesca.ngrok-free.dev/webhook', 'date_time': '2026-02-21T01:30:22.786Z', 'sender': '905497600209@s.whatsapp.net', 'server_url': 'http://evolution_api', 'apikey': 'F43C73BD7FE1-46ED-A756-DC20224E8D8C'}
+2026-02-21 01:31:04,068 - WhatsAppBot - INFO - Shutting down...
+2026-02-21 01:31:04,068 - Database - INFO - Disconnected from MSSQL
+2026-02-21 01:31:11,827 - WhatsAppBot - INFO - Starting WhatsApp MSSQL Bot...
+2026-02-21 01:31:12,678 - Database - INFO - Connected to MSSQL: 192.168.10.10:1433/Rami2020
+2026-02-21 01:31:12,678 - WhatsAppBot - INFO - Database connection established
+2026-02-21 01:31:12,877 - WhatsAppBot - WARNING - Evolution API connection check failed
+2026-02-21 01:31:50,878 - WhatsAppBot - INFO - Received webhook payload
+2026-02-21 01:31:50,878 - WhatsAppBot - WARNING - Raw Payload: {'event': 'messages.upsert', 'instance': 'sedat', 'data': {'key': {'remoteJid': '905497600209@s.whatsapp.net', 'remoteJidAlt': '265257314418826@lid', 'fromMe': True, 'id': '3B0BF3E3D0F827DC47AF', 'participant': '', 'addressingMode': 'pn'}, 'pushName': 'Sedat Bayraklı', 'status': 'SERVER_ACK', 'message': {'conversation': '!ciro'}, 'messageType': 'conversation', 'messageTimestamp': 1771626710, 'instanceId': '69207082-e139-401c-8137-effd95ae20a8', 'source': 'unknown'}, 'destination': 'https://unshrived-introversive-franchesca.ngrok-free.dev/webhook', 'date_time': '2026-02-21T01:31:50.637Z', 'sender': '905497600209@s.whatsapp.net', 'server_url': 'http://evolution_api', 'apikey': 'F43C73BD7FE1-46ED-A756-DC20224E8D8C'}
+2026-02-21 01:31:50,878 - WhatsAppBot - INFO - Message from 905497600209: !ciro...
+2026-02-21 01:31:50,935 - EvolutionAPI - INFO - Sending message to 905497600209@s.whatsapp.net
+2026-02-21 01:31:50,999 - EvolutionAPI - ERROR - Failed to send message: 400 - {"status":400,"error":"Bad Request","response":{"message":[["instance requires property \"text\""]]}}
+2026-02-21 01:31:51,001 - WhatsAppBot - ERROR - Failed to send response: {"status":400,"error":"Bad Request","response":{"message":[["instance requires property \"text\""]]}}
+2026-02-21 01:32:50,381 - WhatsAppBot - INFO - Shutting down...
+2026-02-21 01:32:50,381 - Database - INFO - Disconnected from MSSQL
+2026-02-21 01:32:54,509 - WhatsAppBot - INFO - Starting WhatsApp MSSQL Bot...
+2026-02-21 01:32:55,384 - Database - INFO - Connected to MSSQL: 192.168.10.10:1433/Rami2020
+2026-02-21 01:32:55,385 - WhatsAppBot - INFO - Database connection established
+2026-02-21 01:32:55,611 - WhatsAppBot - WARNING - Evolution API connection check failed
+2026-02-21 01:34:20,099 - WhatsAppBot - INFO - Received webhook payload
+2026-02-21 01:34:20,100 - WhatsAppBot - WARNING - Raw Payload: {'event': 'messages.upsert', 'instance': 'sedat', 'data': {'key': {'remoteJid': '905497600209@s.whatsapp.net', 'remoteJidAlt': '265257314418826@lid', 'fromMe': True, 'id': '3B6C1D29294C835078AA', 'participant': '', 'addressingMode': 'pn'}, 'pushName': 'Sedat Bayraklı', 'status': 'SERVER_ACK', 'message': {'conversation': '!ciro'}, 'messageType': 'conversation', 'messageTimestamp': 1771626859, 'instanceId': '69207082-e139-401c-8137-effd95ae20a8', 'source': 'unknown'}, 'destination': 'https://unshrived-introversive-franchesca.ngrok-free.dev/webhook', 'date_time': '2026-02-21T01:34:19.915Z', 'sender': '905497600209@s.whatsapp.net', 'server_url': 'http://evolution_api', 'apikey': 'F43C73BD7FE1-46ED-A756-DC20224E8D8C'}
+2026-02-21 01:34:20,100 - WhatsAppBot - INFO - Message from 905497600209: !ciro...
+2026-02-21 01:34:20,151 - EvolutionAPI - INFO - Sending message to 905497600209@s.whatsapp.net
+2026-02-21 01:34:20,322 - EvolutionAPI - ERROR - Failed to send message: 400 - {"status":400,"error":"Bad Request","response":{"message":["Text is required"]}}
+2026-02-21 01:34:20,323 - WhatsAppBot - ERROR - Failed to send response: {"status":400,"error":"Bad Request","response":{"message":["Text is required"]}}
+2026-02-21 01:34:54,346 - WhatsAppBot - INFO - Shutting down...
+2026-02-21 01:34:54,347 - Database - INFO - Disconnected from MSSQL
+2026-02-21 01:34:58,826 - WhatsAppBot - INFO - Starting WhatsApp MSSQL Bot...
+2026-02-21 01:34:59,723 - Database - INFO - Connected to MSSQL: 192.168.10.10:1433/Rami2020
+2026-02-21 01:34:59,723 - WhatsAppBot - INFO - Database connection established
+2026-02-21 01:35:00,101 - WhatsAppBot - WARNING - Evolution API connection check failed
+2026-02-21 01:35:09,432 - WhatsAppBot - INFO - Received webhook payload
+2026-02-21 01:35:09,432 - WhatsAppBot - WARNING - Raw Payload: {'event': 'messages.upsert', 'instance': 'sedat', 'data': {'key': {'remoteJid': '905497600209@s.whatsapp.net', 'remoteJidAlt': '265257314418826@lid', 'fromMe': True, 'id': '3B47119698E94F63BA03', 'participant': '', 'addressingMode': 'pn'}, 'pushName': 'Sedat Bayraklı', 'status': 'SERVER_ACK', 'message': {'conversation': '!ciro'}, 'messageType': 'conversation', 'messageTimestamp': 1771626909, 'instanceId': '69207082-e139-401c-8137-effd95ae20a8', 'source': 'unknown'}, 'destination': 'https://unshrived-introversive-franchesca.ngrok-free.dev/webhook', 'date_time': '2026-02-21T01:35:09.262Z', 'sender': '905497600209@s.whatsapp.net', 'server_url': 'http://evolution_api', 'apikey': 'F43C73BD7FE1-46ED-A756-DC20224E8D8C'}
+2026-02-21 01:35:09,432 - WhatsAppBot - INFO - Message from 905497600209: !ciro...
+2026-02-21 01:35:09,483 - EvolutionAPI - INFO - Sending message to 905497600209@s.whatsapp.net
+2026-02-21 01:35:09,540 - EvolutionAPI - ERROR - Failed to send message: 400 - {"status":400,"error":"Bad Request","response":{"message":[["instance requires property \"text\""]]}}
+2026-02-21 01:35:09,541 - WhatsAppBot - ERROR - Failed to send response: {"status":400,"error":"Bad Request","response":{"message":[["instance requires property \"text\""]]}}
+2026-02-21 01:37:36,274 - WhatsAppBot - INFO - Shutting down...
+2026-02-21 01:37:36,274 - Database - INFO - Disconnected from MSSQL
+2026-02-21 01:37:39,672 - WhatsAppBot - INFO - Starting WhatsApp MSSQL Bot...
+2026-02-21 01:37:40,517 - Database - INFO - Connected to MSSQL: 192.168.10.10:1433/Rami2020
+2026-02-21 01:37:40,517 - WhatsAppBot - INFO - Database connection established
+2026-02-21 01:37:40,784 - WhatsAppBot - WARNING - Evolution API connection check failed
+2026-02-21 01:38:23,489 - WhatsAppBot - INFO - Received webhook payload
+2026-02-21 01:38:23,489 - WhatsAppBot - WARNING - Raw Payload: {'event': 'messages.upsert', 'instance': 'sedat', 'data': {'key': {'remoteJid': '905497600209@s.whatsapp.net', 'remoteJidAlt': '265257314418826@lid', 'fromMe': True, 'id': '3B5B91109BA65C6D08E9', 'participant': '', 'addressingMode': 'pn'}, 'pushName': 'Sedat Bayraklı', 'status': 'SERVER_ACK', 'message': {'conversation': '!ciro'}, 'messageType': 'conversation', 'messageTimestamp': 1771627103, 'instanceId': '69207082-e139-401c-8137-effd95ae20a8', 'source': 'unknown'}, 'destination': 'https://unshrived-introversive-franchesca.ngrok-free.dev/webhook', 'date_time': '2026-02-21T01:38:23.291Z', 'sender': '905497600209@s.whatsapp.net', 'server_url': 'http://evolution_api', 'apikey': 'F43C73BD7FE1-46ED-A756-DC20224E8D8C'}
+2026-02-21 01:38:23,489 - WhatsAppBot - INFO - Message from 905497600209: !ciro...
+2026-02-21 01:38:23,544 - EvolutionAPI - INFO - Sending message to 905497600209@s.whatsapp.net
+2026-02-21 01:38:23,723 - EvolutionAPI - ERROR - Failed to send message: 400 - {"status":400,"error":"Bad Request","response":{"message":[["instance requires property \"text\""]]}}
+2026-02-21 01:38:23,724 - WhatsAppBot - ERROR - Failed to send response: {"status":400,"error":"Bad Request","response":{"message":[["instance requires property \"text\""]]}}
+2026-02-21 01:39:19,382 - WhatsAppBot - INFO - Shutting down...
+2026-02-21 01:39:19,382 - Database - INFO - Disconnected from MSSQL
+2026-02-21 01:39:22,964 - WhatsAppBot - INFO - Starting WhatsApp MSSQL Bot...
+2026-02-21 01:39:23,928 - Database - INFO - Connected to MSSQL: 192.168.10.10:1433/Rami2020
+2026-02-21 01:39:23,928 - WhatsAppBot - INFO - Database connection established
+2026-02-21 01:39:24,160 - WhatsAppBot - WARNING - Evolution API connection check failed
+2026-02-21 01:39:57,027 - WhatsAppBot - INFO - Received webhook payload
+2026-02-21 01:39:57,027 - WhatsAppBot - WARNING - Raw Payload: {'event': 'messages.upsert', 'instance': 'sedat', 'data': {'key': {'remoteJid': '905497600209@s.whatsapp.net', 'remoteJidAlt': '265257314418826@lid', 'fromMe': True, 'id': '3B4240B81248613DFA45', 'participant': '', 'addressingMode': 'pn'}, 'pushName': 'Sedat Bayraklı', 'status': 'SERVER_ACK', 'message': {'conversation': '!ciro'}, 'messageType': 'conversation', 'messageTimestamp': 1771627196, 'instanceId': '69207082-e139-401c-8137-effd95ae20a8', 'source': 'unknown'}, 'destination': 'https://unshrived-introversive-franchesca.ngrok-free.dev/webhook', 'date_time': '2026-02-21T01:39:56.857Z', 'sender': '905497600209@s.whatsapp.net', 'server_url': 'http://evolution_api', 'apikey': 'F43C73BD7FE1-46ED-A756-DC20224E8D8C'}
+2026-02-21 01:39:57,027 - WhatsAppBot - INFO - Message from 905497600209: !ciro...
+2026-02-21 01:39:57,079 - EvolutionAPI - INFO - Sending message to 905497600209@s.whatsapp.net
+2026-02-21 01:39:57,910 - EvolutionAPI - INFO - Message sent successfully to 905497600209@s.whatsapp.net
+2026-02-21 01:40:48,702 - WhatsAppBot - INFO - Shutting down...
+2026-02-21 01:40:48,702 - Database - INFO - Disconnected from MSSQL
+2026-02-21 01:40:52,038 - WhatsAppBot - INFO - Starting WhatsApp MSSQL Bot...
+2026-02-21 01:40:52,897 - Database - INFO - Connected to MSSQL: 192.168.10.10:1433/Rami2020
+2026-02-21 01:40:52,898 - WhatsAppBot - INFO - Database connection established
+2026-02-21 01:40:53,099 - WhatsAppBot - WARNING - Evolution API connection check failed
+2026-02-21 01:41:43,541 - WhatsAppBot - INFO - Received webhook payload
+2026-02-21 01:41:43,541 - WhatsAppBot - WARNING - Raw Payload: {'event': 'messages.upsert', 'instance': 'sedat', 'data': {'key': {'remoteJid': '905497600209@s.whatsapp.net', 'remoteJidAlt': '265257314418826@lid', 'fromMe': True, 'id': '3B4056DB7D26F201DC31', 'participant': '', 'addressingMode': 'pn'}, 'pushName': 'Sedat Bayraklı', 'status': 'SERVER_ACK', 'message': {'conversation': '!ciro dün'}, 'messageType': 'conversation', 'messageTimestamp': 1771627303, 'instanceId': '69207082-e139-401c-8137-effd95ae20a8', 'source': 'unknown'}, 'destination': 'https://unshrived-introversive-franchesca.ngrok-free.dev/webhook', 'date_time': '2026-02-21T01:41:43.348Z', 'sender': '905497600209@s.whatsapp.net', 'server_url': 'http://evolution_api', 'apikey': 'F43C73BD7FE1-46ED-A756-DC20224E8D8C'}
+2026-02-21 01:41:43,541 - WhatsAppBot - INFO - Message from 905497600209: !ciro dün...
+2026-02-21 01:41:43,618 - EvolutionAPI - INFO - Sending message to 905497600209@s.whatsapp.net
+2026-02-21 01:41:44,374 - EvolutionAPI - INFO - Message sent successfully to 905497600209@s.whatsapp.net
+2026-02-21 01:43:07,280 - WhatsAppBot - INFO - Shutting down...
+2026-02-21 01:43:07,280 - Database - INFO - Disconnected from MSSQL
+2026-02-21 01:43:11,856 - WhatsAppBot - INFO - Starting WhatsApp MSSQL Bot...
+2026-02-21 01:43:12,751 - Database - INFO - Connected to MSSQL: 192.168.10.10:1433/Rami2020
+2026-02-21 01:43:12,752 - WhatsAppBot - INFO - Database connection established
+2026-02-21 01:43:12,971 - WhatsAppBot - WARNING - Evolution API connection check failed
+2026-02-21 01:43:54,347 - WhatsAppBot - INFO - Received webhook payload
+2026-02-21 01:43:54,348 - WhatsAppBot - WARNING - Raw Payload: {'event': 'messages.upsert', 'instance': 'sedat', 'data': {'key': {'remoteJid': '905497600209@s.whatsapp.net', 'remoteJidAlt': '265257314418826@lid', 'fromMe': True, 'id': '3BF350F7C4206C6E6F3F', 'participant': '', 'addressingMode': 'pn'}, 'pushName': 'Sedat Bayraklı', 'status': 'SERVER_ACK', 'message': {'conversation': '!ciro dün'}, 'messageType': 'conversation', 'messageTimestamp': 1771627433, 'instanceId': '69207082-e139-401c-8137-effd95ae20a8', 'source': 'unknown'}, 'destination': 'https://unshrived-introversive-franchesca.ngrok-free.dev/webhook', 'date_time': '2026-02-21T01:43:54.174Z', 'sender': '905497600209@s.whatsapp.net', 'server_url': 'http://evolution_api', 'apikey': 'F43C73BD7FE1-46ED-A756-DC20224E8D8C'}
+2026-02-21 01:43:54,348 - WhatsAppBot - INFO - Message from 905497600209: !ciro dün...
+2026-02-21 01:43:54,420 - EvolutionAPI - INFO - Sending message to 905497600209@s.whatsapp.net
+2026-02-21 01:43:55,253 - EvolutionAPI - INFO - Message sent successfully to 905497600209@s.whatsapp.net
+2026-02-21 01:49:55,024 - WhatsAppBot - INFO - Shutting down...
+2026-02-21 01:49:55,024 - Database - INFO - Disconnected from MSSQL
+2026-02-21 01:50:01,364 - WhatsAppBot - INFO - Starting WhatsApp MSSQL Bot...
+2026-02-21 01:50:02,210 - Database - INFO - Connected to MSSQL: 192.168.10.10:1433/Rami2020
+2026-02-21 01:50:02,210 - WhatsAppBot - INFO - Database connection established
+2026-02-21 01:50:02,477 - WhatsAppBot - WARNING - Evolution API connection check failed
+2026-02-21 01:50:44,948 - WhatsAppBot - INFO - Received webhook payload
+2026-02-21 01:50:44,948 - WhatsAppBot - WARNING - Raw Payload: {'event': 'messages.upsert', 'instance': 'sedat', 'data': {'key': {'remoteJid': '905497600209@s.whatsapp.net', 'remoteJidAlt': '265257314418826@lid', 'fromMe': True, 'id': '3B2540F0F51C8879A1AF', 'participant': '', 'addressingMode': 'pn'}, 'pushName': 'Sedat Bayraklı', 'status': 'SERVER_ACK', 'message': {'conversation': 'muayene'}, 'messageType': 'conversation', 'messageTimestamp': 1771627844, 'instanceId': '69207082-e139-401c-8137-effd95ae20a8', 'source': 'unknown'}, 'destination': 'https://unshrived-introversive-franchesca.ngrok-free.dev/webhook', 'date_time': '2026-02-21T01:50:44.737Z', 'sender': '905497600209@s.whatsapp.net', 'server_url': 'http://evolution_api', 'apikey': 'F43C73BD7FE1-46ED-A756-DC20224E8D8C'}
+2026-02-21 01:50:44,948 - WhatsAppBot - INFO - Message from 905497600209: muayene...
+2026-02-21 01:50:53,599 - WhatsAppBot - INFO - Received webhook payload
+2026-02-21 01:50:53,599 - WhatsAppBot - WARNING - Raw Payload: {'event': 'messages.upsert', 'instance': 'sedat', 'data': {'key': {'remoteJid': '905497600209@s.whatsapp.net', 'remoteJidAlt': '265257314418826@lid', 'fromMe': True, 'id': '3B77F54787795AF955F9', 'participant': '', 'addressingMode': 'pn'}, 'pushName': 'Sedat Bayraklı', 'status': 'SERVER_ACK', 'message': {'conversation': '!muayene'}, 'messageType': 'conversation', 'messageTimestamp': 1771627853, 'instanceId': '69207082-e139-401c-8137-effd95ae20a8', 'source': 'unknown'}, 'destination': 'https://unshrived-introversive-franchesca.ngrok-free.dev/webhook', 'date_time': '2026-02-21T01:50:53.399Z', 'sender': '905497600209@s.whatsapp.net', 'server_url': 'http://evolution_api', 'apikey': 'F43C73BD7FE1-46ED-A756-DC20224E8D8C'}
+2026-02-21 01:50:53,600 - WhatsAppBot - INFO - Message from 905497600209: !muayene...
+2026-02-21 01:50:53,725 - EvolutionAPI - INFO - Sending message to 905497600209@s.whatsapp.net
+2026-02-21 01:50:54,584 - EvolutionAPI - INFO - Message sent successfully to 905497600209@s.whatsapp.net
+2026-02-21 01:53:21,496 - WhatsAppBot - INFO - Shutting down...
+2026-02-21 01:53:21,496 - Database - INFO - Disconnected from MSSQL
+2026-02-21 01:53:26,533 - WhatsAppBot - INFO - Starting WhatsApp MSSQL Bot...
+2026-02-21 01:53:27,380 - Database - INFO - Connected to MSSQL: 192.168.10.10:1433/Rami2020
+2026-02-21 01:53:27,380 - WhatsAppBot - INFO - Database connection established
+2026-02-21 01:53:27,581 - WhatsAppBot - WARNING - Evolution API connection check failed
+2026-02-21 01:53:52,663 - WhatsAppBot - INFO - Received webhook payload
+2026-02-21 01:53:52,663 - WhatsAppBot - WARNING - Raw Payload: {'event': 'messages.upsert', 'instance': 'sedat', 'data': {'key': {'remoteJid': '905497600209@s.whatsapp.net', 'remoteJidAlt': '265257314418826@lid', 'fromMe': True, 'id': '3BFE0C64A97375814854', 'participant': '', 'addressingMode': 'pn'}, 'pushName': 'Sedat Bayraklı', 'status': 'SERVER_ACK', 'message': {'conversation': '!Muayene'}, 'messageType': 'conversation', 'messageTimestamp': 1771628032, 'instanceId': '69207082-e139-401c-8137-effd95ae20a8', 'source': 'unknown'}, 'destination': 'https://unshrived-introversive-franchesca.ngrok-free.dev/webhook', 'date_time': '2026-02-21T01:53:52.480Z', 'sender': '905497600209@s.whatsapp.net', 'server_url': 'http://evolution_api', 'apikey': 'F43C73BD7FE1-46ED-A756-DC20224E8D8C'}
+2026-02-21 01:53:52,663 - WhatsAppBot - INFO - Message from 905497600209: !Muayene...
+2026-02-21 01:53:52,788 - EvolutionAPI - INFO - Sending message to 905497600209@s.whatsapp.net
+2026-02-21 01:53:53,439 - EvolutionAPI - INFO - Message sent successfully to 905497600209@s.whatsapp.net
+2026-02-21 01:54:50,168 - WhatsAppBot - INFO - Received webhook payload
+2026-02-21 01:54:50,168 - WhatsAppBot - WARNING - Raw Payload: {'event': 'messages.upsert', 'instance': 'sedat', 'data': {'key': {'remoteJid': '905497600209@s.whatsapp.net', 'remoteJidAlt': '265257314418826@lid', 'fromMe': True, 'id': '3B771CAAA40043BC2CEC', 'participant': '', 'addressingMode': 'pn'}, 'pushName': 'Sedat Bayraklı', 'status': 'SERVER_ACK', 'message': {'conversation': '!muayene dün'}, 'messageType': 'conversation', 'messageTimestamp': 1771628089, 'instanceId': '69207082-e139-401c-8137-effd95ae20a8', 'source': 'unknown'}, 'destination': 'https://unshrived-introversive-franchesca.ngrok-free.dev/webhook', 'date_time': '2026-02-21T01:54:49.964Z', 'sender': '905497600209@s.whatsapp.net', 'server_url': 'http://evolution_api', 'apikey': 'F43C73BD7FE1-46ED-A756-DC20224E8D8C'}
+2026-02-21 01:54:50,168 - WhatsAppBot - INFO - Message from 905497600209: !muayene dün...
+2026-02-21 01:54:50,229 - EvolutionAPI - INFO - Sending message to 905497600209@s.whatsapp.net
+2026-02-21 01:54:50,969 - EvolutionAPI - INFO - Message sent successfully to 905497600209@s.whatsapp.net
+2026-02-21 01:56:46,971 - WhatsAppBot - INFO - Shutting down...
+2026-02-21 01:56:46,972 - Database - INFO - Disconnected from MSSQL
+2026-02-21 01:56:51,104 - WhatsAppBot - INFO - Starting WhatsApp MSSQL Bot...
+2026-02-21 01:56:51,969 - Database - INFO - Connected to MSSQL: 192.168.10.10:1433/Rami2020
+2026-02-21 01:56:51,969 - WhatsAppBot - INFO - Database connection established
+2026-02-21 01:56:52,211 - WhatsAppBot - WARNING - Evolution API connection check failed
+2026-02-21 01:57:05,015 - WhatsAppBot - INFO - Received webhook payload
+2026-02-21 01:57:05,015 - WhatsAppBot - WARNING - Raw Payload: {'event': 'messages.upsert', 'instance': 'sedat', 'data': {'key': {'remoteJid': '905497600209@s.whatsapp.net', 'remoteJidAlt': '265257314418826@lid', 'fromMe': True, 'id': '3B85A33CD16052B89464', 'participant': '', 'addressingMode': 'pn'}, 'pushName': 'Sedat Bayraklı', 'status': 'SERVER_ACK', 'message': {'conversation': '!muayene dün'}, 'messageType': 'conversation', 'messageTimestamp': 1771628224, 'instanceId': '69207082-e139-401c-8137-effd95ae20a8', 'source': 'unknown'}, 'destination': 'https://unshrived-introversive-franchesca.ngrok-free.dev/webhook', 'date_time': '2026-02-21T01:57:04.799Z', 'sender': '905497600209@s.whatsapp.net', 'server_url': 'http://evolution_api', 'apikey': 'F43C73BD7FE1-46ED-A756-DC20224E8D8C'}
+2026-02-21 01:57:05,016 - WhatsAppBot - INFO - Message from 905497600209: !muayene dün...
+2026-02-21 01:57:05,185 - EvolutionAPI - INFO - Sending message to 905497600209@s.whatsapp.net
+2026-02-21 01:57:05,888 - EvolutionAPI - INFO - Message sent successfully to 905497600209@s.whatsapp.net
+2026-02-21 02:00:09,371 - WhatsAppBot - INFO - Received webhook payload
+2026-02-21 02:00:09,372 - WhatsAppBot - WARNING - Raw Payload: {'event': 'messages.upsert', 'instance': 'sedat', 'data': {'key': {'remoteJid': '905497600209@s.whatsapp.net', 'remoteJidAlt': '265257314418826@lid', 'fromMe': True, 'id': '3B57B204922A7974D916', 'participant': '', 'addressingMode': 'pn'}, 'pushName': 'Sedat Bayraklı', 'status': 'SERVER_ACK', 'message': {'conversation': '!muayene dün'}, 'messageType': 'conversation', 'messageTimestamp': 1771628409, 'instanceId': '69207082-e139-401c-8137-effd95ae20a8', 'source': 'unknown'}, 'destination': 'https://unshrived-introversive-franchesca.ngrok-free.dev/webhook', 'date_time': '2026-02-21T02:00:09.200Z', 'sender': '905497600209@s.whatsapp.net', 'server_url': 'http://evolution_api', 'apikey': 'F43C73BD7FE1-46ED-A756-DC20224E8D8C'}
+2026-02-21 02:00:09,372 - WhatsAppBot - INFO - Message from 905497600209: !muayene dün...
+2026-02-21 02:00:09,412 - EvolutionAPI - INFO - Sending message to 905497600209@s.whatsapp.net
+2026-02-21 02:00:10,108 - EvolutionAPI - INFO - Message sent successfully to 905497600209@s.whatsapp.net
+2026-02-21 02:02:17,335 - WhatsAppBot - INFO - Shutting down...
+2026-02-21 02:02:17,336 - Database - INFO - Disconnected from MSSQL
+2026-02-21 02:02:20,974 - WhatsAppBot - INFO - Starting WhatsApp MSSQL Bot...
+2026-02-21 02:02:21,832 - Database - INFO - Connected to MSSQL: 192.168.10.10:1433/Rami2020
+2026-02-21 02:02:21,832 - WhatsAppBot - INFO - Database connection established
+2026-02-21 02:02:22,133 - WhatsAppBot - WARNING - Evolution API connection check failed
+2026-02-21 02:03:25,457 - WhatsAppBot - INFO - Received webhook payload
+2026-02-21 02:03:25,457 - WhatsAppBot - WARNING - Raw Payload: {'event': 'messages.upsert', 'instance': 'sedat', 'data': {'key': {'remoteJid': '905497600209@s.whatsapp.net', 'remoteJidAlt': '265257314418826@lid', 'fromMe': True, 'id': '3B507E7A7C5C1E68C386', 'participant': '', 'addressingMode': 'pn'}, 'pushName': 'Sedat Bayraklı', 'status': 'SERVER_ACK', 'message': {'conversation': '!muayene dün'}, 'messageType': 'conversation', 'messageTimestamp': 1771628605, 'instanceId': '69207082-e139-401c-8137-effd95ae20a8', 'source': 'unknown'}, 'destination': 'https://unshrived-introversive-franchesca.ngrok-free.dev/webhook', 'date_time': '2026-02-21T02:03:25.267Z', 'sender': '905497600209@s.whatsapp.net', 'server_url': 'http://evolution_api', 'apikey': 'F43C73BD7FE1-46ED-A756-DC20224E8D8C'}
+2026-02-21 02:03:25,457 - WhatsAppBot - INFO - Message from 905497600209: !muayene dün...
+2026-02-21 02:03:26,326 - EvolutionAPI - INFO - Sending message to 905497600209@s.whatsapp.net
+2026-02-21 02:03:26,986 - EvolutionAPI - INFO - Message sent successfully to 905497600209@s.whatsapp.net
+2026-02-21 02:06:19,559 - WhatsAppBot - INFO - Shutting down...
+2026-02-21 02:06:19,559 - Database - INFO - Disconnected from MSSQL
+2026-02-21 02:06:22,660 - WhatsAppBot - INFO - Starting WhatsApp MSSQL Bot...
+2026-02-21 02:06:23,514 - Database - INFO - Connected to MSSQL: 192.168.10.10:1433/Rami2020
+2026-02-21 02:06:23,515 - WhatsAppBot - INFO - Database connection established
+2026-02-21 02:06:23,723 - WhatsAppBot - WARNING - Evolution API connection check failed
+2026-02-21 02:06:48,125 - WhatsAppBot - INFO - Received webhook payload
+2026-02-21 02:06:48,125 - WhatsAppBot - WARNING - Raw Payload: {'event': 'messages.upsert', 'instance': 'sedat', 'data': {'key': {'remoteJid': '905497600209@s.whatsapp.net', 'remoteJidAlt': '265257314418826@lid', 'fromMe': True, 'id': '3B13E6E708BD284413E7', 'participant': '', 'addressingMode': 'pn'}, 'pushName': 'Sedat Bayraklı', 'status': 'SERVER_ACK', 'message': {'conversation': '!muayene dün'}, 'messageType': 'conversation', 'messageTimestamp': 1771628807, 'instanceId': '69207082-e139-401c-8137-effd95ae20a8', 'source': 'unknown'}, 'destination': 'https://unshrived-introversive-franchesca.ngrok-free.dev/webhook', 'date_time': '2026-02-21T02:06:47.907Z', 'sender': '905497600209@s.whatsapp.net', 'server_url': 'http://evolution_api', 'apikey': 'F43C73BD7FE1-46ED-A756-DC20224E8D8C'}
+2026-02-21 02:06:48,125 - WhatsAppBot - INFO - Message from 905497600209: !muayene dün...
+2026-02-21 02:06:48,816 - EvolutionAPI - INFO - Sending message to 905497600209@s.whatsapp.net
+2026-02-21 02:06:49,571 - EvolutionAPI - INFO - Message sent successfully to 905497600209@s.whatsapp.net
+2026-02-21 02:10:37,780 - WhatsAppBot - INFO - Shutting down...
+2026-02-21 02:10:37,781 - Database - INFO - Disconnected from MSSQL
+2026-02-21 02:12:09,709 - WhatsAppBot - INFO - Starting WhatsApp MSSQL Bot...
+2026-02-21 02:12:10,555 - Database - INFO - Connected to MSSQL: 192.168.10.10:1433/Rami2020
+2026-02-21 02:12:10,555 - WhatsAppBot - INFO - Database connection established
+2026-02-21 02:12:10,790 - WhatsAppBot - WARNING - Evolution API connection check failed
+2026-02-21 02:12:47,945 - WhatsAppBot - INFO - Received webhook payload
+2026-02-21 02:12:47,945 - WhatsAppBot - WARNING - Raw Payload: {'event': 'messages.upsert', 'instance': 'sedat', 'data': {'key': {'remoteJid': '905497600209@s.whatsapp.net', 'remoteJidAlt': '265257314418826@lid', 'fromMe': True, 'id': '3BF17094AB2A1DA3648D', 'participant': '', 'addressingMode': 'pn'}, 'pushName': 'Sedat Bayraklı', 'status': 'SERVER_ACK', 'message': {'conversation': '!muayene dün'}, 'messageType': 'conversation', 'messageTimestamp': 1771629167, 'instanceId': '69207082-e139-401c-8137-effd95ae20a8', 'source': 'unknown'}, 'destination': 'https://unshrived-introversive-franchesca.ngrok-free.dev/webhook', 'date_time': '2026-02-21T02:12:47.763Z', 'sender': '905497600209@s.whatsapp.net', 'server_url': 'http://evolution_api', 'apikey': 'F43C73BD7FE1-46ED-A756-DC20224E8D8C'}
+2026-02-21 02:12:47,945 - WhatsAppBot - INFO - Message from 905497600209: !muayene dün...
+2026-02-21 02:12:48,751 - EvolutionAPI - INFO - Sending message to 905497600209@s.whatsapp.net
+2026-02-21 02:12:49,509 - EvolutionAPI - INFO - Message sent successfully to 905497600209@s.whatsapp.net
+2026-02-21 02:17:59,081 - WhatsAppBot - INFO - Shutting down...
+2026-02-21 02:17:59,081 - Database - INFO - Disconnected from MSSQL
+2026-02-21 02:18:02,298 - WhatsAppBot - INFO - Starting WhatsApp MSSQL Bot...
+2026-02-21 02:18:03,156 - Database - INFO - Connected to MSSQL: 192.168.10.10:1433/Rami2020
+2026-02-21 02:18:03,156 - WhatsAppBot - INFO - Database connection established
+2026-02-21 02:18:03,443 - WhatsAppBot - WARNING - Evolution API connection check failed
+2026-02-21 02:18:28,623 - WhatsAppBot - INFO - Received webhook payload
+2026-02-21 02:18:28,623 - WhatsAppBot - WARNING - Raw Payload: {'event': 'messages.upsert', 'instance': 'sedat', 'data': {'key': {'remoteJid': '905497600209@s.whatsapp.net', 'remoteJidAlt': '265257314418826@lid', 'fromMe': True, 'id': '3B9A377FB174E2F267F3', 'participant': '', 'addressingMode': 'pn'}, 'pushName': 'Sedat Bayraklı', 'status': 'SERVER_ACK', 'message': {'conversation': '!muayene dün'}, 'messageType': 'conversation', 'messageTimestamp': 1771629508, 'instanceId': '69207082-e139-401c-8137-effd95ae20a8', 'source': 'unknown'}, 'destination': 'https://unshrived-introversive-franchesca.ngrok-free.dev/webhook', 'date_time': '2026-02-21T02:18:28.411Z', 'sender': '905497600209@s.whatsapp.net', 'server_url': 'http://evolution_api', 'apikey': 'F43C73BD7FE1-46ED-A756-DC20224E8D8C'}
+2026-02-21 02:18:28,624 - WhatsAppBot - INFO - Message from 905497600209: !muayene dün...
+2026-02-21 02:18:30,053 - EvolutionAPI - INFO - Sending message to 905497600209@s.whatsapp.net
+2026-02-21 02:18:30,814 - EvolutionAPI - INFO - Message sent successfully to 905497600209@s.whatsapp.net
+2026-02-21 02:24:47,292 - WhatsAppBot - INFO - Shutting down...
+2026-02-21 02:24:47,292 - Database - INFO - Disconnected from MSSQL
+2026-02-21 02:24:53,436 - WhatsAppBot - INFO - Starting WhatsApp MSSQL Bot...
+2026-02-21 02:24:54,289 - Database - INFO - Connected to MSSQL: 192.168.10.10:1433/Rami2020
+2026-02-21 02:24:54,289 - WhatsAppBot - INFO - Database connection established
+2026-02-21 02:24:54,522 - WhatsAppBot - WARNING - Evolution API connection check failed
+2026-02-21 02:26:37,905 - WhatsAppBot - INFO - Shutting down...
+2026-02-21 02:26:37,905 - Database - INFO - Disconnected from MSSQL
+2026-02-21 02:26:41,009 - WhatsAppBot - INFO - Starting WhatsApp MSSQL Bot...
+2026-02-21 02:26:41,926 - Database - INFO - Connected to MSSQL: 192.168.10.10:1433/Rami2020
+2026-02-21 02:26:41,926 - WhatsAppBot - INFO - Database connection established
+2026-02-21 02:26:42,155 - WhatsAppBot - WARNING - Evolution API connection check failed
+2026-02-21 02:27:30,844 - WhatsAppBot - INFO - Received webhook payload
+2026-02-21 02:27:30,844 - WhatsAppBot - WARNING - Raw Payload: {'event': 'messages.upsert', 'instance': 'sedat', 'data': {'key': {'remoteJid': '905497600209@s.whatsapp.net', 'remoteJidAlt': '265257314418826@lid', 'fromMe': True, 'id': '3B9DFEDE689A9B6A2788', 'participant': '', 'addressingMode': 'pn'}, 'pushName': 'Sedat Bayraklı', 'status': 'SERVER_ACK', 'message': {'conversation': '!stok parol'}, 'messageType': 'conversation', 'messageTimestamp': 1771630050, 'instanceId': '69207082-e139-401c-8137-effd95ae20a8', 'source': 'unknown'}, 'destination': 'https://unshrived-introversive-franchesca.ngrok-free.dev/webhook', 'date_time': '2026-02-21T02:27:30.618Z', 'sender': '905497600209@s.whatsapp.net', 'server_url': 'http://evolution_api', 'apikey': 'F43C73BD7FE1-46ED-A756-DC20224E8D8C'}
+2026-02-21 02:27:30,844 - WhatsAppBot - INFO - Message from 905497600209: !stok parol...
+2026-02-21 02:27:31,490 - EvolutionAPI - INFO - Sending message to 905497600209@s.whatsapp.net
+2026-02-21 02:27:32,202 - EvolutionAPI - INFO - Message sent successfully to 905497600209@s.whatsapp.net
+2026-02-21 02:29:16,708 - WhatsAppBot - INFO - Shutting down...
+2026-02-21 02:29:16,708 - Database - INFO - Disconnected from MSSQL
+2026-02-21 02:29:20,312 - WhatsAppBot - INFO - Starting WhatsApp MSSQL Bot...
+2026-02-21 02:29:21,916 - Database - INFO - Connected to MSSQL: 192.168.10.10:1433/Rami2020
+2026-02-21 02:29:21,916 - WhatsAppBot - INFO - Database connection established
+2026-02-21 02:29:22,330 - WhatsAppBot - WARNING - Evolution API connection check failed
+2026-02-21 02:29:59,013 - WhatsAppBot - INFO - Received webhook payload
+2026-02-21 02:29:59,013 - WhatsAppBot - WARNING - Raw Payload: {'event': 'messages.upsert', 'instance': 'sedat', 'data': {'key': {'remoteJid': '905497600209@s.whatsapp.net', 'remoteJidAlt': '265257314418826@lid', 'fromMe': True, 'id': '3B2E82F3DCAD975F1143', 'participant': '', 'addressingMode': 'pn'}, 'pushName': 'Sedat Bayraklı', 'status': 'SERVER_ACK', 'message': {'conversation': '!stok parol'}, 'messageType': 'conversation', 'messageTimestamp': 1771630198, 'instanceId': '69207082-e139-401c-8137-effd95ae20a8', 'source': 'unknown'}, 'destination': 'https://unshrived-introversive-franchesca.ngrok-free.dev/webhook', 'date_time': '2026-02-21T02:29:58.818Z', 'sender': '905497600209@s.whatsapp.net', 'server_url': 'http://evolution_api', 'apikey': 'F43C73BD7FE1-46ED-A756-DC20224E8D8C'}
+2026-02-21 02:29:59,013 - WhatsAppBot - INFO - Message from 905497600209: !stok parol...
+2026-02-21 02:29:59,665 - EvolutionAPI - INFO - Sending message to 905497600209@s.whatsapp.net
+2026-02-21 02:30:00,375 - EvolutionAPI - INFO - Message sent successfully to 905497600209@s.whatsapp.net
+2026-02-21 02:31:49,824 - WhatsAppBot - INFO - Shutting down...
+2026-02-21 02:31:49,824 - Database - INFO - Disconnected from MSSQL
+2026-02-21 02:31:54,400 - WhatsAppBot - INFO - Starting WhatsApp MSSQL Bot...
+2026-02-21 02:31:55,243 - Database - INFO - Connected to MSSQL: 192.168.10.10:1433/Rami2020
+2026-02-21 02:31:55,243 - WhatsAppBot - INFO - Database connection established
+2026-02-21 02:31:55,435 - WhatsAppBot - WARNING - Evolution API connection check failed
+2026-02-21 02:37:14,039 - WhatsAppBot - INFO - Shutting down...
+2026-02-21 02:37:14,039 - Database - INFO - Disconnected from MSSQL
+2026-02-21 02:37:18,051 - WhatsAppBot - INFO - Starting WhatsApp MSSQL Bot...
+2026-02-21 02:37:18,893 - Database - INFO - Connected to MSSQL: 192.168.10.10:1433/Rami2020
+2026-02-21 02:37:18,893 - WhatsAppBot - INFO - Database connection established
+2026-02-21 02:37:19,129 - WhatsAppBot - WARNING - Evolution API connection check failed
+2026-02-21 02:38:45,870 - WhatsAppBot - INFO - Received webhook payload
+2026-02-21 02:38:45,870 - WhatsAppBot - WARNING - Raw Payload: {'event': 'messages.upsert', 'instance': 'sedat', 'data': {'key': {'remoteJid': '905497600209@s.whatsapp.net', 'remoteJidAlt': '265257314418826@lid', 'fromMe': True, 'id': '3B8D34851767A269ADDD', 'participant': '', 'addressingMode': 'pn'}, 'pushName': 'Sedat Bayraklı', 'status': 'SERVER_ACK', 'message': {'conversation': '!muayene'}, 'messageType': 'conversation', 'messageTimestamp': 1771630725, 'instanceId': '69207082-e139-401c-8137-effd95ae20a8', 'source': 'unknown'}, 'destination': 'https://unshrived-introversive-franchesca.ngrok-free.dev/webhook', 'date_time': '2026-02-21T02:38:45.657Z', 'sender': '905497600209@s.whatsapp.net', 'server_url': 'http://evolution_api', 'apikey': 'F43C73BD7FE1-46ED-A756-DC20224E8D8C'}
+2026-02-21 02:38:45,870 - WhatsAppBot - INFO - Message from 905497600209: !muayene...
+2026-02-21 02:38:47,225 - EvolutionAPI - INFO - Sending message to 905497600209@s.whatsapp.net
+2026-02-21 02:38:47,994 - EvolutionAPI - INFO - Message sent successfully to 905497600209@s.whatsapp.net
+2026-02-21 02:38:57,713 - WhatsAppBot - INFO - Received webhook payload
+2026-02-21 02:38:57,714 - WhatsAppBot - WARNING - Raw Payload: {'event': 'messages.upsert', 'instance': 'sedat', 'data': {'key': {'remoteJid': '905497600209@s.whatsapp.net', 'remoteJidAlt': '265257314418826@lid', 'fromMe': True, 'id': '3B2AC731E22997EB96B7', 'participant': '', 'addressingMode': 'pn'}, 'pushName': 'Sedat Bayraklı', 'status': 'SERVER_ACK', 'message': {'conversation': '!tahsilat'}, 'messageType': 'conversation', 'messageTimestamp': 1771630737, 'instanceId': '69207082-e139-401c-8137-effd95ae20a8', 'source': 'unknown'}, 'destination': 'https://unshrived-introversive-franchesca.ngrok-free.dev/webhook', 'date_time': '2026-02-21T02:38:57.540Z', 'sender': '905497600209@s.whatsapp.net', 'server_url': 'http://evolution_api', 'apikey': 'F43C73BD7FE1-46ED-A756-DC20224E8D8C'}
+2026-02-21 02:38:57,714 - WhatsAppBot - INFO - Message from 905497600209: !tahsilat...
+2026-02-21 02:38:57,761 - Database - ERROR - Query execution error: (208, b"Invalid object name 'RAPOR_GUNLUK_TAHSILAT'.DB-Lib error message 20018, severity 16:\nGeneral SQL Server error: Check messages from the SQL Server\n")
+2026-02-21 02:38:57,761 - CommandProcessor - ERROR - Query execution error: (208, b"Invalid object name 'RAPOR_GUNLUK_TAHSILAT'.DB-Lib error message 20018, severity 16:\nGeneral SQL Server error: Check messages from the SQL Server\n")
+2026-02-21 02:38:57,761 - EvolutionAPI - INFO - Sending message to 905497600209@s.whatsapp.net
+2026-02-21 02:38:58,416 - EvolutionAPI - INFO - Message sent successfully to 905497600209@s.whatsapp.net
+2026-02-21 02:39:10,591 - WhatsAppBot - INFO - Received webhook payload
+2026-02-21 02:39:10,591 - WhatsAppBot - WARNING - Raw Payload: {'event': 'messages.upsert', 'instance': 'sedat', 'data': {'key': {'remoteJid': '905497600209@s.whatsapp.net', 'remoteJidAlt': '265257314418826@lid', 'fromMe': True, 'id': '3BC415C089279A0240D0', 'participant': '', 'addressingMode': 'pn'}, 'pushName': 'Sedat Bayraklı', 'status': 'SERVER_ACK', 'message': {'conversation': '!ciro'}, 'messageType': 'conversation', 'messageTimestamp': 1771630750, 'instanceId': '69207082-e139-401c-8137-effd95ae20a8', 'source': 'unknown'}, 'destination': 'https://unshrived-introversive-franchesca.ngrok-free.dev/webhook', 'date_time': '2026-02-21T02:39:10.420Z', 'sender': '905497600209@s.whatsapp.net', 'server_url': 'http://evolution_api', 'apikey': 'F43C73BD7FE1-46ED-A756-DC20224E8D8C'}
+2026-02-21 02:39:10,591 - WhatsAppBot - INFO - Message from 905497600209: !ciro...
+2026-02-21 02:39:10,677 - EvolutionAPI - INFO - Sending message to 905497600209@s.whatsapp.net
+2026-02-21 02:39:11,392 - EvolutionAPI - INFO - Message sent successfully to 905497600209@s.whatsapp.net
+2026-02-21 02:39:37,540 - WhatsAppBot - INFO - Received webhook payload
+2026-02-21 02:39:37,540 - WhatsAppBot - WARNING - Raw Payload: {'event': 'messages.upsert', 'instance': 'sedat', 'data': {'key': {'remoteJid': '905497600209@s.whatsapp.net', 'remoteJidAlt': '265257314418826@lid', 'fromMe': True, 'id': '3BE63E7AC602B27A2DFA', 'participant': '', 'addressingMode': 'pn'}, 'pushName': 'Sedat Bayraklı', 'status': 'SERVER_ACK', 'message': {'conversation': '!stok curus'}, 'messageType': 'conversation', 'messageTimestamp': 1771630777, 'instanceId': '69207082-e139-401c-8137-effd95ae20a8', 'source': 'unknown'}, 'destination': 'https://unshrived-introversive-franchesca.ngrok-free.dev/webhook', 'date_time': '2026-02-21T02:39:37.381Z', 'sender': '905497600209@s.whatsapp.net', 'server_url': 'http://evolution_api', 'apikey': 'F43C73BD7FE1-46ED-A756-DC20224E8D8C'}
+2026-02-21 02:39:37,540 - WhatsAppBot - INFO - Message from 905497600209: !stok curus...
+2026-02-21 02:39:37,976 - EvolutionAPI - INFO - Sending message to 905497600209@s.whatsapp.net
+2026-02-21 02:39:38,835 - EvolutionAPI - INFO - Message sent successfully to 905497600209@s.whatsapp.net
+2026-02-21 02:39:52,868 - WhatsAppBot - INFO - Received webhook payload
+2026-02-21 02:39:52,868 - WhatsAppBot - WARNING - Raw Payload: {'event': 'messages.upsert', 'instance': 'sedat', 'data': {'key': {'remoteJid': '905497600209@s.whatsapp.net', 'remoteJidAlt': '265257314418826@lid', 'fromMe': True, 'id': '3BA6ADB25FBB21B53143', 'participant': '', 'addressingMode': 'pn'}, 'pushName': 'Sedat Bayraklı', 'status': 'SERVER_ACK', 'message': {'conversation': '!stok deksa'}, 'messageType': 'conversation', 'messageTimestamp': 1771630792, 'instanceId': '69207082-e139-401c-8137-effd95ae20a8', 'source': 'unknown'}, 'destination': 'https://unshrived-introversive-franchesca.ngrok-free.dev/webhook', 'date_time': '2026-02-21T02:39:52.672Z', 'sender': '905497600209@s.whatsapp.net', 'server_url': 'http://evolution_api', 'apikey': 'F43C73BD7FE1-46ED-A756-DC20224E8D8C'}
+2026-02-21 02:39:52,868 - WhatsAppBot - INFO - Message from 905497600209: !stok deksa...
+2026-02-21 02:39:53,580 - EvolutionAPI - INFO - Sending message to 905497600209@s.whatsapp.net
+2026-02-21 02:39:54,298 - EvolutionAPI - INFO - Message sent successfully to 905497600209@s.whatsapp.net
+2026-02-21 02:40:10,787 - WhatsAppBot - INFO - Received webhook payload
+2026-02-21 02:40:10,787 - WhatsAppBot - WARNING - Raw Payload: {'event': 'messages.upsert', 'instance': 'sedat', 'data': {'key': {'remoteJid': '905497600209@s.whatsapp.net', 'remoteJidAlt': '265257314418826@lid', 'fromMe': True, 'id': '3BE534AB21C3E7C1BFEA', 'participant': '', 'addressingMode': 'pn'}, 'pushName': 'Sedat Bayraklı', 'status': 'SERVER_ACK', 'message': {'conversation': '!yardım'}, 'messageType': 'conversation', 'messageTimestamp': 1771630810, 'instanceId': '69207082-e139-401c-8137-effd95ae20a8', 'source': 'unknown'}, 'destination': 'https://unshrived-introversive-franchesca.ngrok-free.dev/webhook', 'date_time': '2026-02-21T02:40:10.585Z', 'sender': '905497600209@s.whatsapp.net', 'server_url': 'http://evolution_api', 'apikey': 'F43C73BD7FE1-46ED-A756-DC20224E8D8C'}
+2026-02-21 02:40:10,788 - WhatsAppBot - INFO - Message from 905497600209: !yardım...
+2026-02-21 02:41:36,474 - WhatsAppBot - INFO - Shutting down...
+2026-02-21 02:41:36,475 - Database - INFO - Disconnected from MSSQL
+2026-02-21 02:41:40,256 - WhatsAppBot - INFO - Starting WhatsApp MSSQL Bot...
+2026-02-21 02:41:41,102 - Database - INFO - Connected to MSSQL: 192.168.10.10:1433/Rami2020
+2026-02-21 02:41:41,102 - WhatsAppBot - INFO - Database connection established
+2026-02-21 02:41:41,305 - WhatsAppBot - WARNING - Evolution API connection check failed
+2026-02-21 02:42:14,483 - WhatsAppBot - INFO - Received webhook payload
+2026-02-21 02:42:14,483 - WhatsAppBot - WARNING - Raw Payload: {'event': 'messages.upsert', 'instance': 'sedat', 'data': {'key': {'remoteJid': '905497600209@s.whatsapp.net', 'remoteJidAlt': '265257314418826@lid', 'fromMe': True, 'id': '3BB5B61FF789F2880F79', 'participant': '', 'addressingMode': 'pn'}, 'pushName': 'Sedat Bayraklı', 'status': 'SERVER_ACK', 'message': {'conversation': '!yardım'}, 'messageType': 'conversation', 'messageTimestamp': 1771630933, 'instanceId': '69207082-e139-401c-8137-effd95ae20a8', 'source': 'unknown'}, 'destination': 'https://unshrived-introversive-franchesca.ngrok-free.dev/webhook', 'date_time': '2026-02-21T02:42:13.820Z', 'sender': '905497600209@s.whatsapp.net', 'server_url': 'http://evolution_api', 'apikey': 'F43C73BD7FE1-46ED-A756-DC20224E8D8C'}
+2026-02-21 02:42:14,483 - WhatsAppBot - INFO - Message from 905497600209: !yardım...
+2026-02-21 02:42:14,483 - EvolutionAPI - INFO - Sending message to 905497600209@s.whatsapp.net
+2026-02-21 02:42:15,609 - EvolutionAPI - INFO - Message sent successfully to 905497600209@s.whatsapp.net
+2026-02-21 02:42:46,998 - WhatsAppBot - INFO - Received webhook payload
+2026-02-21 02:42:46,998 - WhatsAppBot - WARNING - Raw Payload: {'event': 'messages.upsert', 'instance': 'sedat', 'data': {'key': {'remoteJid': '905497600209@s.whatsapp.net', 'remoteJidAlt': '265257314418826@lid', 'fromMe': True, 'id': '3B7F661118705A7E6E5A', 'participant': '', 'addressingMode': 'pn'}, 'pushName': 'Sedat Bayraklı', 'status': 'SERVER_ACK', 'message': {'conversation': '!test'}, 'messageType': 'conversation', 'messageTimestamp': 1771630966, 'instanceId': '69207082-e139-401c-8137-effd95ae20a8', 'source': 'unknown'}, 'destination': 'https://unshrived-introversive-franchesca.ngrok-free.dev/webhook', 'date_time': '2026-02-21T02:42:46.838Z', 'sender': '905497600209@s.whatsapp.net', 'server_url': 'http://evolution_api', 'apikey': 'F43C73BD7FE1-46ED-A756-DC20224E8D8C'}
+2026-02-21 02:42:46,998 - WhatsAppBot - INFO - Message from 905497600209: !test...
+2026-02-21 02:42:47,252 - EvolutionAPI - INFO - Sending message to 905497600209@s.whatsapp.net
+2026-02-21 02:42:47,907 - EvolutionAPI - INFO - Message sent successfully to 905497600209@s.whatsapp.net
+2026-02-21 02:44:37,958 - WhatsAppBot - INFO - Received webhook payload
+2026-02-21 02:44:37,958 - WhatsAppBot - WARNING - Raw Payload: {'event': 'messages.upsert', 'instance': 'sedat', 'data': {'key': {'remoteJid': '905497600209@s.whatsapp.net', 'remoteJidAlt': '265257314418826@lid', 'fromMe': True, 'id': '3B80BE1EF0563B16FBEF', 'participant': '', 'addressingMode': 'pn'}, 'pushName': 'Sedat Bayraklı', 'status': 'SERVER_ACK', 'message': {'conversation': '!muayene'}, 'messageType': 'conversation', 'messageTimestamp': 1771631077, 'instanceId': '69207082-e139-401c-8137-effd95ae20a8', 'source': 'unknown'}, 'destination': 'https://unshrived-introversive-franchesca.ngrok-free.dev/webhook', 'date_time': '2026-02-21T02:44:37.743Z', 'sender': '905497600209@s.whatsapp.net', 'server_url': 'http://evolution_api', 'apikey': 'F43C73BD7FE1-46ED-A756-DC20224E8D8C'}
+2026-02-21 02:44:37,958 - WhatsAppBot - INFO - Message from 905497600209: !muayene...
+2026-02-21 02:44:38,005 - EvolutionAPI - INFO - Sending message to 905497600209@s.whatsapp.net
+2026-02-21 02:44:38,879 - EvolutionAPI - INFO - Message sent successfully to 905497600209@s.whatsapp.net
+2026-02-21 02:44:46,061 - WhatsAppBot - INFO - Received webhook payload
+2026-02-21 02:44:46,061 - WhatsAppBot - WARNING - Raw Payload: {'event': 'messages.upsert', 'instance': 'sedat', 'data': {'key': {'remoteJid': '905497600209@s.whatsapp.net', 'remoteJidAlt': '265257314418826@lid', 'fromMe': True, 'id': '3B565106F0409E332073', 'participant': '', 'addressingMode': 'pn'}, 'pushName': 'Sedat Bayraklı', 'status': 'SERVER_ACK', 'message': {'conversation': '!test'}, 'messageType': 'conversation', 'messageTimestamp': 1771631085, 'instanceId': '69207082-e139-401c-8137-effd95ae20a8', 'source': 'unknown'}, 'destination': 'https://unshrived-introversive-franchesca.ngrok-free.dev/webhook', 'date_time': '2026-02-21T02:44:45.873Z', 'sender': '905497600209@s.whatsapp.net', 'server_url': 'http://evolution_api', 'apikey': 'F43C73BD7FE1-46ED-A756-DC20224E8D8C'}
+2026-02-21 02:44:46,061 - WhatsAppBot - INFO - Message from 905497600209: !test...
+2026-02-21 02:44:46,153 - EvolutionAPI - INFO - Sending message to 905497600209@s.whatsapp.net
+2026-02-21 02:44:46,811 - EvolutionAPI - INFO - Message sent successfully to 905497600209@s.whatsapp.net
+2026-02-21 02:44:51,865 - WhatsAppBot - INFO - Shutting down...
+2026-02-21 02:44:51,865 - Database - INFO - Disconnected from MSSQL
+2026-02-21 02:44:56,257 - WhatsAppBot - INFO - Starting WhatsApp MSSQL Bot...
+2026-02-21 02:44:57,116 - Database - INFO - Connected to MSSQL: 192.168.10.10:1433/Rami2020
+2026-02-21 02:44:57,116 - WhatsAppBot - INFO - Database connection established
+2026-02-21 02:44:57,194 - WhatsAppBot - WARNING - Evolution API connection check failed
+2026-02-21 02:45:27,205 - WhatsAppBot - INFO - Received webhook payload
+2026-02-21 02:45:27,205 - WhatsAppBot - WARNING - Raw Payload: {'event': 'messages.upsert', 'instance': 'sedat', 'data': {'key': {'remoteJid': '905497600209@s.whatsapp.net', 'remoteJidAlt': '265257314418826@lid', 'fromMe': True, 'id': '3BB4FEB2B98AB0279D92', 'participant': '', 'addressingMode': 'pn'}, 'pushName': 'Sedat Bayraklı', 'status': 'SERVER_ACK', 'message': {'conversation': '!test'}, 'messageType': 'conversation', 'messageTimestamp': 1771631126, 'instanceId': '69207082-e139-401c-8137-effd95ae20a8', 'source': 'unknown'}, 'destination': 'https://unshrived-introversive-franchesca.ngrok-free.dev/webhook', 'date_time': '2026-02-21T02:45:27.010Z', 'sender': '905497600209@s.whatsapp.net', 'server_url': 'http://evolution_api', 'apikey': 'F43C73BD7FE1-46ED-A756-DC20224E8D8C'}
+2026-02-21 02:45:27,205 - WhatsAppBot - INFO - Message from 905497600209: !test...
+2026-02-21 02:45:27,509 - EvolutionAPI - INFO - Sending message to 905497600209@s.whatsapp.net
+2026-02-21 02:45:28,145 - EvolutionAPI - INFO - Message sent successfully to 905497600209@s.whatsapp.net
+2026-02-21 02:46:10,580 - WhatsAppBot - INFO - Received webhook payload
+2026-02-21 02:46:10,580 - WhatsAppBot - WARNING - Raw Payload: {'event': 'messages.upsert', 'instance': 'sedat', 'data': {'key': {'remoteJid': '905497600209@s.whatsapp.net', 'remoteJidAlt': '265257314418826@lid', 'fromMe': True, 'id': '3BE1E33139544B89938C', 'participant': '', 'addressingMode': 'pn'}, 'pushName': 'Sedat Bayraklı', 'status': 'SERVER_ACK', 'message': {'conversation': '!ciro'}, 'messageType': 'conversation', 'messageTimestamp': 1771631170, 'instanceId': '69207082-e139-401c-8137-effd95ae20a8', 'source': 'unknown'}, 'destination': 'https://unshrived-introversive-franchesca.ngrok-free.dev/webhook', 'date_time': '2026-02-21T02:46:10.417Z', 'sender': '905497600209@s.whatsapp.net', 'server_url': 'http://evolution_api', 'apikey': 'F43C73BD7FE1-46ED-A756-DC20224E8D8C'}
+2026-02-21 02:46:10,580 - WhatsAppBot - INFO - Message from 905497600209: !ciro...
+2026-02-21 02:46:10,662 - EvolutionAPI - INFO - Sending message to 905497600209@s.whatsapp.net
+2026-02-21 02:46:11,438 - EvolutionAPI - INFO - Message sent successfully to 905497600209@s.whatsapp.net
+2026-02-21 02:47:30,715 - WhatsAppBot - INFO - Shutting down...
+2026-02-21 02:47:30,715 - Database - INFO - Disconnected from MSSQL
+2026-02-21 02:47:33,176 - WhatsAppBot - INFO - Starting WhatsApp MSSQL Bot...
+2026-02-21 02:47:33,940 - Database - INFO - Connected to MSSQL: 192.168.10.10:1433/Rami2020
+2026-02-21 02:47:33,940 - WhatsAppBot - INFO - Database connection established
+2026-02-21 02:47:34,018 - WhatsAppBot - INFO - Evolution API connection OK
+2026-02-21 02:48:04,856 - WhatsAppBot - INFO - Received webhook payload
+2026-02-21 02:48:04,856 - WhatsAppBot - WARNING - Raw Payload: {'event': 'messages.upsert', 'instance': 'sedat', 'data': {'key': {'remoteJid': '905497600209@s.whatsapp.net', 'remoteJidAlt': '265257314418826@lid', 'fromMe': True, 'id': '3BEF37F5CF6CDD17E922', 'participant': '', 'addressingMode': 'pn'}, 'pushName': 'Sedat Bayraklı', 'status': 'SERVER_ACK', 'message': {'conversation': '!test'}, 'messageType': 'conversation', 'messageTimestamp': 1771631284, 'instanceId': '69207082-e139-401c-8137-effd95ae20a8', 'source': 'unknown'}, 'destination': 'https://unshrived-introversive-franchesca.ngrok-free.dev/webhook', 'date_time': '2026-02-21T02:48:04.670Z', 'sender': '905497600209@s.whatsapp.net', 'server_url': 'http://evolution_api', 'apikey': 'F43C73BD7FE1-46ED-A756-DC20224E8D8C'}
+2026-02-21 02:48:04,856 - WhatsAppBot - INFO - Message from 905497600209: !test...
+2026-02-21 02:48:05,125 - EvolutionAPI - INFO - Sending message to 905497600209@s.whatsapp.net
+2026-02-21 02:48:05,818 - EvolutionAPI - INFO - Message sent successfully to 905497600209@s.whatsapp.net
+2026-02-21 03:13:34,026 - WhatsAppBot - INFO - Shutting down...
+2026-02-21 03:13:34,027 - Database - INFO - Disconnected from MSSQL
+2026-02-21 03:13:38,805 - WhatsAppBot - INFO - Starting WhatsApp MSSQL Bot...
+2026-02-21 03:13:39,656 - Database - INFO - Connected to MSSQL: 192.168.10.10:1433/Rami2020
+2026-02-21 03:13:39,656 - WhatsAppBot - INFO - Database connection established
+2026-02-21 03:13:39,912 - WhatsAppBot - INFO - Evolution API connection OK
+2026-02-21 03:14:26,817 - WhatsAppBot - INFO - Received webhook payload
+2026-02-21 03:14:26,817 - WhatsAppBot - WARNING - Raw Payload: {'event': 'messages.upsert', 'instance': 'sedat', 'data': {'key': {'remoteJid': '905497600209@s.whatsapp.net', 'remoteJidAlt': '265257314418826@lid', 'fromMe': True, 'id': '3B79C018BDF760E6231D', 'participant': '', 'addressingMode': 'pn'}, 'pushName': 'Sedat Bayraklı', 'status': 'SERVER_ACK', 'message': {'conversation': '!hakedis'}, 'messageType': 'conversation', 'messageTimestamp': 1771632866, 'instanceId': '69207082-e139-401c-8137-effd95ae20a8', 'source': 'unknown'}, 'destination': 'https://unshrived-introversive-franchesca.ngrok-free.dev/webhook', 'date_time': '2026-02-21T03:14:26.629Z', 'sender': '905497600209@s.whatsapp.net', 'server_url': 'http://evolution_api', 'apikey': 'F43C73BD7FE1-46ED-A756-DC20224E8D8C'}
+2026-02-21 03:14:26,818 - WhatsAppBot - INFO - Message from 905497600209: !hakedis...
+2026-02-21 03:14:27,755 - EvolutionAPI - INFO - Sending message to 905497600209@s.whatsapp.net
+2026-02-21 03:14:28,624 - EvolutionAPI - INFO - Message sent successfully to 905497600209@s.whatsapp.net
+2026-02-21 03:14:46,022 - WhatsAppBot - INFO - Received webhook payload
+2026-02-21 03:14:46,022 - WhatsAppBot - WARNING - Raw Payload: {'event': 'messages.upsert', 'instance': 'sedat', 'data': {'key': {'remoteJid': '905497600209@s.whatsapp.net', 'remoteJidAlt': '265257314418826@lid', 'fromMe': True, 'id': '3BD030304B318A06E953', 'participant': '', 'addressingMode': 'pn'}, 'pushName': 'Sedat Bayraklı', 'status': 'SERVER_ACK', 'message': {'conversation': '!hakedis dün'}, 'messageType': 'conversation', 'messageTimestamp': 1771632885, 'instanceId': '69207082-e139-401c-8137-effd95ae20a8', 'source': 'unknown'}, 'destination': 'https://unshrived-introversive-franchesca.ngrok-free.dev/webhook', 'date_time': '2026-02-21T03:14:45.847Z', 'sender': '905497600209@s.whatsapp.net', 'server_url': 'http://evolution_api', 'apikey': 'F43C73BD7FE1-46ED-A756-DC20224E8D8C'}
+2026-02-21 03:14:46,022 - WhatsAppBot - INFO - Message from 905497600209: !hakedis dün...
+2026-02-21 03:14:46,852 - EvolutionAPI - INFO - Sending message to 905497600209@s.whatsapp.net
+2026-02-21 03:14:47,568 - EvolutionAPI - INFO - Message sent successfully to 905497600209@s.whatsapp.net
+2026-02-21 03:18:38,274 - WhatsAppBot - INFO - Received webhook payload
+2026-02-21 03:18:38,274 - WhatsAppBot - WARNING - Raw Payload: {'event': 'messages.upsert', 'instance': 'sedat', 'data': {'key': {'remoteJid': '905497600209@s.whatsapp.net', 'remoteJidAlt': '265257314418826@lid', 'fromMe': True, 'id': '3B170EA1950A4504A612', 'participant': '', 'addressingMode': 'pn'}, 'pushName': 'Sedat Bayraklı', 'status': 'SERVER_ACK', 'message': {'conversation': '!hakedis 2026-02-01'}, 'messageType': 'conversation', 'messageTimestamp': 1771633117, 'instanceId': '69207082-e139-401c-8137-effd95ae20a8', 'source': 'unknown'}, 'destination': 'https://unshrived-introversive-franchesca.ngrok-free.dev/webhook', 'date_time': '2026-02-21T03:18:38.079Z', 'sender': '905497600209@s.whatsapp.net', 'server_url': 'http://evolution_api', 'apikey': 'F43C73BD7FE1-46ED-A756-DC20224E8D8C'}
+2026-02-21 03:18:38,274 - WhatsAppBot - INFO - Message from 905497600209: !hakedis 2026-02-01...
+2026-02-21 03:18:39,089 - EvolutionAPI - INFO - Sending message to 905497600209@s.whatsapp.net
+2026-02-21 03:18:39,926 - EvolutionAPI - INFO - Message sent successfully to 905497600209@s.whatsapp.net
+2026-02-21 03:20:04,176 - WhatsAppBot - INFO - Received webhook payload
+2026-02-21 03:20:04,176 - WhatsAppBot - WARNING - Raw Payload: {'event': 'messages.upsert', 'instance': 'sedat', 'data': {'key': {'remoteJid': '905497600209@s.whatsapp.net', 'remoteJidAlt': '265257314418826@lid', 'fromMe': True, 'id': '3B112CFA42382F7E96C6', 'participant': '', 'addressingMode': 'pn'}, 'pushName': 'Sedat Bayraklı', 'status': 'SERVER_ACK', 'message': {'conversation': '!hakedis 2026-02-18'}, 'messageType': 'conversation', 'messageTimestamp': 1771633203, 'instanceId': '69207082-e139-401c-8137-effd95ae20a8', 'source': 'unknown'}, 'destination': 'https://unshrived-introversive-franchesca.ngrok-free.dev/webhook', 'date_time': '2026-02-21T03:20:04.002Z', 'sender': '905497600209@s.whatsapp.net', 'server_url': 'http://evolution_api', 'apikey': 'F43C73BD7FE1-46ED-A756-DC20224E8D8C'}
+2026-02-21 03:20:04,176 - WhatsAppBot - INFO - Message from 905497600209: !hakedis 2026-02-18...
+2026-02-21 03:20:05,009 - EvolutionAPI - INFO - Sending message to 905497600209@s.whatsapp.net
+2026-02-21 03:20:06,526 - EvolutionAPI - INFO - Message sent successfully to 905497600209@s.whatsapp.net
+2026-02-21 03:21:21,630 - WhatsAppBot - INFO - Received webhook payload
+2026-02-21 03:21:21,630 - WhatsAppBot - WARNING - Raw Payload: {'event': 'messages.upsert', 'instance': 'sedat', 'data': {'key': {'remoteJid': '905497600209@s.whatsapp.net', 'remoteJidAlt': '265257314418826@lid', 'fromMe': True, 'id': '3B66156F650F5C6DC711', 'participant': '', 'addressingMode': 'pn'}, 'pushName': 'Sedat Bayraklı', 'status': 'SERVER_ACK', 'message': {'conversation': '!hakedis 2026-02-06'}, 'messageType': 'conversation', 'messageTimestamp': 1771633281, 'instanceId': '69207082-e139-401c-8137-effd95ae20a8', 'source': 'unknown'}, 'destination': 'https://unshrived-introversive-franchesca.ngrok-free.dev/webhook', 'date_time': '2026-02-21T03:21:21.459Z', 'sender': '905497600209@s.whatsapp.net', 'server_url': 'http://evolution_api', 'apikey': 'F43C73BD7FE1-46ED-A756-DC20224E8D8C'}
+2026-02-21 03:21:21,630 - WhatsAppBot - INFO - Message from 905497600209: !hakedis 2026-02-06...
+2026-02-21 03:21:22,429 - EvolutionAPI - INFO - Sending message to 905497600209@s.whatsapp.net
+2026-02-21 03:21:24,164 - EvolutionAPI - INFO - Message sent successfully to 905497600209@s.whatsapp.net
+2026-02-21 03:22:14,402 - WhatsAppBot - INFO - Received webhook payload
+2026-02-21 03:22:14,403 - WhatsAppBot - WARNING - Raw Payload: {'event': 'messages.upsert', 'instance': 'sedat', 'data': {'key': {'remoteJid': '905497600209@s.whatsapp.net', 'remoteJidAlt': '265257314418826@lid', 'fromMe': True, 'id': '3BE62F5ADB82C173F9FD', 'participant': '', 'addressingMode': 'pn'}, 'pushName': 'Sedat Bayraklı', 'status': 'SERVER_ACK', 'message': {'conversation': '!hakedis ay'}, 'messageType': 'conversation', 'messageTimestamp': 1771633334, 'instanceId': '69207082-e139-401c-8137-effd95ae20a8', 'source': 'unknown'}, 'destination': 'https://unshrived-introversive-franchesca.ngrok-free.dev/webhook', 'date_time': '2026-02-21T03:22:14.240Z', 'sender': '905497600209@s.whatsapp.net', 'server_url': 'http://evolution_api', 'apikey': 'F43C73BD7FE1-46ED-A756-DC20224E8D8C'}
+2026-02-21 03:22:14,403 - WhatsAppBot - INFO - Message from 905497600209: !hakedis ay...
+2026-02-21 03:22:14,649 - EvolutionAPI - INFO - Sending message to 905497600209@s.whatsapp.net
+2026-02-21 03:22:16,143 - EvolutionAPI - INFO - Message sent successfully to 905497600209@s.whatsapp.net
+2026-02-21 03:22:35,836 - WhatsAppBot - INFO - Shutting down...
+2026-02-21 03:22:35,836 - Database - INFO - Disconnected from MSSQL
+2026-02-21 03:23:22,590 - WhatsAppBot - INFO - Starting WhatsApp MSSQL Bot...
+2026-02-21 03:23:23,546 - Database - INFO - Connected to MSSQL: 192.168.10.10:1433/Rami2020
+2026-02-21 03:23:23,546 - WhatsAppBot - INFO - Database connection established
+2026-02-21 03:23:23,747 - WhatsAppBot - INFO - Evolution API connection OK
+2026-02-21 03:24:05,085 - WhatsAppBot - INFO - Received webhook payload
+2026-02-21 03:24:05,085 - WhatsAppBot - WARNING - Raw Payload: {'event': 'messages.upsert', 'instance': 'sedat', 'data': {'key': {'remoteJid': '905497600209@s.whatsapp.net', 'remoteJidAlt': '265257314418826@lid', 'fromMe': True, 'id': '3B09FAFD814D6E7BD96F', 'participant': '', 'addressingMode': 'pn'}, 'pushName': 'Sedat Bayraklı', 'status': 'SERVER_ACK', 'message': {'conversation': '!hakedis 2026-02-01:2026-02-21'}, 'messageType': 'conversation', 'messageTimestamp': 1771633444, 'instanceId': '69207082-e139-401c-8137-effd95ae20a8', 'source': 'unknown'}, 'destination': 'https://unshrived-introversive-franchesca.ngrok-free.dev/webhook', 'date_time': '2026-02-21T03:24:04.898Z', 'sender': '905497600209@s.whatsapp.net', 'server_url': 'http://evolution_api', 'apikey': 'F43C73BD7FE1-46ED-A756-DC20224E8D8C'}
+2026-02-21 03:24:05,085 - WhatsAppBot - INFO - Message from 905497600209: !hakedis 2026-02-01:2026-02-21...
+2026-02-21 03:24:06,648 - EvolutionAPI - INFO - Sending message to 905497600209@s.whatsapp.net
+2026-02-21 03:24:08,152 - EvolutionAPI - INFO - Message sent successfully to 905497600209@s.whatsapp.net
+2026-02-21 03:25:29,826 - WhatsAppBot - INFO - Shutting down...
+2026-02-21 03:25:29,827 - Database - INFO - Disconnected from MSSQL
+2026-02-21 03:26:32,301 - WhatsAppBot - INFO - Starting WhatsApp MSSQL Bot...
+2026-02-21 03:26:33,056 - Database - INFO - Connected to MSSQL: 192.168.10.10:1433/Rami2020
+2026-02-21 03:26:33,057 - WhatsAppBot - INFO - Database connection established
+2026-02-21 03:26:33,225 - WhatsAppBot - INFO - Evolution API connection OK
+2026-02-21 03:30:53,870 - WhatsAppBot - INFO - Shutting down...
+2026-02-21 03:30:53,871 - Database - INFO - Disconnected from MSSQL
+2026-02-21 03:30:57,301 - WhatsAppBot - INFO - Starting WhatsApp MSSQL Bot...
+2026-02-21 03:30:58,158 - Database - INFO - Connected to MSSQL: 192.168.10.10:1433/Rami2020
+2026-02-21 03:30:58,158 - WhatsAppBot - INFO - Database connection established
+2026-02-21 03:30:58,357 - WhatsAppBot - INFO - Evolution API connection OK
+2026-02-21 03:33:44,576 - WhatsAppBot - INFO - Shutting down...
+2026-02-21 03:33:44,576 - Database - INFO - Disconnected from MSSQL
+2026-02-21 03:36:29,256 - WhatsAppBot - INFO - Starting WhatsApp MSSQL Bot...
+2026-02-21 03:36:30,102 - Database - INFO - Connected to MSSQL: 192.168.10.10:1433/Rami2020
+2026-02-21 03:36:30,102 - WhatsAppBot - INFO - Database connection established
+2026-02-21 03:36:30,399 - WhatsAppBot - INFO - Evolution API connection OK
+2026-02-21 03:36:54,394 - WhatsAppBot - INFO - Received webhook payload
+2026-02-21 03:36:54,394 - WhatsAppBot - WARNING - Raw Payload: {'event': 'messages.upsert', 'instance': 'sedat', 'data': {'key': {'remoteJid': '905497600209@s.whatsapp.net', 'remoteJidAlt': '265257314418826@lid', 'fromMe': True, 'id': '3B8F5C9529F69F38CC7A', 'participant': '', 'addressingMode': 'pn'}, 'pushName': 'Sedat Bayraklı', 'status': 'SERVER_ACK', 'message': {'conversation': '!ciro hafta'}, 'messageType': 'conversation', 'messageTimestamp': 1771634213, 'instanceId': '69207082-e139-401c-8137-effd95ae20a8', 'source': 'unknown'}, 'destination': 'https://unshrived-introversive-franchesca.ngrok-free.dev/webhook', 'date_time': '2026-02-21T03:36:54.206Z', 'sender': '905497600209@s.whatsapp.net', 'server_url': 'http://evolution_api', 'apikey': 'F43C73BD7FE1-46ED-A756-DC20224E8D8C'}
+2026-02-21 03:36:54,394 - WhatsAppBot - INFO - Message from 905497600209: !ciro hafta...
+2026-02-21 03:36:54,478 - EvolutionAPI - INFO - Sending message to 905497600209@s.whatsapp.net
+2026-02-21 03:36:55,292 - EvolutionAPI - INFO - Message sent successfully to 905497600209@s.whatsapp.net
+2026-02-21 03:39:29,871 - WhatsAppBot - INFO - Shutting down...
+2026-02-21 03:39:29,871 - Database - INFO - Disconnected from MSSQL
+2026-02-21 03:39:34,664 - WhatsAppBot - INFO - Starting WhatsApp MSSQL Bot...
+2026-02-21 03:39:35,521 - Database - INFO - Connected to MSSQL: 192.168.10.10:1433/Rami2020
+2026-02-21 03:39:35,522 - WhatsAppBot - INFO - Database connection established
+2026-02-21 03:39:35,718 - WhatsAppBot - INFO - Evolution API connection OK
+2026-02-21 03:39:45,139 - WhatsAppBot - INFO - Received webhook payload
+2026-02-21 03:39:45,139 - WhatsAppBot - WARNING - Raw Payload: {'event': 'messages.upsert', 'instance': 'sedat', 'data': {'key': {'remoteJid': '905497600209@s.whatsapp.net', 'remoteJidAlt': '265257314418826@lid', 'fromMe': True, 'id': '3B6F79A02D8F1B5F3820', 'participant': '', 'addressingMode': 'pn'}, 'pushName': 'Sedat Bayraklı', 'status': 'SERVER_ACK', 'message': {'conversation': '!ciro hafta'}, 'messageType': 'conversation', 'messageTimestamp': 1771634384, 'instanceId': '69207082-e139-401c-8137-effd95ae20a8', 'source': 'unknown'}, 'destination': 'https://unshrived-introversive-franchesca.ngrok-free.dev/webhook', 'date_time': '2026-02-21T03:39:44.968Z', 'sender': '905497600209@s.whatsapp.net', 'server_url': 'http://evolution_api', 'apikey': 'F43C73BD7FE1-46ED-A756-DC20224E8D8C'}
+2026-02-21 03:39:45,139 - WhatsAppBot - INFO - Message from 905497600209: !ciro hafta...
+2026-02-21 03:39:45,232 - EvolutionAPI - INFO - Sending message to 905497600209@s.whatsapp.net
+2026-02-21 03:39:46,005 - EvolutionAPI - INFO - Message sent successfully to 905497600209@s.whatsapp.net
+2026-02-21 03:40:39,808 - WhatsAppBot - INFO - Received webhook payload
+2026-02-21 03:40:39,808 - WhatsAppBot - WARNING - Raw Payload: {'event': 'messages.upsert', 'instance': 'sedat', 'data': {'key': {'remoteJid': '905497600209@s.whatsapp.net', 'remoteJidAlt': '265257314418826@lid', 'fromMe': True, 'id': '3B10D24AD7596C9203C6', 'participant': '', 'addressingMode': 'pn'}, 'pushName': 'Sedat Bayraklı', 'status': 'SERVER_ACK', 'message': {'conversation': '!kurum hafta'}, 'messageType': 'conversation', 'messageTimestamp': 1771634439, 'instanceId': '69207082-e139-401c-8137-effd95ae20a8', 'source': 'unknown'}, 'destination': 'https://unshrived-introversive-franchesca.ngrok-free.dev/webhook', 'date_time': '2026-02-21T03:40:39.635Z', 'sender': '905497600209@s.whatsapp.net', 'server_url': 'http://evolution_api', 'apikey': 'F43C73BD7FE1-46ED-A756-DC20224E8D8C'}
+2026-02-21 03:40:39,808 - WhatsAppBot - INFO - Message from 905497600209: !kurum hafta...
+2026-02-21 03:40:40,888 - EvolutionAPI - INFO - Sending message to 905497600209@s.whatsapp.net
+2026-02-21 03:40:41,802 - EvolutionAPI - INFO - Message sent successfully to 905497600209@s.whatsapp.net
+2026-02-21 03:41:51,539 - WhatsAppBot - INFO - Received webhook payload
+2026-02-21 03:41:51,540 - WhatsAppBot - WARNING - Raw Payload: {'event': 'messages.upsert', 'instance': 'sedat', 'data': {'key': {'remoteJid': '905497600209@s.whatsapp.net', 'remoteJidAlt': '265257314418826@lid', 'fromMe': True, 'id': '3B7AEFC2785C892266E3', 'participant': '', 'addressingMode': 'pn'}, 'pushName': 'Sedat Bayraklı', 'status': 'SERVER_ACK', 'message': {'conversation': '!kurum yardim'}, 'messageType': 'conversation', 'messageTimestamp': 1771634511, 'instanceId': '69207082-e139-401c-8137-effd95ae20a8', 'source': 'unknown'}, 'destination': 'https://unshrived-introversive-franchesca.ngrok-free.dev/webhook', 'date_time': '2026-02-21T03:41:51.339Z', 'sender': '905497600209@s.whatsapp.net', 'server_url': 'http://evolution_api', 'apikey': 'F43C73BD7FE1-46ED-A756-DC20224E8D8C'}
+2026-02-21 03:41:51,540 - WhatsAppBot - INFO - Message from 905497600209: !kurum yardim...
+2026-02-21 03:41:51,540 - EvolutionAPI - INFO - Sending message to 905497600209@s.whatsapp.net
+2026-02-21 03:41:52,458 - EvolutionAPI - INFO - Message sent successfully to 905497600209@s.whatsapp.net

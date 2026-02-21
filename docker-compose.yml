@@ -1,0 +1,31 @@
+version: '3.8'
+
+services:
+  whatsapp-hbys-bot:
+    build: .
+    container_name: whatsapp_hbys_bot
+    restart: unless-stopped
+    ports:
+      - "8001:8001"
+    environment:
+      - DB_SERVER=${DB_SERVER}
+      - DB_USER=${DB_USER}
+      - DB_PASSWORD=${DB_PASSWORD}
+      - DB_NAME=${DB_NAME}
+      - DB_PORT=${DB_PORT:-1433}
+
+      - EVOLUTION_API_URL=${EVOLUTION_API_URL}
+      - EVOLUTION_API_KEY=${EVOLUTION_API_KEY}
+      - EVOLUTION_INSTANCE_NAME=${EVOLUTION_INSTANCE_NAME}
+
+      - ALLOWED_NUMBERS=${ALLOWED_NUMBERS}
+      - ADMIN_NUMBERS=${ADMIN_NUMBERS}
+      - WEBHOOK_VERIFY_TOKEN=${WEBHOOK_VERIFY_TOKEN:-hbys_webhook_secret_2024}
+    # Eğer Evolution API CasaOS üzerinde "evolution_api" adıyla çalışıyorsa,
+    # aynı ağda olmaları için network bağlayabilirsiniz. Yoksa silebilirsiniz.
+    # networks:
+    #   - evolution_network
+
+    # networks:
+    #   evolution_network:
+    #     external: true
