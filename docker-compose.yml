@@ -5,7 +5,10 @@ services:
     build: .
     container_name: whatsapp_hbys_bot
     restart: unless-stopped
-    network_mode: "host"
+    ports:
+      - "8001:8001"
+    networks:
+      - dis_nw
     environment:
       - DB_SERVER=${DB_SERVER}
       - DB_USER=${DB_USER}
@@ -20,11 +23,7 @@ services:
       - ALLOWED_NUMBERS=${ALLOWED_NUMBERS}
       - ADMIN_NUMBERS=${ADMIN_NUMBERS}
       - WEBHOOK_VERIFY_TOKEN=${WEBHOOK_VERIFY_TOKEN:-hbys_webhook_secret_2024}
-    # Eğer Evolution API CasaOS üzerinde "evolution_api" adıyla çalışıyorsa,
-    # aynı ağda olmaları için network bağlayabilirsiniz. Yoksa silebilirsiniz.
-    # networks:
-    #   - evolution_network
 
-    # networks:
-    #   evolution_network:
-    #     external: true
+networks:
+  dis_nw:
+    external: true
