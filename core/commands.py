@@ -330,7 +330,14 @@ class CommandProcessor:
             for key, value in row.items():
                 if value is None:
                     if str(key).startswith("__RAW__"):
-                        value = "📌 Bugün için herhangi bir kayıt bulunamadı."
+                        if start_date and end_date:
+                            if start_date.date() == end_date.date():
+                                _dlabel = start_date.strftime('%d.%m.%Y')
+                            else:
+                                _dlabel = f"{start_date.strftime('%d.%m.%Y')} - {end_date.strftime('%d.%m.%Y')}"
+                            value = f"📌 {_dlabel} tarihi için herhangi bir kayıt bulunamadı."
+                        else:
+                            value = "📌 Herhangi bir kayıt bulunamadı."
                     else:
                         value = "-"
                         
