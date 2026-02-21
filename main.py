@@ -17,6 +17,7 @@ from core.evolution import evolution
 from core.commands import processor
 from core.admin_config import get_config, save_config
 from core.auth import create_token, verify_token, verify_credentials
+from core import doctor_lookup
 
 # Configure Logging
 logging.basicConfig(
@@ -49,6 +50,8 @@ async def startup_event():
     # Connect to database
     if db.connect():
         logger.info("Database connection established")
+        # Load doctor phone→resource_key mapping
+        doctor_lookup.load_doctors(db)
     else:
         logger.warning("Database connection failed - some features may not work")
     

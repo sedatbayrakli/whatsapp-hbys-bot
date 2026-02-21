@@ -9,6 +9,8 @@ from decimal import Decimal
 from core.database import db
 from config import settings
 from core.queries import QUERIES
+from core.queries.examination import PERSONAL_RANDEVU_QUERY
+from core import doctor_lookup
 
 logger = logging.getLogger("CommandProcessor")
 
@@ -55,9 +57,11 @@ class CommandProcessor:
         args = parts[1:] if len(parts) > 1 else []
         
         # Check if sender is authorized
+        # Access granted if: ALLOWED_NUMBERS is empty (open) OR sender is in ALLOWED_NUMBERS OR sender is a registered doctor
         if settings.ALLOWED_NUMBERS and sender not in settings.ALLOWED_NUMBERS:
-            logger.warning(f"Unauthorized access from {sender}")
-            return "Yetkisiz erisim. Bu botu kullanma izniniz yok."
+            if not doctor_lookup.find_doctor(sender):
+                logger.warning(f"Unauthorized access from {sender}")
+                return "Yetkisiz erisim. Bu botu kullanma izniniz yok."
         
         # Handle help command
         if command in ["!help", "!yardim", "!yardım", "!komutlar"]:
@@ -75,10 +79,17 @@ class CommandProcessor:
         if command in self.procedures:
             return self._handle_procedure(command, args, sender)
         
-        # Handle predefined queries
-        for query_name, query_config in self.queries.items():
-            if command in query_config["keywords"]:
-                return self._execute_predefined_query(query_name, query_config, args)
+        # Check for predefined queries
+        for query_name, config in self.queries.items():
+            if command in config["keywords"]:
+                # Special: !randevu — route to personal view if doctor
+                if command in ["!randevu", "!randevular", "!appointment"]:
+                    doctor = doctor_lookup.find_doctor(sender)
+                    if doctor:
+                        return self._execute_doctor_appointments(
+                            doctor, args, sender
+                        )
+                return self._execute_predefined_query(query_name, config, args, sender)
         
         # No matching command
         return None
@@ -167,11 +178,58 @@ class CommandProcessor:
         except Exception as e:
             return f"Procedure Hatasi: {str(e)}"
     
+    def _execute_doctor_appointments(
+        self,
+        doctor: dict,
+        args: list,
+        sender: str
+    ) -> str:
+        """Execute personal appointment query for a matched doctor"""
+        from datetime import timedelta
+        start_date = datetime.now()
+        end_date = datetime.now()
+
+        if args:
+            param = args[0].lower()
+            if param in ["dun", "dün", "yesterday"]:
+                start_date = end_date = datetime.now() - timedelta(days=1)
+            elif param in ["hafta", "buhafta", "week"]:
+                start_date = datetime.now() - timedelta(days=datetime.now().weekday())
+            elif param in ["ay", "buay", "month"]:
+                start_date = datetime.now().replace(day=1)
+            else:
+                try:
+                    if ":" in param or "/" in param:
+                        sep = ":" if ":" in param else "/"
+                        s, e = param.split(sep)
+                        start_date = datetime.strptime(s, "%Y-%m-%d")
+                        end_date = datetime.strptime(e, "%Y-%m-%d")
+                    else:
+                        start_date = end_date = datetime.strptime(param, "%Y-%m-%d")
+                except ValueError:
+                    pass
+
+        query = PERSONAL_RANDEVU_QUERY
+        query = query.replace("{START_DATE}", start_date.strftime("%Y-%m-%d 00:00:00"))
+        query = query.replace("{END_DATE}", end_date.strftime("%Y-%m-%d 23:59:59"))
+        query = query.replace("{RESOURCE_KEY}", str(doctor["resource_key"]))
+        query = query.replace("{DOCTOR_NAME}", doctor.get("name", "Dr."))
+
+        try:
+            results = db.execute_query(query)
+            if not results:
+                return f"📌 {start_date.strftime('%d.%m.%Y')} için randevu kaydı bulunamadı."
+            return self._format_results(results, "Randevularım", start_date=start_date, end_date=end_date)
+        except Exception as e:
+            logger.error(f"Doctor appointment query error: {e}")
+            return f"❌ Sorgu hatası: {str(e)}"
+
     def _execute_predefined_query(
         self, 
         query_name: str, 
         config: dict, 
-        args: list
+        args: list,
+        sender: str = ""
     ) -> str:
         """Execute a predefined query"""
         query = config["query"]
