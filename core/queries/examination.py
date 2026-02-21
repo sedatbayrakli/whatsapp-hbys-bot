@@ -15,21 +15,27 @@ PERSONAL_RANDEVU_QUERY = """
         N'✅ Geldi: *' + CAST(SUM(CASE WHEN APT.Status = 2 THEN 1 ELSE 0 END) AS varchar) +
         N'*  |  📋 Toplam: *' + CAST(COUNT(APT.Keyfield) AS varchar) + N'*' + CHAR(13) + CHAR(10) +
         N'----------------------------------' + CHAR(13) + CHAR(10) +
-        STRING_AGG(
-            CONVERT(varchar(5), APT.Start_Date, 108) + N' ' +
-            CASE APT.Status
+        ISNULL(STUFF((
+            SELECT CHAR(13) + CHAR(10) +
+            CONVERT(varchar(5), S_APT.Start_Date, 108) + N' ' +
+            CASE S_APT.Status
                 WHEN 2 THEN N'✅'
                 WHEN 1 THEN N'⏳'
                 WHEN 0 THEN N'📋'
                 ELSE N'❓'
             END + N' ' +
-            ISNULL(PM.Name + N' ' + PM.Surname, N'Bilinmiyor'),
-            CHAR(13) + CHAR(10)
-        ) WITHIN GROUP (ORDER BY APT.Start_Date)
+            ISNULL(S_PM.Name + N' ' + S_PM.Surname, N'Bilinmiyor')
+            FROM T_AppointmentsTra S_APT WITH (NOLOCK)
+            LEFT JOIN T_PatientCase S_PC WITH (NOLOCK) ON S_PC.PTN = S_APT.Patient_Key
+            LEFT JOIN T_PatientMast S_PM WITH (NOLOCK) ON S_PM.Keyfield = S_PC.Patient_Key
+            WHERE S_APT.Resource_Key = @rkey
+              AND S_APT.Start_Date >= @dt1
+              AND S_APT.End_Date <= @dt2
+              AND S_APT.Type IN (0,1,2,3,4)
+            ORDER BY S_APT.Start_Date
+            FOR XML PATH(''), TYPE).value('.', 'NVARCHAR(MAX)'), 1, 2, ''), N'')
     AS [__RAW__RandevularimListesi]
     FROM T_AppointmentsTra APT WITH (NOLOCK)
-    LEFT JOIN T_PatientCase PC WITH (NOLOCK) ON PC.PTN = APT.Patient_Key
-    LEFT JOIN T_PatientMast PM WITH (NOLOCK) ON PM.Keyfield = PC.Patient_Key
     WHERE APT.Resource_Key = @rkey
       AND APT.Start_Date >= @dt1
       AND APT.End_Date <= @dt2
@@ -173,8 +179,11 @@ EXAMINATION_QUERIES = {
                 N'✅ Geldi: *' + CAST(SUM(Geldi) AS varchar) + N'*  |  📋 Toplam: *' + CAST(SUM(Toplam) AS varchar) + N'*' + CHAR(13) + CHAR(10) +
                 N'----------------------------------' + CHAR(13) + CHAR(10) +
                 N'🏥 *BRANŞ DETAYLARI*' + CHAR(13) + CHAR(10) +
-                STRING_AGG(N'• ' + Brans + N': ' + CAST(Geldi AS varchar) + N'/' + CAST(Toplam AS varchar), CHAR(13) + CHAR(10))
-                WITHIN GROUP (ORDER BY Toplam DESC)
+                ISNULL(STUFF((
+                    SELECT CHAR(13) + CHAR(10) + N'• ' + Brans + N': ' + CAST(Geldi AS varchar) + N'/' + CAST(Toplam AS varchar)
+                    FROM BransOzet
+                    ORDER BY Toplam DESC
+                    FOR XML PATH(''), TYPE).value('.', 'NVARCHAR(MAX)'), 1, 2, ''), N'')
             AS [__RAW__Randevu]
             FROM BransOzet
         """,
