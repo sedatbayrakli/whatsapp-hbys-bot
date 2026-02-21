@@ -2,11 +2,10 @@ version: '3.8'
 
 services:
   whatsapp-hbys-bot:
-    build: .
+    build: /DATA/AppData/Sedat_Py/wp-hbys
     container_name: whatsapp_hbys_bot
     restart: unless-stopped
-    ports:
-      - "8001:8001"
+    network_mode: "host"
     environment:
       - DB_SERVER=${DB_SERVER}
       - DB_USER=${DB_USER}
