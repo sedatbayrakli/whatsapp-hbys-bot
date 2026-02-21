@@ -131,7 +131,7 @@ REVENUE_QUERIES = {
                 N'📦 Stok/İlaç: ' + CAST(FORMAT(Isnull( Sum( Case When MedicType in (5,6,7) then Case When @queryType=0 then PatientTotal+InsTotal Else PatientSDTotal+InsInvTotal End Else 0 End ) ,0), 'N2') AS NVARCHAR(MAX)) + N' TL' + CHAR(10) +
                 N'🏥 Yatış: ' + CAST(FORMAT(Isnull( Sum( Case When TreatDesc='Y' then Case When @queryType=0 then PatientTotal+InsTotal Else PatientSDTotal+InsInvTotal End Else 0 End ) ,0), 'N2') AS NVARCHAR(MAX)) + N' TL' + CHAR(10) +
                 N'------------------------------------------' + CHAR(10) +
-                N'🚀 *TOPLAM HAKEDİŞ:* ' + CAST(FORMAT(Sum(Case When @queryType=0 then PatientTotal+InsTotal Else PatientSDTotal+InsInvTotal End), 'N2') AS NVARCHAR(MAX)) + N' TL'
+                N'🚀 *TOPLAM KURUM TUTARI:* ' + CAST(FORMAT(Sum(Case When @queryType=0 then PatientTotal+InsTotal Else PatientSDTotal+InsInvTotal End), 'N2') AS NVARCHAR(MAX)) + N' TL'
             AS [__RAW__Hakedis]
             FROM #InsCompTile T
             JOIN T_InsCompMast ICM with (Nolock) on ICM.Keyfield = T.InsCompKey
