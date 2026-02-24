@@ -30,7 +30,7 @@ def load_doctors(db) -> bool:
         # ISNULL kullanarak NULL isim/soyisim birleştirme hatasını önle
         results = db.execute_query("""
             SELECT 
-                ISNULL(Name, '') + ' ' + ISNULL(Surname, '') AS FullName,
+                CAST(ISNULL(Name, '') + ' ' + ISNULL(Surname, '') AS NVARCHAR(MAX)) AS FullName,
                 ISNULL(Mobile_Tel1, '') AS Phone,
                 Resource_Key
             FROM T_PersonMast WITH (NOLOCK)

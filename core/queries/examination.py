@@ -30,7 +30,7 @@ PERSONAL_RANDEVU_QUERY = """
                 WHEN S_APT.Status = 0 THEN N'⏳'
                 ELSE N'❓'
             END + N' ' +
-            ISNULL(LTRIM(RTRIM(S_APT.Subject)), N'İsimsiz')
+            CAST(ISNULL(LTRIM(RTRIM(S_APT.Subject)), N'İsimsiz') AS NVARCHAR(MAX))
             FROM T_AppointmentsTra S_APT WITH (NOLOCK)
             WHERE S_APT.Resource_Key = @rkey
               AND S_APT.Start_Date >= @dt1
@@ -159,9 +159,9 @@ EXAMINATION_QUERIES = {
 
             DECLARE @Header NVARCHAR(MAX);
             IF CAST(@dt1 AS DATE) = CAST(@dt2 AS DATE)
-                SET @Header = N'📅 *RANDEVU RAPORU (' + CONVERT(varchar, CAST(@dt1 AS DATE), 104) + N')*';
+                SET @Header = N'📅 *RANDEVU RAPORU (' + CONVERT(NVARCHAR, CAST(@dt1 AS DATE), 104) + N')*';
             ELSE
-                SET @Header = N'📅 *RANDEVU RAPORU (' + CONVERT(varchar, CAST(@dt1 AS DATE), 104) + N' - ' + CONVERT(varchar, CAST(@dt2 AS DATE), 104) + N')*';
+                SET @Header = N'📅 *RANDEVU RAPORU (' + CONVERT(NVARCHAR, CAST(@dt1 AS DATE), 104) + N' - ' + CONVERT(NVARCHAR, CAST(@dt2 AS DATE), 104) + N')*';
 
             ;WITH BaseData AS (
                 SELECT 
@@ -176,7 +176,7 @@ EXAMINATION_QUERIES = {
             WithBranches AS (
                 SELECT 
                     BD.*,
-                    ISNULL(B.BransDesc, N'Tanımsız Branş') AS Brans
+                    CAST(ISNULL(B.BransDesc, N'Tanımsız Branş') AS NVARCHAR(MAX)) AS Brans
                 FROM BaseData BD
                 OUTER APPLY (
                     SELECT TOP 1 BM.Description as BransDesc
@@ -199,16 +199,16 @@ EXAMINATION_QUERIES = {
             SELECT 
                 @Header + CHAR(13) + CHAR(10) +
                 N'----------------------------------' + CHAR(13) + CHAR(10) +
-                N'✅ Geldi: *' + CAST(ISNULL(SUM(Geldi), 0) AS varchar) + 
-                N'* |  ❌ İptal: *' + CAST(ISNULL(SUM(Iptal), 0) AS varchar) + 
-                N'* |  📋 Toplam: *' + CAST(ISNULL(SUM(Toplam), 0) AS varchar) + N'*' + CHAR(13) + CHAR(10) +
+                N'✅ Geldi: *' + CAST(ISNULL(SUM(Geldi), 0) AS NVARCHAR(20)) + 
+                N'* |  ❌ İptal: *' + CAST(ISNULL(SUM(Iptal), 0) AS NVARCHAR(20)) + 
+                N'* |  📋 Toplam: *' + CAST(ISNULL(SUM(Toplam), 0) AS NVARCHAR(20)) + N'*' + CHAR(13) + CHAR(10) +
                 N'----------------------------------' + CHAR(13) + CHAR(10) +
                 N'🏥 *BRANŞ DETAYLARI*' + CHAR(13) + CHAR(10) +
                 ISNULL(STUFF((
                     SELECT CHAR(13) + CHAR(10) + N'• ' + Brans + N': ' + 
-                           CAST(Geldi AS varchar) + N'G / ' + 
-                           CAST(Iptal AS varchar) + N'İ / ' + 
-                           CAST(Toplam AS varchar) + N'T'
+                           CAST(Geldi AS NVARCHAR(20)) + N'G / ' + 
+                           CAST(Iptal AS NVARCHAR(20)) + N'İ / ' + 
+                           CAST(Toplam AS NVARCHAR(20)) + N'T'
                     FROM BransOzet
                     ORDER BY Toplam DESC
                     FOR XML PATH(''), TYPE).value('.', 'NVARCHAR(MAX)'), 1, 2, ''), N'')

@@ -18,26 +18,26 @@ REVENUE_QUERIES = {
             
             DECLARE @Header NVARCHAR(MAX);
             IF @StartDate = @EndDate
-                SET @Header = N'📢 *GÜNLÜK KASA RAPORU (' + CONVERT(varchar, @StartDate, 104) + N')*';
+                SET @Header = N'📢 *GÜNLÜK KASA RAPORU (' + CONVERT(NVARCHAR, @StartDate, 104) + N')*';
             ELSE
-                SET @Header = N'📢 *KASA RAPORU (' + CONVERT(varchar, @StartDate, 104) + N' - ' + CONVERT(varchar, @EndDate, 104) + N')*';
+                SET @Header = N'📢 *KASA RAPORU (' + CONVERT(NVARCHAR, @StartDate, 104) + N' - ' + CONVERT(NVARCHAR, @EndDate, 104) + N')*';
 
             SELECT 
                 @Header + CHAR(13) + CHAR(10) +
                 N'----------------------------------' + CHAR(13) + CHAR(10) +
-                N'💵 Nakit: ' + REPLACE(REPLACE(REPLACE(CONVERT(varchar, CAST(ISNULL(SUM(SD.Cash_Total), 0) AS money), 1), ',', '*'), '.', ','), '*', '.') + 
-                N' ( %' + CAST(CAST(ISNULL(SUM(SD.Cash_Total), 0) * 100 / NULLIF(@Total, 0) AS int) AS varchar) + N')' + CHAR(13) + CHAR(10) +
+                N'💵 Nakit: ' + REPLACE(REPLACE(REPLACE(CONVERT(NVARCHAR, CAST(ISNULL(SUM(SD.Cash_Total), 0) AS money), 1), ',', '*'), '.', ','), '*', '.') + 
+                N' ( %' + CAST(CAST(ISNULL(SUM(SD.Cash_Total), 0) * 100 / NULLIF(@Total, 0) AS int) AS NVARCHAR(10)) + N')' + CHAR(13) + CHAR(10) +
                 
-                N'💳 K.Kartı: ' + REPLACE(REPLACE(REPLACE(CONVERT(varchar, CAST(ISNULL(SUM(SD.CC_Total), 0) AS money), 1), ',', '*'), '.', ','), '*', '.') + 
-                N' ( %' + CAST(CAST(ISNULL(SUM(SD.CC_Total), 0) * 100 / NULLIF(@Total, 0) AS int) AS varchar) + N')' + CHAR(13) + CHAR(10) +
+                N'💳 K.Kartı: ' + REPLACE(REPLACE(REPLACE(CONVERT(NVARCHAR, CAST(ISNULL(SUM(SD.CC_Total), 0) AS money), 1), ',', '*'), '.', ','), '*', '.') + 
+                N' ( %' + CAST(CAST(ISNULL(SUM(SD.CC_Total), 0) * 100 / NULLIF(@Total, 0) AS int) AS NVARCHAR(10)) + N')' + CHAR(13) + CHAR(10) +
                 
-                N'🔄 Diğer: ' + REPLACE(REPLACE(REPLACE(CONVERT(varchar, CAST(ISNULL(SUM(ISNULL(SD.CQ_Total, 0) + ISNULL(SD.PN_Total, 0) + ISNULL(SD.MoneyTransfer_Total, 0) + ISNULL(SD.EXC_Total, 0)), 0) AS money), 1), ',', '*'), '.', ','), '*', '.') + 
-                N' ( %' + CAST(CAST(ISNULL(SUM(ISNULL(SD.CQ_Total, 0) + ISNULL(SD.PN_Total, 0) + ISNULL(SD.MoneyTransfer_Total, 0) + ISNULL(SD.EXC_Total, 0)), 0) * 100 / NULLIF(@Total, 0) AS int) AS varchar) + N')' + CHAR(13) + CHAR(10) +
+                N'🔄 Diğer: ' + REPLACE(REPLACE(REPLACE(CONVERT(NVARCHAR, CAST(ISNULL(SUM(ISNULL(SD.CQ_Total, 0) + ISNULL(SD.PN_Total, 0) + ISNULL(SD.MoneyTransfer_Total, 0) + ISNULL(SD.EXC_Total, 0)), 0) AS money), 1), ',', '*'), '.', ','), '*', '.') + 
+                N' ( %' + CAST(CAST(ISNULL(SUM(ISNULL(SD.CQ_Total, 0) + ISNULL(SD.PN_Total, 0) + ISNULL(SD.MoneyTransfer_Total, 0) + ISNULL(SD.EXC_Total, 0)), 0) * 100 / NULLIF(@Total, 0) AS int) AS NVARCHAR(10)) + N')' + CHAR(13) + CHAR(10) +
                 
                 N'❌ İade: ' + REPLACE(REPLACE(REPLACE(CONVERT(varchar, CAST(ISNULL(SUM(SD.RET_Total), 0) AS money), 1), ',', '*'), '.', ','), '*', '.') + CHAR(13) + CHAR(10) +
                 N'----------------------------------' + CHAR(13) + CHAR(10) +
-                N'💰 *NET TOPLAM: ' + REPLACE(REPLACE(REPLACE(CONVERT(varchar, CAST(ISNULL(@Total, 0) AS money), 1), ',', '*'), '.', ','), '*', '.') + N'*' + CHAR(13) + CHAR(10) +
-                N'📊 İşlem Sayısı: ' + CAST(ISNULL(COUNT(SD.Keyfield), 0) AS varchar) AS "__RAW__Rapor"
+                N'💰 *NET TOPLAM: ' + REPLACE(REPLACE(REPLACE(CONVERT(NVARCHAR, CAST(ISNULL(@Total, 0) AS money), 1), ',', '*'), '.', ','), '*', '.') + N'*' + CHAR(13) + CHAR(10) +
+                N'📊 İşlem Sayısı: ' + CAST(ISNULL(COUNT(SD.Keyfield), 0) AS NVARCHAR(20)) AS "__RAW__Rapor"
             FROM T_SafeDeposit SD WITH (NOLOCK)
             WHERE SD.Keyfield > 0
             AND SD.Date_ >= @StartDate AND SD.Date_ < DATEADD(day, 1, @EndDate)

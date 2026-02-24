@@ -30,7 +30,7 @@ class MSSQLDatabase:
                 user=self.user,
                 password=self.password,
                 database=self.database,
-                charset='ISO-8859-9', # Türkçe karakterler için ISO-8859-9 (Latin-5) kullan
+                charset='utf8', # Emojiler için utf8 gerekli
                 login_timeout=30,
                 timeout=30
             )
