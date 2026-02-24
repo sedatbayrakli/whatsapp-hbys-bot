@@ -82,13 +82,37 @@ class CommandProcessor:
         # Önceden tanımlanmış sorguları kontrol et
         for query_name, config in self.queries.items():
             if command in config["keywords"]:
-                # Özel durum: !randevu — doktor ise kişisel görünüm
+                # Özel durum: !randevu
                 if command in ["!randevu", "!randevular", "!appointment"]:
-                    doctor = doctor_lookup.find_doctor(sender)
-                    if doctor:
+                    # Önce isimle arama yapılıp yapılmadığını kontrol et
+                    target_doctor = None
+                    remaining_args = args
+                    
+                    if args:
+                        # İlk argüman bir tarih anahtar kelimesi değilse isim araması yap
+                        date_keywords = ["dun", "dün", "yesterday", "yarin", "yarın", "tomorrow", "hafta", "buhafta", "week", "ay", "buay", "month"]
+                        first_arg = args[0].lower()
+                        
+                        # Tarih formatı (YYYY-MM-DD) veya anahtar kelime değilse isim aramasıdır
+                        is_date = first_arg in date_keywords or "-" in first_arg or ":" in first_arg or "/" in first_arg
+                        
+                        if not is_date:
+                            doctors = doctor_lookup.find_doctors_by_name(args[0])
+                            if doctors:
+                                target_doctor = doctors[0] # İlk eşleşeni al
+                                remaining_args = args[1:] # İsim argümanını çıkar
+                            else:
+                                return f"🔍 '{args[0]}' isminde bir doktor bulunamadı."
+                    
+                    # Eğer isimle bulunamadıysa (veya isim verilmediyse) gönderen numarasına bak
+                    if not target_doctor:
+                        target_doctor = doctor_lookup.find_doctor(sender)
+                    
+                    if target_doctor:
                         return self._execute_doctor_appointments(
-                            doctor, args, sender
+                            target_doctor, remaining_args, sender
                         )
+                
                 return self._execute_predefined_query(query_name, config, args, sender)
         
         # Eşleşen komut yok
@@ -113,7 +137,9 @@ class CommandProcessor:
         help_text += "👉 `!muayene` (Bugünkü poliklinik hasta sayılarını gruplu getirir)\n"
         help_text += "👉 `!muayene dün` (Dünkü kayıtları getirir)\n"
         help_text += "👉 `!hasta` (Bugünkü toplam hasta ve birim sayılarını getirir)\n"
-        help_text += "👉 `!tahsilat` (Bugünkü tahsilat ve hasta özeti)\n\n"
+        help_text += "👉 `!tahsilat` (Bugünkü tahsilat ve hasta özeti)\n"
+        help_text += "👉 `!randevu ahmet` (Ahmet isimli doktorun bugünkü randevuları)\n"
+        help_text += "👉 `!randevu ahmet dün` (Ahmet isimli doktorun dünkü randevuları)\n\n"
         
         help_text += "📦 *STOK SORGULAMA*\n"
         help_text += "👉 `!stok parol` (İçinde 'parol' geçen tüm ilaçların depolarını ve miktarlarını getirir)\n"

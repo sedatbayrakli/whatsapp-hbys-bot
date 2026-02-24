@@ -65,6 +65,22 @@ def find_doctor(sender_number: str) -> Optional[dict]:
     return _cache.get(normalized)
 
 
+def find_doctors_by_name(query: str) -> list:
+    """
+    İsim sorgusuna göre eşleşen doktorları bulur (LIKE araması gibi).
+    """
+    if not query or len(query) < 2:
+        return []
+    
+    query = query.lower()
+    matches = []
+    for info in _cache.values():
+        if query in info["name"].lower():
+            matches.append(info)
+    
+    return matches
+
+
 def is_loaded() -> bool:
     """Listenin yüklenip yüklenmediğini döner"""
     return _cache_loaded
