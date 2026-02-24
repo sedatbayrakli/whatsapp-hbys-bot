@@ -10,6 +10,10 @@ from core.database import db
 from config import settings
 from core.queries import QUERIES
 from core.queries.examination import PERSONAL_RANDEVU_QUERY
+from core.queries.auth import GET_USER_BY_SSN, UPDATE_PASSWORD
+from core.sessions import sessions, SessionState
+from core.utils import md5_hash, generate_2fa_code
+from core.evolution import evolution
 from core import doctor_lookup
 
 logger = logging.getLogger("CommandProcessor")
@@ -57,7 +61,10 @@ class CommandProcessor:
             
         args = parts[1:] if len(parts) > 1 else []
         
-        # Yetki kontrolü
+        # 0. Aktif oturum (session) kontrolü
+        session = sessions.get_session(sender)
+        if session and not text.startswith(("!", "/")):
+            return self._handle_session_reply(sender, session, text)
         if settings.ALLOWED_NUMBERS and sender not in settings.ALLOWED_NUMBERS:
             if not doctor_lookup.find_doctor(sender):
                 logger.warning(f"Unauthorized access from {sender}")
@@ -146,8 +153,80 @@ class CommandProcessor:
             remaining_args = [date_param] if date_param else []
             return self._execute_doctor_appointments(target_doctor, remaining_args, sender)
         
+        # Şifre Sıfırlama Akışı
+        if command in ["!pass", "!sifre", "!şifre"]:
+            return self._handle_pass_flow(sender)
+        
         # Eşleşen komut yok
         return None
+    
+    def _handle_pass_flow(self, sender: str) -> str:
+        """Şifre sıfırlama akışını başlatır"""
+        sessions.create_session(sender, SessionState.WAITING_TC)
+        return "🏥 *Medware Sistemine Hoş Geldiniz*\n\nLütfen T.C. Kimlik Numaranızı giriniz:"
+
+    def _handle_session_reply(self, sender: str, session: dict, text: str) -> str:
+        """Aktif oturumdaki kullanıcı yanıtlarını işler"""
+        state = session["state"]
+        data = session["data"]
+        text = text.strip()
+
+        if state == SessionState.WAITING_TC:
+            if not text.isdigit() or len(text) != 11:
+                return "❌ Geçersiz T.C. Kimlik Numarası. Lütfen 11 haneli rakam giriniz:"
+            
+            try:
+                results = db.execute_query(GET_USER_BY_SSN, (text,))
+                if not results:
+                    sessions.clear_session(sender)
+                    return "❌ Kayıt bulunamadı. Lütfen bilgilerinizi kontrol edip tekrar `!pass` yazınız."
+                
+                user_info = results[0]
+                sessions.update_session(sender, SessionState.WAITING_CONFIRM, {"user": user_info})
+                return f"👤 *{user_info['FullName']}* - Bilgiler size mi ait?\n\nLütfen *Evet* veya *Hayır* yazınız."
+            except Exception as e:
+                logger.error(f"TC query error: {e}")
+                return "❌ Bir hata oluştu. Lütfen daha sonra tekrar deneyiniz."
+
+        elif state == SessionState.WAITING_CONFIRM:
+            if text.lower() in ["evet", "ok", "tamam", "doğru"]:
+                code = generate_2fa_code()
+                sessions.update_session(sender, SessionState.WAITING_CODE, {"code": code})
+                # Kodu WhatsApp ile gönder
+                evolution.send_text(sender + "@s.whatsapp.net", f"🔐 Medware şifre sıfırlama kodunuz: *{code}*")
+                return f"🔐 6 haneli doğrulama kodu telefonunuza WhatsApp ile gönderildi. Lütfen kodu buraya yazınız:"
+            else:
+                sessions.clear_session(sender)
+                return "İşlem iptal edildi."
+
+        elif state == SessionState.WAITING_CODE:
+            expected_code = data.get("code")
+            if text == expected_code:
+                sessions.update_session(sender, SessionState.WAITING_NEW_PASS)
+                return "✅ Kod doğrulandı!\n\nLütfen *yeni şifrenizi* giriniz:\n• En az 6 karakter\n• En az 1 büyük harf\n• En az 1 rakam"
+            else:
+                attempts = sessions.increment_attempts(sender)
+                if attempts >= 3:
+                    sessions.clear_session(sender)
+                    return "❌ 3 kez hatalı kod girdiniz. Güvenlik nedeniyle işlem iptal edildi."
+                return f"❌ Hatalı kod. Lütfen tekrar deneyiniz (Kalan hak: {3-attempts}):"
+
+        elif state == SessionState.WAITING_NEW_PASS:
+            # Şifre validasyonu
+            if len(text) < 6 or not any(c.isupper() for c in text) or not any(c.isdigit() for c in text):
+                return "❌ Şifre kriterlere uygun değil. Lütfen tekrar giriniz:\n• En az 6 karakter\n• En az 1 büyük harf\n• En az 1 rakam"
+            
+            try:
+                hashed_pass = md5_hash(text)
+                user_key = data["user"]["UserKey"]
+                db.execute_non_query(UPDATE_PASSWORD, (hashed_pass, user_key))
+                sessions.clear_session(sender)
+                return "✅ *Şifreniz başarıyla güncellendi!* Medware sistemine yeni şifrenizle giriş yapabilirsiniz."
+            except Exception as e:
+                logger.error(f"Password update error: {e}")
+                return "❌ Şifre güncellenirken bir hata oluştu. Lütfen daha sonra tekrar deneyiniz."
+
+        return "Anlaşılamadı. İşleme devam etmek için lütfen istenen bilgiyi giriniz."
     
     def _get_help_text(self, sender: str = "") -> str:
         """Kullanılabilir komutlarla yardım metni oluşturur"""
@@ -171,7 +250,8 @@ class CommandProcessor:
         
         help_text += "📦 *STOK SORGULAMA*\n"
         help_text += "👉 `!stok [kelime]` (İlaç/malzeme stok durumunu getirir)\n"
-        help_text += "💡 _Örnek: `!stok parol`, `!ilac sargı`_\n\n"
+        help_text += "👉 `!pass` (Sistem şifrenizi WhatsApp üzerinden sıfırlar)\n"
+        help_text += "💡 _Örnek: `!stok parol`, `!ilac sargı`, `!pass`_\n\n"
         
         # Admin komutları
         if sender in settings.ADMIN_NUMBERS:
