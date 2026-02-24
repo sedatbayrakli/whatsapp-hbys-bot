@@ -17,6 +17,7 @@ PERSONAL_RANDEVU_QUERY = """
         @Header + CHAR(13) + CHAR(10) +
         N'----------------------------------' + CHAR(13) + CHAR(10) +
         N'✅ Geldi: *' + CAST(ISNULL(SUM(CASE WHEN APT.Status = 1 THEN 1 ELSE 0 END), 0) AS varchar) +
+        N'*  |  ❌ İptal: *' + CAST(ISNULL(SUM(CASE WHEN APT.Status = 2 THEN 1 ELSE 0 END), 0) AS varchar) +
         N'*  |  📋 Toplam: *' + CAST(ISNULL(COUNT(APT.Keyfield), 0) AS varchar) + N'*' + CHAR(13) + CHAR(10) +
         N'----------------------------------' + CHAR(13) + CHAR(10) +
         ISNULL(STUFF((
@@ -35,7 +36,7 @@ PERSONAL_RANDEVU_QUERY = """
             WHERE S_APT.Resource_Key = @rkey
               AND S_APT.Start_Date >= @dt1
               AND S_APT.Start_Date < DATEADD(day, 1, CAST(@dt1 AS DATE))
-              AND LEN(ISNULL(S_APT.Subject, '')) > 2
+              AND LEN(LTRIM(RTRIM(ISNULL(S_APT.Subject, '')))) > 2
             ORDER BY S_APT.Start_Date
             FOR XML PATH(''), TYPE).value('.', 'NVARCHAR(MAX)'), 1, 2, ''), N'')
     AS [__RAW__RandevularimListesi]
@@ -43,7 +44,7 @@ PERSONAL_RANDEVU_QUERY = """
     WHERE APT.Resource_Key = @rkey
       AND APT.Start_Date >= @dt1
       AND APT.Start_Date < DATEADD(day, 1, CAST(@dt1 AS DATE))
-      AND LEN(ISNULL(APT.Subject, '')) > 2
+      AND LEN(LTRIM(RTRIM(ISNULL(APT.Subject, '')))) > 2
 """
 
 EXAMINATION_QUERIES = {
@@ -165,7 +166,8 @@ EXAMINATION_QUERIES = {
                 SELECT 
                     ISNULL(BM.Description, N'Tanımsız Branş') AS Brans,
                     COUNT(APT.Keyfield) AS Toplam,
-                    SUM(CASE WHEN APT.Status = 1 THEN 1 ELSE 0 END) AS Geldi
+                    SUM(CASE WHEN APT.Status = 1 THEN 1 ELSE 0 END) AS Geldi,
+                    SUM(CASE WHEN APT.Status = 2 THEN 1 ELSE 0 END) AS Iptal
                 FROM T_AppointmentsTra APT WITH (NOLOCK)
                 LEFT JOIN T_AppointmentTypeMast APTM WITH (NOLOCK) ON APTM.Keyfield = APT.Appointment_Type_Key
                 LEFT JOIN T_ResourceMast RM WITH (NOLOCK) ON RM.Keyfield = APT.Resource_Key
@@ -174,17 +176,22 @@ EXAMINATION_QUERIES = {
                 WHERE APT.Start_Date >= @dt1 AND APT.Start_Date < DATEADD(day, 1, @dt2)
                 AND APT.Type IN (0,1,2,3,4)
                 AND APTM.Appointment_Type IN (0, 2, 3)
-                AND LEN(ISNULL(APT.Subject, '')) > 2
+                AND LEN(LTRIM(RTRIM(ISNULL(APT.Subject, '')))) > 2
                 GROUP BY BM.Description
             )
             SELECT 
                 @Header + CHAR(13) + CHAR(10) +
                 N'----------------------------------' + CHAR(13) + CHAR(10) +
-                N'✅ Geldi: *' + CAST(SUM(Geldi) AS varchar) + N'*  |  📋 Toplam: *' + CAST(SUM(Toplam) AS varchar) + N'*' + CHAR(13) + CHAR(10) +
+                N'✅ Geldi: *' + CAST(SUM(Geldi) AS varchar) + 
+                N'* |  ❌ İptal: *' + CAST(SUM(Iptal) AS varchar) + 
+                N'* |  📋 Toplam: *' + CAST(SUM(Toplam) AS varchar) + N'*' + CHAR(13) + CHAR(10) +
                 N'----------------------------------' + CHAR(13) + CHAR(10) +
                 N'🏥 *BRANŞ DETAYLARI*' + CHAR(13) + CHAR(10) +
                 ISNULL(STUFF((
-                    SELECT CHAR(13) + CHAR(10) + N'• ' + Brans + N': ' + CAST(Geldi AS varchar) + N'/' + CAST(Toplam AS varchar)
+                    SELECT CHAR(13) + CHAR(10) + N'• ' + Brans + N': ' + 
+                           CAST(Geldi AS varchar) + N'G / ' + 
+                           CAST(Iptal AS varchar) + N'İ / ' + 
+                           CAST(Toplam AS varchar) + N'T'
                     FROM BransOzet
                     ORDER BY Toplam DESC
                     FOR XML PATH(''), TYPE).value('.', 'NVARCHAR(MAX)'), 1, 2, ''), N'')
