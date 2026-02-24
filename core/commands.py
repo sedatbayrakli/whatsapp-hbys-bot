@@ -108,18 +108,42 @@ class CommandProcessor:
             if not args:
                 return "Kullanım: !randevudr <doktor_adı>\nÖrnek: !randevudr ahmet"
             
-            doctors = doctor_lookup.find_doctors_by_name(args[0])
+            # Tarih olabilecek anahtar kelimeler
+            date_keywords = ["dun", "dün", "yarin", "yarın", "bugun", "bugün", "hafta", "ay", "buay", "buhafta", "tomorrow", "yesterday", "today"]
+            
+            # İsmi ve tarih parametresini ayıkla
+            name_parts = []
+            date_param = None
+            
+            for arg in args:
+                # Eğer argüman bir tarih formatında (YYYY-MM-DD) veya anahtar kelimeyse
+                if arg.lower() in date_keywords or "-" in arg or ":" in arg or "/" in arg:
+                    date_param = arg
+                    break
+                else:
+                    name_parts.append(arg)
+            
+            if not name_parts:
+                return "Kullanım: !randevudr <doktor_adı> [tarih]\nÖrnek: !randevudr ahmet dün"
+                
+            full_search_name = " ".join(name_parts)
+            doctors = doctor_lookup.find_doctors_by_name(full_search_name)
+            
             if not doctors:
-                return f"🔍 '{args[0]}' isminde bir doktor bulunamadı."
+                return f"🔍 '{full_search_name}' isminde bir doktor bulunamadı."
             
             if len(doctors) > 1:
-                # Birden fazla doktor bulundu
-                doc_list = "\n".join([f"• {d['name']}" for d in doctors])
-                return f"🔍 Birden fazla '{args[0]}' bulundu:\n\n{doc_list}\n\nLütfen daha spesifik bir isim yazın (Örn: `!randevudr {doctors[0]['name'].split()[0]} {doctors[0]['name'].split()[1]}`)."
+                # Tam eşleşme var mı bak (küçük-büyük harf duyarsız)
+                exact_matches = [d for d in doctors if d["name"].lower() == full_search_name.lower()]
+                if len(exact_matches) == 1:
+                    doctors = exact_matches
+                else:
+                    doc_list = "\n".join([f"• {d['name']}" for d in doctors])
+                    return f"🔍 Birden fazla '{full_search_name}' bulundu:\n\n{doc_list}\n\nLütfen daha spesifik bir isim yazın."
             
             # Tek bir doktor bulundu
             target_doctor = doctors[0]
-            remaining_args = args[1:]
+            remaining_args = [date_param] if date_param else []
             return self._execute_doctor_appointments(target_doctor, remaining_args, sender)
         
         # Eşleşen komut yok
