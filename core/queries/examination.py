@@ -151,7 +151,7 @@ EXAMINATION_QUERIES = {
     # Randevu Raporu
     "appointments": {
         "keywords": ["!randevu", "!randevular", "!appointment"],
-        "description": "Günlük randevu raporu (geldi/toplam branş bazlı)",
+        "description": "Günlük randevu raporu (geldi/iptal/toplam branş bazlı)",
         "query": """
             DECLARE @dt1 datetime = '{START_DATE}';
             DECLARE @dt2 datetime = '{END_DATE}';
@@ -162,26 +162,46 @@ EXAMINATION_QUERIES = {
             ELSE
                 SET @Header = N'📅 *RANDEVU RAPORU (' + CONVERT(varchar, CAST(@dt1 AS DATE), 104) + N' - ' + CONVERT(varchar, CAST(@dt2 AS DATE), 104) + N')*';
 
-            ;WITH BransOzet AS (
+            ;WITH BaseData AS (
                 SELECT 
-                    ISNULL(RM.Description, N'Tanımsız Bölüm') AS Brans,
-                    COUNT(APT.Keyfield) AS Toplam,
-                    SUM(CASE WHEN APT.Status = 1 THEN 1 ELSE 0 END) AS Geldi,
-                    SUM(CASE WHEN APT.Status = 2 THEN 1 ELSE 0 END) AS Iptal
+                    APT.Keyfield,
+                    APT.Status,
+                    APT.Resource_Key
                 FROM T_AppointmentsTra APT WITH (NOLOCK)
-                LEFT JOIN T_ResourceMast RM WITH (NOLOCK) ON RM.Keyfield = APT.Resource_Key
                 WHERE APT.Start_Date >= @dt1 AND APT.Start_Date < DATEADD(day, 1, @dt2)
                 AND LEN(LTRIM(RTRIM(ISNULL(APT.Subject, '')))) > 2
-                GROUP BY RM.Description
+            ),
+            WithBranches AS (
+                SELECT 
+                    BD.*,
+                    ISNULL(B.BransDesc, N'Tanımsız Branş') AS Brans
+                FROM BaseData BD
+                OUTER APPLY (
+                    SELECT TOP 1 BM.Description as BransDesc
+                    FROM T_PersonMast PM WITH (NOLOCK)
+                    JOIN T_BranchMast BM WITH (NOLOCK) ON BM.Keyfield = PM.Branch_Key
+                    WHERE PM.Resource_Key = BD.Resource_Key
+                    AND PM.Is_Active = 1
+                    ORDER BY PM.Keyfield DESC
+                ) B
+            ),
+            BransOzet AS (
+                SELECT 
+                    Brans,
+                    COUNT(*) AS Toplam,
+                    SUM(CASE WHEN Status = 1 THEN 1 ELSE 0 END) AS Geldi,
+                    SUM(CASE WHEN Status = 2 THEN 1 ELSE 0 END) AS Iptal
+                FROM WithBranches
+                GROUP BY Brans
             )
             SELECT 
                 @Header + CHAR(13) + CHAR(10) +
                 N'----------------------------------' + CHAR(13) + CHAR(10) +
-                N'✅ Geldi: *' + CAST(SUM(Geldi) AS varchar) + 
-                N'* |  ❌ İptal: *' + CAST(SUM(Iptal) AS varchar) + 
-                N'* |  📋 Toplam: *' + CAST(SUM(Toplam) AS varchar) + N'*' + CHAR(13) + CHAR(10) +
+                N'✅ Geldi: *' + CAST(ISNULL(SUM(Geldi), 0) AS varchar) + 
+                N'* |  ❌ İptal: *' + CAST(ISNULL(SUM(Iptal), 0) AS varchar) + 
+                N'* |  📋 Toplam: *' + CAST(ISNULL(SUM(Toplam), 0) AS varchar) + N'*' + CHAR(13) + CHAR(10) +
                 N'----------------------------------' + CHAR(13) + CHAR(10) +
-                N'🏥 *BÖLÜM DETAYLARI*' + CHAR(13) + CHAR(10) +
+                N'🏥 *BRANŞ DETAYLARI*' + CHAR(13) + CHAR(10) +
                 ISNULL(STUFF((
                     SELECT CHAR(13) + CHAR(10) + N'• ' + Brans + N': ' + 
                            CAST(Geldi AS varchar) + N'G / ' + 
