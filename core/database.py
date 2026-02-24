@@ -1,5 +1,5 @@
 """
-MSSQL Database Connector for WhatsApp Bot
+WhatsApp Botu için MSSQL Veritabanı Bağlayıcısı
 """
 import pymssql
 import logging
@@ -11,7 +11,7 @@ logger = logging.getLogger("Database")
 
 
 class MSSQLDatabase:
-    """MSSQL Database connection and query handler"""
+    """MSSQL Veritabanı bağlantısı ve sorgu yürütücü"""
     
     def __init__(self):
         self.server = settings.DB_SERVER
@@ -22,7 +22,7 @@ class MSSQLDatabase:
         self._conn = None
         
     def connect(self) -> bool:
-        """Establish database connection"""
+        """Veritabanı bağlantısını kurar"""
         try:
             self._conn = pymssql.connect(
                 server=self.server,
@@ -32,22 +32,22 @@ class MSSQLDatabase:
                 database=self.database,
                 charset='utf8'
             )
-            logger.info(f"Connected to MSSQL: {self.server}:{self.port}/{self.database}")
+            logger.info(f"MSSQL bağlantısı kuruldu: {self.server}:{self.port}/{self.database}")
             return True
         except Exception as e:
-            logger.error(f"Failed to connect to MSSQL: {e}")
+            logger.error(f"MSSQL bağlantısı başarısız: {e}")
             return False
     
     def disconnect(self):
-        """Close database connection"""
+        """Veritabanı bağlantısını kapatır"""
         if self._conn:
             self._conn.close()
             self._conn = None
-            logger.info("Disconnected from MSSQL")
+            logger.info("MSSQL bağlantısı kesildi")
     
     @contextmanager
     def get_cursor(self, as_dict: bool = True):
-        """Context manager for database cursor"""
+        """Veritabanı imleci (cursor) için context manager"""
         if not self._conn:
             self.connect()
         
@@ -63,14 +63,14 @@ class MSSQLDatabase:
         params: Optional[Tuple] = None
     ) -> List[Dict[str, Any]]:
         """
-        Execute a SELECT query and return results as list of dicts
+        SELECT sorgusunu yürütür ve sonuçları sözlük listesi olarak döner
         
-        Args:
-            query: SQL query string
-            params: Query parameters tuple
+        Argümanlar:
+            query: SQL sorgu metni
+            params: Sorgu parametreleri demeti
             
-        Returns:
-            List of dictionaries with column names as keys
+        Dönüş:
+            Sütun isimlerini anahtar olarak kullanan sözlük listesi
         """
         try:
             with self.get_cursor(as_dict=True) as cursor:
@@ -80,11 +80,11 @@ class MSSQLDatabase:
                     cursor.execute(query)
                 
                 results = cursor.fetchall()
-                logger.debug(f"Query executed, returned {len(results)} rows")
+                logger.debug(f"Sorgu yürütüldü, {len(results)} satır döndü")
                 return results
                 
         except Exception as e:
-            logger.error(f"Query execution error: {e}")
+            logger.error(f"Sorgu yürütme hatası: {e}")
             raise
     
     def execute_procedure(
@@ -93,18 +93,18 @@ class MSSQLDatabase:
         params: Optional[Tuple] = None
     ) -> List[Dict[str, Any]]:
         """
-        Execute a stored procedure
+        Saklı yordam (Stored Procedure) yürütür
         
-        Args:
-            proc_name: Stored procedure name
-            params: Procedure parameters tuple
+        Argümanlar:
+            proc_name: Saklı yordam adı
+            params: Yordam parametreleri demeti
             
-        Returns:
-            List of dictionaries with results
+        Dönüş:
+            Sonuçları içeren sözlük listesi
         """
         try:
             with self.get_cursor(as_dict=True) as cursor:
-                # Build procedure call string
+                # Yordam çağırma metnini oluştur
                 if params:
                     placeholders = ", ".join(["%s"] * len(params))
                     call_str = f"EXEC {proc_name} {placeholders}"
@@ -112,19 +112,19 @@ class MSSQLDatabase:
                 else:
                     cursor.execute(f"EXEC {proc_name}")
                 
-                # Try to fetch results (some procedures may not return data)
+                # Sonuçları almaya çalış (bazı yordamlar veri dönmeyebilir)
                 try:
                     results = cursor.fetchall()
-                    logger.debug(f"Procedure {proc_name} executed, returned {len(results)} rows")
+                    logger.debug(f"Yordam {proc_name} yürütüldü, {len(results)} satır döndü")
                     return results
                 except:
-                    # No results to fetch (INSERT/UPDATE procedures)
+                    # Alınacak sonuç yok (INSERT/UPDATE yordamları)
                     if self._conn:
                         self._conn.commit()
                     return []
                     
         except Exception as e:
-            logger.error(f"Procedure execution error ({proc_name}): {e}")
+            logger.error(f"Yordam yürütme hatası ({proc_name}): {e}")
             raise
     
     def execute_non_query(
@@ -133,14 +133,14 @@ class MSSQLDatabase:
         params: Optional[Tuple] = None
     ) -> int:
         """
-        Execute INSERT, UPDATE, DELETE queries
+        INSERT, UPDATE, DELETE sorgularını yürütür
         
-        Args:
-            query: SQL query string
-            params: Query parameters tuple
+        Argümanlar:
+            query: SQL sorgu metni
+            params: Sorgu parametreleri demeti
             
-        Returns:
-            Number of affected rows
+        Dönüş:
+            Etkilenen satır sayısı
         """
         try:
             with self.get_cursor(as_dict=False) as cursor:
@@ -151,25 +151,25 @@ class MSSQLDatabase:
                 
                 self._conn.commit()
                 affected = cursor.rowcount
-                logger.debug(f"Non-query executed, {affected} rows affected")
+                logger.debug(f"Sorgu (non-query) yürütüldü, {affected} satır etkilendi")
                 return affected
                 
         except Exception as e:
             if self._conn:
                 self._conn.rollback()
-            logger.error(f"Non-query execution error: {e}")
+            logger.error(f"Sorgu yürütme hatası: {e}")
             raise
     
     def test_connection(self) -> Tuple[bool, str]:
-        """Test database connection"""
+        """Veritabanı bağlantısını test eder"""
         try:
             with self.get_cursor(as_dict=False) as cursor:
                 cursor.execute("SELECT @@VERSION")
                 result = cursor.fetchone()
-                return True, str(result[0]) if result else "Connected"
+                return True, str(result[0]) if result else "Bağlı"
         except Exception as e:
             return False, str(e)
 
 
-# Global database instance
+# Global veritabanı nesnesi
 db = MSSQLDatabase()

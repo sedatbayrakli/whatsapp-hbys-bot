@@ -1,5 +1,5 @@
 """
-JWT Authentication for Admin Panel
+Yönetim Paneli için JWT Kimlik Doğrulaması
 """
 import jwt
 import time
@@ -14,7 +14,7 @@ TOKEN_EXPIRE_HOURS = 8
 
 
 def create_token(username: str) -> str:
-    """Create a JWT token for the admin user"""
+    """Yönetim kullanıcısı için bir JWT token oluşturur"""
     payload = {
         "sub": username,
         "iat": int(time.time()),
@@ -24,20 +24,20 @@ def create_token(username: str) -> str:
 
 
 def verify_token(token: str) -> Optional[str]:
-    """Verify JWT token and return username, or None if invalid"""
+    """JWT token'ı doğrular ve kullanıcı adını döner, geçersizse None döner"""
     try:
         payload = jwt.decode(token, SECRET_KEY, algorithms=[ALGORITHM])
         return payload.get("sub")
     except jwt.ExpiredSignatureError:
-        logger.warning("Token expired")
+        logger.warning("Token süresi dolmuş")
         return None
     except jwt.InvalidTokenError:
-        logger.warning("Invalid token")
+        logger.warning("Geçersiz token")
         return None
 
 
 def verify_credentials(username: str, password: str, config: dict) -> bool:
-    """Check admin username and password against config"""
+    """Admin kullanıcı adı ve şifresini konfigürasyona göre kontrol eder"""
     return (
         username == config.get("admin_username", "admin") and
         password == config.get("admin_password", "")

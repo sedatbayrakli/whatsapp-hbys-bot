@@ -1,5 +1,5 @@
 """
-Evolution API Client for WhatsApp messaging
+WhatsApp mesajlaşma için Evolution API İstemcisi
 """
 import requests
 import logging
@@ -10,7 +10,7 @@ logger = logging.getLogger("EvolutionAPI")
 
 
 class EvolutionClient:
-    """Client for Evolution WhatsApp API"""
+    """Evolution WhatsApp API için istemci sınıfı"""
     
     def __init__(self):
         self.base_url = settings.EVOLUTION_API_URL.rstrip('/')
@@ -29,25 +29,24 @@ class EvolutionClient:
         link_preview: bool = False
     ) -> Dict[str, Any]:
         """
-        Send a text message via WhatsApp
+        WhatsApp üzerinden metin mesajı gönderir
         
-        Args:
-            number: WhatsApp number (with country code, e.g., 905XXXXXXXXX)
-                   Can be with or without @s.whatsapp.net suffix
-            text: Message text to send
-            delay: Delay in milliseconds between messages
-            link_preview: Whether to show link previews
+        Argümanlar:
+            number: WhatsApp numarası (ülke koduyla, örn: 905XXXXXXXXX)
+            text: Gönderilecek mesaj metni
+            delay: Mesajlar arasındaki milisaniye cinsinden gecikme
+            link_preview: Bağlantı önizlemesi gösterilip gösterilmeyeceği
             
-        Returns:
-            API response as dictionary
+        Dönüş:
+            Sözlük olarak API yanıtı
         """
-        # Ensure proper JID format
+        # Uygun JID formatını sağla
         if "@" not in number:
             number = f"{number}@s.whatsapp.net"
         
         url = f"{self.base_url}/message/sendText/{self.instance}"
         
-        # Ensure text is never completely empty
+        # Metnin tamamen boş olmadığından emin ol
         if not text or not text.strip():
             text = "📌 Bilgi: Herhangi bir metin dönmedi."
             
@@ -62,7 +61,7 @@ class EvolutionClient:
         }
         
         try:
-            logger.info(f"Sending message to {number}")
+            logger.info(f"Mesaj gönderiliyor: {number}")
             response = requests.post(
                 url, 
                 json=payload, 
@@ -71,17 +70,17 @@ class EvolutionClient:
             )
             
             if response.status_code in [200, 201]:
-                logger.info(f"Message sent successfully to {number}")
+                logger.info(f"Mesaj başarıyla gönderildi: {number}")
                 return response.json()
             else:
-                logger.error(f"Failed to send message: {response.status_code} - {response.text}")
+                logger.error(f"Mesaj gönderimi başarısız: {response.status_code} - {response.text}")
                 return {"error": response.text, "status_code": response.status_code}
                 
         except requests.exceptions.Timeout:
-            logger.error(f"Timeout sending message to {number}")
-            return {"error": "Request timeout"}
+            logger.error(f"Zaman aşımı ({number})")
+            return {"error": "İstek zaman aşımına uğradı"}
         except Exception as e:
-            logger.error(f"Error sending message: {e}")
+            logger.error(f"Mesaj gönderim hatası: {e}")
             return {"error": str(e)}
     
     def send_image(
@@ -91,15 +90,15 @@ class EvolutionClient:
         caption: Optional[str] = None
     ) -> Dict[str, Any]:
         """
-        Send an image message via WhatsApp
+        WhatsApp üzerinden resimli mesaj gönderir
         
-        Args:
-            number: WhatsApp number
-            image_url: URL of the image to send
-            caption: Optional caption for the image
+        Argümanlar:
+            number: WhatsApp numarası
+            image_url: Gönderilecek resmin URL'si
+            caption: Resim için isteğe bağlı alt yazı
             
-        Returns:
-            API response as dictionary
+        Dönüş:
+            Sözlük olarak API yanıtı
         """
         if "@" not in number:
             number = f"{number}@s.whatsapp.net"
@@ -119,7 +118,7 @@ class EvolutionClient:
         }
         
         try:
-            logger.info(f"Sending image to {number}")
+            logger.info(f"Resim gönderiliyor: {number}")
             response = requests.post(
                 url,
                 json=payload,
@@ -128,18 +127,18 @@ class EvolutionClient:
             )
             
             if response.status_code in [200, 201]:
-                logger.info(f"Image sent successfully to {number}")
+                logger.info(f"Resim başarıyla gönderildi: {number}")
                 return response.json()
             else:
-                logger.error(f"Failed to send image: {response.status_code} - {response.text}")
+                logger.error(f"Resim gönderimi başarısız: {response.status_code} - {response.text}")
                 return {"error": response.text, "status_code": response.status_code}
                 
         except Exception as e:
-            logger.error(f"Error sending image: {e}")
+            logger.error(f"Resim gönderim hatası: {e}")
             return {"error": str(e)}
     
     def get_instance_info(self) -> Dict[str, Any]:
-        """Get information about the current instance"""
+        """Mevcut oturum (instance) hakkında bilgi alır"""
         url = f"{self.base_url}/instance/fetchInstances"
         
         try:
@@ -154,34 +153,34 @@ class EvolutionClient:
             return {"error": response.text}
             
         except Exception as e:
-            logger.error(f"Error getting instance info: {e}")
+            logger.error(f"Oturum bilgisi alınamadı: {e}")
             return {"error": str(e)}
     
     def check_connection(self) -> bool:
-        """Check if the WhatsApp instance is connected"""
+        """WhatsApp oturumunun bağlı olup olmadığını kontrol eder"""
         info = self.get_instance_info()
         
         if "error" in info:
             return False
         
-        # API responded with data - try to find our instance state
+        # API veri döndü - oturum durumunu bulmaya çalış
         instances = info if isinstance(info, list) else [info]
         
         for data in instances:
             inst_data = data.get("instance", data)
             instance_name = inst_data.get("name") or inst_data.get("instanceName", "")
             
-            # If we find our exact instance, check its state
+            # Eşleşen oturumu bulursak durumunu kontrol et
             if instance_name == self.instance:
                 state = inst_data.get("connectionStatus", "") or data.get("connectionStatus", "")
                 if state:
                     return state.lower() in ["open", "connected", "connecting"]
-                # Found instance but no state → assume connected since API responded
+                # Oturum bulundu ancak durum bilgisi yoksa API cevap verdiği için bağlı varsay
                 return True
         
-        # Couldn't find exact instance name but API responded fine → assume connected
+        # Kesin oturum adı bulunamadı ama API sorunsuz cevap verdi → bağlı varsay
         return len(instances) > 0
 
 
-# Global client instance
+# Global istemci nesnesi
 evolution = EvolutionClient()

@@ -1,5 +1,9 @@
+"""
+Gelir ve Tahsilat ile ilgili SQL sorguları.
+"""
+
 REVENUE_QUERIES = {
-    # Daily Revenue Query
+    # Günlük Ciro Sorgusu
     "daily_revenue": {
         "keywords": ["!ciro", "!gunlukciro", "!gunluk_ciro", "!revenue"],
         "description": "Günlük ciro bilgisi",
@@ -41,43 +45,26 @@ REVENUE_QUERIES = {
         "procedure": None,
         "format": "daily_revenue"
     },
-    
-    # Monthly Revenue Query
-    "monthly_revenue": {
-        "keywords": ["!aylikciro", "!aylik_ciro", "!monthly"],
-        "description": "Aylik ciro özeti",
-        "query": """
-            SELECT 
-                YIL,
-                AY,
-                TOPLAM_CIRO,
-                HASTA_SAYISI
-            FROM RAPOR_AYLIK_CIRO
-            WHERE YIL = YEAR(GETDATE())
-            AND AY = MONTH(GETDATE())
-        """,
-        "procedure": None,
-        "format": "monthly_revenue"
-    },
 
-    # Collection Summary
+    # Tahsilat Özeti Sorgusu
     "collection": {
         "keywords": ["!tahsilat", "!collection"],
         "description": "Günlük tahsilat özeti",
         "query": """
             SELECT 
-                TOPLAM_TAHSILAT,
-                NAKIT,
-                KREDI_KARTI,
-                HASTA_SAYISI
-            FROM RAPOR_GUNLUK_TAHSILAT
-            WHERE TARIH >= '{START_DATE}' AND TARIH < DATEADD(day, 1, '{END_DATE}')
+                TOPLAM_TAHSILAT = ISNULL(SUM(Debit_Total), 0),
+                AVANS = ISNULL(SUM(ADV_Total), 0),
+                NAKIT = ISNULL(SUM(Cash_Total), 0),
+                KREDI_KARTI = ISNULL(SUM(CC_Total), 0),
+                HASTA_SAYISI = COUNT(DISTINCT Patient_Code)
+            FROM T_SafeDeposit WITH (NOLOCK)
+            WHERE Date_ >= '{START_DATE}' AND Date_ < DATEADD(day, 1, '{END_DATE}')
         """,
         "procedure": None,
         "format": "collection"
     },
 
-    # Earnings Breakdown (Hakediş)
+    # Kurum Hakediş Özeti
     "earnings_breakdown": {
         "keywords": ["!kurum", "!kurum_hakedis", "!hakedis", "!earnings"],
         "description": "Kurum Grubuna Göre Tahakkuk ve Tahsilat Hakediş Özeti",
@@ -122,20 +109,19 @@ REVENUE_QUERIES = {
                 N'------------------------------------------' + CHAR(10) +
                 N'👥 *Hasta:* ' + CAST(Count(Distinct Patient_Code) AS NVARCHAR(MAX)) + N' (✨Yeni: ' + CAST(Count(Distinct Case When PatCreatedDate >= @dt1 Then Patient_Code Else Null End) AS NVARCHAR(MAX)) + N')' + CHAR(10) +
                 N'📑 *İşlem:* ' + CAST(Count(Distinct PTN) AS NVARCHAR(MAX)) + CHAR(10) +
-                N'🔪 *Ameliyat:* ' + CAST(Sum(Case When AppType=2 then 1 else 0 end) AS NVARCHAR(MAX)) + CHAR(10) +
                 N'------------------------------------------' + CHAR(10) +
                 N'💰 *GELİR DAĞILIMI*' + CHAR(10) +
-                N'🩺 Muayene: ' + CAST(FORMAT(Isnull(Sum(Case When AppType=0 then Case When @queryType=0 then PatientTotal+InsTotal Else PatientSDTotal+InsInvTotal End Else 0 End ) ,0), 'N2') AS NVARCHAR(MAX)) + N' TL' + CHAR(10) +
-                N'🧪 Laboratuvar: ' + CAST(FORMAT(Isnull( Sum( Case When MedicType=4 then Case When @queryType=0 then PatientTotal+InsTotal Else PatientSDTotal+InsInvTotal End Else 0 End ) ,0), 'N2') AS NVARCHAR(MAX)) + N' TL' + CHAR(10) +
-                N'☢️ Radyoloji: ' + CAST(FORMAT(Isnull( Sum( Case When MedicType=3 then Case When @queryType=0 then PatientTotal+InsTotal Else PatientSDTotal+InsInvTotal End Else 0 End ) ,0), 'N2') AS NVARCHAR(MAX)) + N' TL' + CHAR(10) +
-                N'📦 Stok/İlaç: ' + CAST(FORMAT(Isnull( Sum( Case When MedicType in (5,6,7) then Case When @queryType=0 then PatientTotal+InsTotal Else PatientSDTotal+InsInvTotal End Else 0 End ) ,0), 'N2') AS NVARCHAR(MAX)) + N' TL' + CHAR(10) +
-                N'🏥 Yatış: ' + CAST(FORMAT(Isnull( Sum( Case When TreatDesc='Y' then Case When @queryType=0 then PatientTotal+InsTotal Else PatientSDTotal+InsInvTotal End Else 0 End ) ,0), 'N2') AS NVARCHAR(MAX)) + N' TL' + CHAR(10) +
+                N'Muayene: ' + CAST(ISNULL(Sum(Case When AppType=0 then Case When @queryType=0 then PatientTotal+InsTotal Else PatientSDTotal+InsInvTotal End Else 0 End ) ,0) AS NVARCHAR(MAX)) + N' TL' + CHAR(10) +
+                N'Laboratuvar: ' + CAST(ISNULL( Sum( Case When MedicType=4 then Case When @queryType=0 then PatientTotal+InsTotal Else PatientSDTotal+InsInvTotal End Else 0 End ) ,0) AS NVARCHAR(MAX)) + N' TL' + CHAR(10) +
+                N'Radyoloji: ' + CAST(ISNULL( Sum( Case When MedicType=3 then Case When @queryType=0 then PatientTotal+InsTotal Else PatientSDTotal+InsInvTotal End Else 0 End ) ,0) AS NVARCHAR(MAX)) + N' TL' + CHAR(10) +
+                N'Stok/İlaç: ' + CAST(ISNULL( Sum( Case When MedicType in (5,6,7) then Case When @queryType=0 then PatientTotal+InsTotal Else PatientSDTotal+InsInvTotal End Else 0 End ) ,0) AS NVARCHAR(MAX)) + N' TL' + CHAR(10) +
+                N'Yatış: ' + CAST(ISNULL( Sum( Case When TreatDesc=''Y'' then Case When @queryType=0 then PatientTotal+InsTotal Else PatientSDTotal+InsInvTotal End Else 0 End ) ,0) AS NVARCHAR(MAX)) + N' TL' + CHAR(10) +
                 N'------------------------------------------' + CHAR(10) +
-                N'🚀 *TOPLAM KURUM TUTARI:* ' + CAST(FORMAT(Sum(Case When @queryType=0 then PatientTotal+InsTotal Else PatientSDTotal+InsInvTotal End), 'N2') AS NVARCHAR(MAX)) + N' TL'
+                N'🚀 *TOPLAM KURUM TUTARI:* ' + CAST(ISNULL(Sum(Case When @queryType=0 then PatientTotal+InsTotal Else PatientSDTotal+InsInvTotal End), 0) AS NVARCHAR(MAX)) + N' TL'
             AS [__RAW__Hakedis]
             FROM #InsCompTile T
             JOIN T_InsCompMast ICM with (Nolock) on ICM.Keyfield = T.InsCompKey
-            WHERE ICM.Insurance_Key = 2 -- Sadece istediğiniz grup
+            WHERE ICM.Insurance_Key = 2 -- Sosyal Güvenlik vb.
             GROUP BY ICM.Description;
 
             DROP TABLE #InsCompTile;

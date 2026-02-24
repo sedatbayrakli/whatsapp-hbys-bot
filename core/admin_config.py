@@ -1,5 +1,5 @@
 """
-Admin Config Manager - Persistent JSON-based configuration
+Yönetim Paneli Yapılandırma Yöneticisi - JSON tabanlı kalıcı konfigürasyon
 """
 import json
 import os
@@ -12,17 +12,17 @@ CONFIG_FILE = os.getenv("CONFIG_FILE", "/data/config.json")
 
 
 def _safe_url(value: str, default: str = "") -> str:
-    """Return value only if it looks like a real URL, otherwise return default"""
+    """Değer gerçek bir URL gibi görünüyorsa döner, aksi halde varsayılanı döner"""
     if not value:
         return default
-    # If it doesn't start with http/https it's probably an unexpanded env var name
+    # http/https ile başlamıyorsa muhtemelen genişletilmemiş bir env var ismidir
     if not value.startswith(("http://", "https://")):
         return default
     return value
 
 
 def _env_defaults() -> dict:
-    """Load defaults from environment variables"""
+    """Ortam değişkenlerinden (env vars) varsayılan değerleri yükler"""
     return {
         "evolution_api_url": _safe_url(os.getenv("EVOLUTION_API_URL", ""), ""),
         "evolution_api_key": os.getenv("EVOLUTION_API_KEY", ""),
@@ -41,35 +41,35 @@ def _env_defaults() -> dict:
 
 
 def get_config() -> dict:
-    """Read config from JSON file, fall back to env defaults"""
+    """Yapılandırmayı JSON dosyasından okur, yoksa varsayılanlara (env) başvurur"""
     try:
         if os.path.exists(CONFIG_FILE):
             with open(CONFIG_FILE, "r", encoding="utf-8") as f:
                 stored = json.load(f)
-                # Merge with env defaults (stored values take priority)
+                # Varsayılanlarla birleştir (kayıtlı değerler önceliklidir)
                 defaults = _env_defaults()
                 defaults.update(stored)
                 return defaults
     except Exception as e:
-        logger.warning(f"Could not read config file: {e}")
+        logger.warning(f"Yapılandırma dosyası okunamadı: {e}")
     
     return _env_defaults()
 
 
 def save_config(data: dict) -> bool:
-    """Save config to JSON file"""
+    """Yapılandırmayı JSON dosyasına kaydeder"""
     try:
         os.makedirs(os.path.dirname(CONFIG_FILE), exist_ok=True)
-        # Never store admin password in plain, keep it as-is if not changed
+        # Admin şifresini asla ham saklama, değişmediyse olduğu gibi bırak
         existing = get_config()
-        # If password is the masked placeholder, don't overwrite
+        # Eğer şifre maskelenmiş bir değerse üzerine yazma
         if data.get("admin_password") == "••••••••":
             data["admin_password"] = existing.get("admin_password", "")
         
         with open(CONFIG_FILE, "w", encoding="utf-8") as f:
             json.dump(data, f, indent=2, ensure_ascii=False)
-        logger.info("Configuration saved successfully")
+        logger.info("Yapılandırma başarıyla kaydedildi")
         return True
     except Exception as e:
-        logger.error(f"Could not save config: {e}")
+        logger.error(f"Yapılandırma kaydedilemedi: {e}")
         return False

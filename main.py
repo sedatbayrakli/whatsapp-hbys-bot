@@ -1,6 +1,6 @@
 """
-WhatsApp MSSQL Bot - Main Application
-FastAPI webhook server for Evolution API integration
+WhatsApp MSSQL Botu - Ana Uygulama
+Evolution API entegrasyonu için FastAPI webhook sunucusu
 """
 from fastapi import FastAPI, Request, HTTPException, Query
 from fastapi.responses import JSONResponse, HTMLResponse
@@ -19,7 +19,7 @@ from core.admin_config import get_config, save_config
 from core.auth import create_token, verify_token, verify_credentials
 from core import doctor_lookup
 
-# Configure Logging
+# Loglama Ayarları
 logging.basicConfig(
     level=logging.INFO,
     format="%(asctime)s - %(name)s - %(levelname)s - %(message)s",
@@ -30,51 +30,51 @@ logging.basicConfig(
 )
 logger = logging.getLogger("WhatsAppBot")
 
-# Create FastAPI app
+# FastAPI uygulamasını oluştur
 app = FastAPI(
-    title="WhatsApp MSSQL Bot",
-    description="WhatsApp bot for MSSQL database queries via Evolution API",
+    title="WhatsApp MSSQL Botu",
+    description="Evolution API üzerinden MSSQL veritabanı sorguları için WhatsApp botu",
     version="1.0.0"
 )
 
-# Templates
+# Şablonlar (Templates)
 templates_dir = os.path.join(os.path.dirname(__file__), "templates")
 templates = Jinja2Templates(directory=templates_dir)
 
 
 @app.on_event("startup")
 async def startup_event():
-    """Initialize connections on startup"""
-    logger.info("Starting WhatsApp MSSQL Bot...")
+    """Başlangıçta bağlantıları ilklendir"""
+    logger.info("WhatsApp MSSQL Botu başlatılıyor...")
     
-    # Connect to database
+    # Veritabanına bağlan
     if db.connect():
-        logger.info("Database connection established")
-        # Load doctor phone→resource_key mapping
+        logger.info("Veritabanı bağlantısı kuruldu")
+        # Doktor telefon numarası → resource_key eşleşmelerini yükle
         doctor_lookup.load_doctors(db)
     else:
-        logger.warning("Database connection failed - some features may not work")
+        logger.warning("Veritabanı bağlantısı başarısız - bazı özellikler çalışmayabilir")
     
-    # Check Evolution API
+    # Evolution API kontrolü
     if evolution.check_connection():
-        logger.info("Evolution API connection OK")
+        logger.info("Evolution API bağlantısı TAMAM")
     else:
-        logger.warning("Evolution API connection check failed")
+        logger.warning("Evolution API bağlantı kontrolü başarısız")
 
 
 @app.on_event("shutdown")
 async def shutdown_event():
-    """Cleanup on shutdown"""
-    logger.info("Shutting down...")
+    """Kapanışta temizlik yap"""
+    logger.info("Kapatılıyor...")
     db.disconnect()
 
 
 @app.get("/")
 async def root():
-    """Root endpoint - health check"""
+    """Kök uç nokta - sağlık kontrolü"""
     return {
         "status": "running",
-        "app": "WhatsApp MSSQL Bot",
+        "app": "WhatsApp MSSQL Botu",
         "version": "1.0.0",
         "timestamp": datetime.now().isoformat()
     }
@@ -82,14 +82,14 @@ async def root():
 
 @app.get("/health")
 async def health_check():
-    """Detailed health check endpoint"""
+    """Detaylı sağlık kontrolü uç noktası"""
     db_ok, db_msg = db.test_connection()
     api_ok = evolution.check_connection()
     
     return {
         "database": {
             "status": "ok" if db_ok else "error",
-            "message": db_msg if not db_ok else "Connected"
+            "message": db_msg if not db_ok else "Bağlı"
         },
         "evolution_api": {
             "status": "ok" if api_ok else "error"
@@ -105,43 +105,43 @@ async def webhook_verify(
     hub_verify_token: str = Query(None, alias="hub.verify_token")
 ):
     """
-    Webhook verification endpoint for Evolution API setup
+    Evolution API kurulumu için Webhook doğrulama uç noktası
     """
     if hub_mode == "subscribe" and hub_verify_token == settings.WEBHOOK_VERIFY_TOKEN:
-        logger.info("Webhook verified successfully")
+        logger.info("Webhook başarıyla doğrulandı")
         return int(hub_challenge)
     
-    logger.warning(f"Webhook verification failed: mode={hub_mode}, token={hub_verify_token}")
-    raise HTTPException(status_code=403, detail="Verification failed")
+    logger.warning(f"Webhook doğrulaması başarısız: mod={hub_mode}, token={hub_verify_token}")
+    raise HTTPException(status_code=403, detail="Doğrulama başarısız")
 
 
 @app.post("/webhook")
 async def webhook(request: Request):
     """
-    Main webhook endpoint for receiving WhatsApp messages
-    Handles incoming messages from Evolution API
+    WhatsApp mesajlarını almak için ana webhook uç noktası
+    Evolution API'den gelen mesajları işler
     """
     try:
         payload = await request.json()
-        logger.info(f"Received webhook payload")
+        logger.info(f"Webhook verisi alındı")
         
-        # Log raw payload for debugging
-        logger.warning(f"Raw Payload: {payload}")
+        # Hata ayıklama için ham veriyi logla
+        logger.warning(f"Ham Veri: {payload}")
         
-        # Extract message type (supports old 'type' and new 'event' fields)
+        # Mesaj tipini ayıkla (eski 'type' ve yeni 'event' alanlarını destekler)
         msg_type = payload.get("event") or payload.get("type")
         
-        # Handle different message types
+        # Farklı mesaj tiplerini işle
         if msg_type == "messages.upsert":
             return await _handle_message(payload)
         elif msg_type == "connection.update":
             return await _handle_connection_update(payload)
         else:
-            logger.debug(f"Unhandled message type: {msg_type}")
+            logger.debug(f"İşlenmeyen mesaj tipi: {msg_type}")
             return {"status": "ignored", "type": msg_type}
             
     except Exception as e:
-        logger.error(f"Webhook error: {e}", exc_info=True)
+        logger.error(f"Webhook hatası: {e}", exc_info=True)
         return JSONResponse(
             status_code=500,
             content={"status": "error", "message": str(e)}
@@ -149,21 +149,18 @@ async def webhook(request: Request):
 
 
 async def _handle_message(payload: dict) -> dict:
-    """Handle incoming WhatsApp message"""
+    """Gelen WhatsApp mesajını işle"""
     data = payload.get("data", {})
     
-    # Extract message key information
+    # Mesaj anahtar bilgilerini ayıkla
     key = data.get("key", {})
     remote_jid = key.get("remoteJid", "")
     from_me = key.get("fromMe", False)
     
-    # Allow messages sent by the bot itself (useful for testing or self-reminders)
-    # The command processor will naturally ignore non-commands so it won't infinite-loop.
-    
-    # Extract message content
+    # Mesaj içeriğini ayıkla
     message = data.get("message", {})
     
-    # Get text from different message types
+    # Farklı mesaj tiplerinden metni al
     text = (
         message.get("conversation") or
         message.get("extendedTextMessage", {}).get("text") or
@@ -174,30 +171,30 @@ async def _handle_message(payload: dict) -> dict:
     if not text:
         return {"status": "no_text"}
     
-    # Extract sender number
+    # Gönderen numarasını ayıkla
     sender_number = remote_jid.split("@")[0]
     
-    # Check if group message
+    # Grup mesajı kontrolü
     is_group = "@g.us" in remote_jid
     if is_group:
-        logger.debug(f"Ignoring group message from {remote_jid}")
+        logger.debug(f"Grup mesajı yoksayılıyor: {remote_jid}")
         return {"status": "ignored_group"}
     
-    logger.info(f"Message from {sender_number}: {text[:50]}...")
+    logger.info(f"Mesaj ({sender_number}): {text[:50]}...")
     
-    # Process command
+    # Komutu işle
     response_text = processor.process(text, sender_number)
     
-    # Send response if any
+    # Varsa yanıtı gönder
     if response_text:
-        # For groups, mention the user
+        # Gruplar için kullanıcıyı etiketle
         if is_group:
             response_text = f"@{sender_number}\n{response_text}"
         
         result = evolution.send_text(remote_jid, response_text)
         
         if "error" in result:
-            logger.error(f"Failed to send response: {result['error']}")
+            logger.error(f"Yanıt gönderilemedi: {result['error']}")
             return {"status": "send_error", "error": result["error"]}
         
         return {"status": "processed", "response_sent": True}
@@ -206,27 +203,27 @@ async def _handle_message(payload: dict) -> dict:
 
 
 async def _handle_connection_update(payload: dict) -> dict:
-    """Handle Evolution API connection status updates"""
+    """Evolution API bağlantı durumu güncellemelerini işle"""
     data = payload.get("data", {})
     state = data.get("state", "unknown")
     instance = data.get("instance", "")
     
-    logger.info(f"Connection update: {instance} - {state}")
+    logger.info(f"Bağlantı güncellemesi: {instance} - {state}")
     
     return {"status": "connection_update", "state": state}
 
 
-# ── Admin Panel ─────────────────────────────────────────────────────────
+# ── Yönetim Paneli (Admin Panel) ─────────────────────────────────────────
 
 @app.get("/admin", response_class=HTMLResponse)
 async def admin_panel(request: Request):
-    """Serve the admin panel HTML"""
+    """Yönetim paneli HTML'ini sunar"""
     return templates.TemplateResponse("admin.html", {"request": request})
 
 
 @app.post("/admin/login")
 async def admin_login(request: Request):
-    """Authenticate admin and return JWT token"""
+    """Admin kimlik doğrulaması yapar ve JWT token döner"""
     body = await request.json()
     username = body.get("username", "")
     password = body.get("password", "")
@@ -238,12 +235,12 @@ async def admin_login(request: Request):
 
 @app.get("/admin/config")
 async def admin_get_config(request: Request):
-    """Return current config (JWT required)"""
+    """Mevcut konfigürasyonu döner (JWT gereklidir)"""
     auth = request.headers.get("Authorization", "")
     if not auth.startswith("Bearer ") or not verify_token(auth[7:]):
         raise HTTPException(status_code=401, detail="Yetkisiz erişim")
     cfg = get_config()
-    # Mask password fields for display
+    # Şifre alanlarını gizle
     safe = dict(cfg)
     safe["admin_password"] = "\u2022" * 8 if safe.get("admin_password") else ""
     return safe
@@ -251,7 +248,7 @@ async def admin_get_config(request: Request):
 
 @app.post("/admin/config")
 async def admin_save_config(request: Request):
-    """Save config to persistent JSON file (JWT required)"""
+    """Konfigürasyonu kalıcı JSON dosyasına kaydeder (JWT gereklidir)"""
     auth = request.headers.get("Authorization", "")
     if not auth.startswith("Bearer ") or not verify_token(auth[7:]):
         raise HTTPException(status_code=401, detail="Yetkisiz erişim")
@@ -263,7 +260,7 @@ async def admin_save_config(request: Request):
 
 @app.post("/admin/restart")
 async def admin_restart(request: Request):
-    """Restart the bot process (JWT required)"""
+    """Bot sürecini yeniden başlatır (JWT gereklidir)"""
     import asyncio, sys, os
     auth = request.headers.get("Authorization", "")
     if not auth.startswith("Bearer ") or not verify_token(auth[7:]):
@@ -277,10 +274,10 @@ async def admin_restart(request: Request):
     return {"status": "ok", "message": "Bot yeniden başlatılıyor..."}
 
 
-# ── Legacy Admin endpoints ─────────────────────────────────────────────
+# ── Eski Yönetim Uç Noktaları (Legacy) ─────────────────────────────────────────────
 @app.get("/admin/commands")
 async def list_commands():
-    """List all available commands"""
+    """Tüm kullanılabilir komutları listeler"""
     return {
         "predefined_queries": list(processor.queries.keys()),
         "procedures": list(processor.procedures.keys())
@@ -290,14 +287,14 @@ async def list_commands():
 @app.post("/admin/send")
 async def send_message(
     request: Request,
-    number: str = Query(..., description="WhatsApp number"),
-    message: str = Query(..., description="Message to send")
+    number: str = Query(..., description="WhatsApp numarası"),
+    message: str = Query(..., description="Gönderilecek mesaj")
 ):
-    """Admin endpoint to send messages"""
-    # Simple auth check
+    """Mesaj göndermek için admin uç noktası"""
+    # Basit yetki kontrolü
     auth_header = request.headers.get("Authorization", "")
     if auth_header != f"Bearer {settings.WEBHOOK_VERIFY_TOKEN}":
-        raise HTTPException(status_code=401, detail="Unauthorized")
+        raise HTTPException(status_code=401, detail="Yetkisiz")
     
     result = evolution.send_text(number, message)
     
@@ -313,13 +310,13 @@ async def send_message(
 @app.get("/admin/query")
 async def execute_query(
     request: Request,
-    query: str = Query(..., description="SQL query to execute")
+    query: str = Query(..., description="Yürütülecek SQL sorgusu")
 ):
-    """Admin endpoint to execute SQL queries"""
-    # Simple auth check
+    """SQL sorgularını çalıştırmak için admin uç noktası"""
+    # Basit yetki kontrolü
     auth_header = request.headers.get("Authorization", "")
     if auth_header != f"Bearer {settings.WEBHOOK_VERIFY_TOKEN}":
-        raise HTTPException(status_code=401, detail="Unauthorized")
+        raise HTTPException(status_code=401, detail="Yetkisiz")
     
     try:
         results = db.execute_query(query)

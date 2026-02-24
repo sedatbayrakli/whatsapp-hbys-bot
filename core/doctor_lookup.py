@@ -1,5 +1,5 @@
 """
-Doctor Lookup - Matches WhatsApp numbers to resource keys from T_PersonMast
+Doktor Sorgulama - WhatsApp numarasını T_PersonMast tablosundaki resource_key ile eşleştirir
 """
 import logging
 import re
@@ -7,23 +7,23 @@ from typing import Optional
 
 logger = logging.getLogger("DoctorLookup")
 
-# Cache: {normalized_phone: {"name": str, "resource_key": int}}
+# Önbellek: {normalize_numara: {"name": str, "resource_key": int}}
 _cache: dict = {}
 _cache_loaded = False
 
 
 def _normalize_phone(phone: str) -> str:
-    """Normalize phone number to 10-digit Turkish format (5XXXXXXXXX)"""
+    """Telefon numarasını 10 haneli Türkiye formatına (5XXXXXXXXX) getirir"""
     digits = re.sub(r'\D', '', str(phone))
     if digits.startswith('90') and len(digits) == 12:
-        digits = digits[2:]   # 905xxxxxxx → 5xxxxxxx (but we keep 10 digits: 05xx→5xx logic)
+        digits = digits[2:]   # 905xxxxxxx → 5xxxxxxx
     if digits.startswith('0') and len(digits) == 11:
         digits = digits[1:]   # 05xxxxxxxx → 5xxxxxxxx
-    return digits  # Returns 10 digits like 5XXXXXXXXX
+    return digits  # 5XXXXXXXXX gibi 10 hane döner
 
 
 def load_doctors(db) -> bool:
-    """Load doctor-phone mapping from database"""
+    """Doktor-telefon eşleşmesini veritabanından yükler"""
     global _cache, _cache_loaded
     try:
         results = db.execute_query("""
@@ -49,22 +49,22 @@ def load_doctors(db) -> bool:
                 }
         
         _cache_loaded = True
-        logger.info(f"Doctor lookup loaded: {len(_cache)} doctors with phone numbers")
+        logger.info(f"Doktor listesi yüklendi: {len(_cache)} kayıt")
         return True
     except Exception as e:
-        logger.warning(f"Doctor lookup failed: {e}")
+        logger.warning(f"Doktor listesi yüklenemedi: {e}")
         return False
 
 
 def find_doctor(sender_number: str) -> Optional[dict]:
     """
-    Find doctor info by WhatsApp sender number.
-    sender_number comes as '905XXXXXXXXX' format from Evolution API.
-    Returns {"name": str, "resource_key": int} or None.
+    WhatsApp numarasından doktor bilgisini bulur.
+    sender_number '905XXXXXXXXX' formatında gelir.
     """
     normalized = _normalize_phone(sender_number)
     return _cache.get(normalized)
 
 
 def is_loaded() -> bool:
+    """Listenin yüklenip yüklenmediğini döner"""
     return _cache_loaded
