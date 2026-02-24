@@ -168,8 +168,9 @@ EXAMINATION_QUERIES = {
                     APT.Status,
                     APT.Resource_Key
                 FROM T_AppointmentsTra APT WITH (NOLOCK)
-                WHERE APT.Start_Date >= @dt1 AND APT.Start_Date < DATEADD(day, 1, @dt2)
-                AND LEN(LTRIM(RTRIM(ISNULL(APT.Subject, '')))) > 2
+                WHERE APT.Start_Date >= CAST(@dt1 AS DATE) 
+                  AND APT.Start_Date < DATEADD(day, 1, CAST(@dt2 AS DATE))
+                  AND LEN(APT.Subject) > 2
             ),
             WithBranches AS (
                 SELECT 
