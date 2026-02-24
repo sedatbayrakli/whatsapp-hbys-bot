@@ -109,12 +109,18 @@ class CommandProcessor:
                 return "Kullanım: !randevudr <doktor_adı>\nÖrnek: !randevudr ahmet"
             
             doctors = doctor_lookup.find_doctors_by_name(args[0])
-            if doctors:
-                target_doctor = doctors[0] # İlk eşleşeni al
-                remaining_args = args[1:]
-                return self._execute_doctor_appointments(target_doctor, remaining_args, sender)
-            else:
+            if not doctors:
                 return f"🔍 '{args[0]}' isminde bir doktor bulunamadı."
+            
+            if len(doctors) > 1:
+                # Birden fazla doktor bulundu
+                doc_list = "\n".join([f"• {d['name']}" for d in doctors])
+                return f"🔍 Birden fazla '{args[0]}' bulundu:\n\n{doc_list}\n\nLütfen daha spesifik bir isim yazın (Örn: `!randevudr {doctors[0]['name'].split()[0]} {doctors[0]['name'].split()[1]}`)."
+            
+            # Tek bir doktor bulundu
+            target_doctor = doctors[0]
+            remaining_args = args[1:]
+            return self._execute_doctor_appointments(target_doctor, remaining_args, sender)
         
         # Eşleşen komut yok
         return None
