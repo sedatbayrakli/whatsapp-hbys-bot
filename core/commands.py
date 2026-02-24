@@ -65,7 +65,7 @@ class CommandProcessor:
         
         # Yardım komutu
         if command in ["!help", "!yardim", "!yardım", "!komutlar"]:
-            return self._get_help_text()
+            return self._get_help_text(sender)
         
         # Test komutu
         if command == "!test":
@@ -114,37 +114,42 @@ class CommandProcessor:
         # Eşleşen komut yok
         return None
     
-    def _get_help_text(self) -> str:
+    def _get_help_text(self, sender: str = "") -> str:
         """Kullanılabilir komutlarla yardım metni oluşturur"""
         help_text = "🤖 *HBYS WhatsApp Asistanı*\n"
         help_text += "━━━━━━━━━━━━━━━━━━━\n\n"
         
         help_text += "Aşağıdaki komutları kullanarak hastane verilerine anında ulaşabilirsiniz:\n\n"
         
-        help_text += "💰 *CİRO RAPORLARI*\n"
-        help_text += "👉 `!ciro` (Bugünün net cirosunu getirir)\n"
-        help_text += "👉 `!ciro dün` (Dünün net cirosunu getirir)\n"
-        help_text += "👉 `!ciro 2024-05-15` (Belirli bir tarihin cirosunu getirir)\n"
-        help_text += "👉 `!ciro 2024-05-01:2024-05-15` (İki tarih arası ciroyu getirir)\n"
-        help_text += "👉 `!kurum` (Kurum bazlı tahakkuk/tahsilat hakediş özeti)\n"
-        help_text += "👉 `!kurum 2024-05-01:2024-05-15` (İki tarih arası hakediş özeti - Maks 1 Ay)\n\n"
+        help_text += "🏥 *MUAYENE VE HASTA SÜREÇLERİ*\n"
+        help_text += "👉 `!muayene` (Poliklinik hasta sayılarını branş bazlı getirir)\n"
+        help_text += "👉 `!hasta` (Bugünkü toplam hasta ve birim sayıları)\n"
+        help_text += "👉 `!tahsilat` (Günlük genel tahsilat özeti)\n"
+        help_text += "👉 `!randevu` (Kendi randevularınız veya genel özet)\n"
+        help_text += "👉 `!randevudr [isim]` (İsimle doktor randevusu sorgulama)\n"
+        help_text += "💡 _Örnek: `!muayene dün`, `!randevu yarın`, `!hasta 2024-05-15`_\n\n"
         
-        help_text += "🏥 *MUAYENE VE RANDEVU*\n"
-        help_text += "👉 `!muayene` (Bugünkü poliklinik hasta sayılarını gruplu getirir)\n"
-        help_text += "👉 `!hasta` (Bugünkü toplam hasta ve birim sayılarını getirir)\n"
-        help_text += "👉 `!tahsilat` (Bugünkü tahsilat ve hasta özeti)\n"
-        help_text += "👉 `!randevu` (Doktor iseniz kendi hastalarınız, Admin iseniz genel özet)\n"
-        help_text += "👉 `!randevudr ahmet` (İsimle doktor randevusu sorgulama)\n\n"
+        help_text += "💰 *CİRO VE FİNANS*\n"
+        help_text += "👉 `!ciro` (Net kasa cirosunu getirir)\n"
+        help_text += "👉 `!kurum` (Kurum bazlı hakediş/tahsilat özeti)\n"
+        help_text += "💡 _Örnek: `!ciro dün`, `!kurum 2024-05-01:2024-05-15`_\n\n"
         
         help_text += "📦 *STOK SORGULAMA*\n"
-        help_text += "👉 `!stok parol` (İçinde 'parol' geçen tüm ilaçların depolarını ve miktarlarını getirir)\n"
-        help_text += "👉 `!stok sargı` ('sargı' geçen tüm malzemeleri listeler)\n"
-        help_text += "⚠️ _Stok sorgusunda kelime yazmak zorunludur. (Sanal ve Order depoları hariç tutulur.)_\n\n"
+        help_text += "👉 `!stok [kelime]` (İlaç/malzeme stok durumunu getirir)\n"
+        help_text += "💡 _Örnek: `!stok parol`, `!ilac sargı`_\n\n"
+        
+        # Admin komutları
+        if sender in settings.ADMIN_NUMBERS:
+            help_text += "⚙️ *ADMİN KOMUTLARI*\n"
+            help_text += "👉 `!sql [sorgu]` (Ham SQL sorgusu çalıştırır)\n"
+            help_text += "👉 `!test` (Sistem bağlantılarını kontrol eder)\n"
+            help_text += "👉 `!proc_bakiye [id]` (Hasta bakiye sorgulama)\n\n"
         
         help_text += "━━━━━━━━━━━━━━━━━━━\n"
-        help_text += "🛠️ *DİĞER KOMUTLAR*\n"
-        help_text += "👉 `!yardim` (Bu menüyü tekrar gösterir)\n"
-        help_text += "👉 `!test` (Sistem bağlantılarını kontrol eder)\n"
+        help_text += "🛠️ *DİĞER BİLGİLER*\n"
+        help_text += "👉 `!yardim` (Bu menüyü gösterir)\n"
+        help_text += "👉 `!komut yardim` (Komut kullanımı hakkında detaylı bilgi)\n"
+        help_text += "👉 `/` veya `!` ile komut başlatabilirsiniz.\n"
         
         return help_text
     
