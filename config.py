@@ -46,6 +46,7 @@ class Config:
         self.ADMIN_NUMBERS = [n.strip() for n in _admin_raw.split(",") if n.strip()]
 
         self.COMMAND_PERMISSIONS = _cfg.get("command_permissions") or {}
+        self.TIMEZONE_OFFSET = int(_cfg.get("timezone_offset") or os.getenv("TIMEZONE_OFFSET", "3"))
 
         # Webhook Ayarları
         self.WEBHOOK_VERIFY_TOKEN = _cfg.get("webhook_verify_token") or os.getenv("WEBHOOK_VERIFY_TOKEN", "default_token")

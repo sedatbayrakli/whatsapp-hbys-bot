@@ -4,7 +4,7 @@ WhatsApp Botu için Komut İşlemcisi
 """
 import logging
 from typing import Optional, List, Dict, Any
-from datetime import datetime, date
+from datetime import datetime, date, timedelta
 from decimal import Decimal
 from core.database import db
 from config import settings
@@ -239,6 +239,10 @@ class CommandProcessor:
         except Exception as e:
             return f"Procedure Hatası: {str(e)}"
     
+    def _get_now(self) -> datetime:
+        """Sistem saatini TIMEZONE_OFFSET ile yerel saate çevirir"""
+        return datetime.utcnow() + timedelta(hours=settings.TIMEZONE_OFFSET)
+
     def _execute_doctor_appointments(
         self,
         doctor: dict,
@@ -246,20 +250,20 @@ class CommandProcessor:
         sender: str
     ) -> str:
         """Doktor için kişisel randevu sorgusunu çalıştırır"""
-        from datetime import timedelta
-        start_date = datetime.now()
-        end_date = datetime.now()
+        now = self._get_now()
+        start_date = now
+        end_date = now
 
         if args:
             param = args[0].lower()
             if param in ["dun", "dün", "yesterday"]:
-                start_date = end_date = datetime.now() - timedelta(days=1)
+                start_date = end_date = now - timedelta(days=1)
             elif param in ["yarin", "yarın", "tomorrow"]:
-                start_date = end_date = datetime.now() + timedelta(days=1)
+                start_date = end_date = now + timedelta(days=1)
             elif param in ["hafta", "buhafta", "week"]:
-                start_date = datetime.now() - timedelta(days=datetime.now().weekday())
+                start_date = now - timedelta(days=now.weekday())
             elif param in ["ay", "buay", "month"]:
-                start_date = datetime.now().replace(day=1)
+                start_date = now.replace(day=1)
             else:
                 try:
                     if ":" in param or "/" in param:
@@ -326,25 +330,26 @@ class CommandProcessor:
             search_term = " ".join(args).replace("'", "''")
             query = query.replace("{SEARCH_TERM}", search_term)
             
-        start_date = datetime.now()
-        end_date = datetime.now()
+        now = self._get_now()
+        start_date = now
+        end_date = now
         
         # Tarih parametrelerini işle
         if args and "{SEARCH_TERM}" not in config["query"]:
             param = args[0].lower()
             if param in ["dun", "dün", "yesterday"]:
-                start_date = datetime.now() - __import__("datetime").timedelta(days=1)
+                start_date = now - timedelta(days=1)
                 end_date = start_date
             elif param in ["yarin", "yarın", "tomorrow"]:
                 if any(k in config["keywords"] for k in ["!randevu", "!randevular"]):
-                    start_date = datetime.now() + __import__("datetime").timedelta(days=1)
+                    start_date = now + timedelta(days=1)
                     end_date = start_date
             elif param in ["hafta", "buhafta", "week"]:
-                start_date = datetime.now() - __import__("datetime").timedelta(days=datetime.now().weekday())
-                end_date = datetime.now()
+                start_date = now - timedelta(days=now.weekday())
+                end_date = now
             elif param in ["ay", "buay", "month"]:
-                start_date = datetime.now().replace(day=1)
-                end_date = datetime.now()
+                start_date = now.replace(day=1)
+                end_date = now
             else:
                 try:
                     if ":" in param or "/" in param:
@@ -364,7 +369,7 @@ class CommandProcessor:
                     pass
 
         is_randevu = any(k in config["keywords"] for k in ["!randevu", "!randevular", "!appointment"])
-        today = datetime.now()
+        today = self._get_now()
         
         if not is_randevu:
             if start_date > today:
