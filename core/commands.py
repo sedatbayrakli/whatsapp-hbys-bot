@@ -50,6 +50,11 @@ class CommandProcessor:
         if not parts:
             return None
         
+        # 0. Aktif oturum (session) kontrolü
+        session = sessions.get_session(sender)
+        if session and not text.startswith(("!", "/")):
+            return self._handle_session_reply(sender, session, text)
+            
         # '!' ve '/' öneklerini destekle
         if not (text.startswith("!") or text.startswith("/")):
             return None
@@ -60,11 +65,6 @@ class CommandProcessor:
             command = "!" + command[1:]
             
         args = parts[1:] if len(parts) > 1 else []
-        
-        # 0. Aktif oturum (session) kontrolü
-        session = sessions.get_session(sender)
-        if session and not text.startswith(("!", "/")):
-            return self._handle_session_reply(sender, session, text)
         if settings.ALLOWED_NUMBERS and sender not in settings.ALLOWED_NUMBERS:
             if not doctor_lookup.find_doctor(sender):
                 logger.warning(f"Unauthorized access from {sender}")
