@@ -176,7 +176,7 @@ class CommandProcessor:
                 return "❌ Geçersiz T.C. Kimlik Numarası. Lütfen 11 haneli rakam giriniz:"
             
             try:
-                results = db.execute_query(GET_USER_BY_SSN, (text,))
+                results = self.db.execute_query(GET_USER_BY_SSN, (text,))
                 if not results:
                     sessions.clear_session(sender)
                     return "❌ Kayıt bulunamadı. Lütfen bilgilerinizi kontrol edip tekrar `!pass` yazınız."
@@ -219,7 +219,7 @@ class CommandProcessor:
             try:
                 hashed_pass = md5_hash(text)
                 user_key = data["user"]["UserKey"]
-                db.execute_non_query(UPDATE_PASSWORD, (hashed_pass, user_key))
+                self.db.execute_non_query(UPDATE_PASSWORD, (hashed_pass, user_key))
                 sessions.clear_session(sender)
                 return "✅ *Şifreniz başarıyla güncellendi!* Medware sistemine yeni şifrenizle giriş yapabilirsiniz."
             except Exception as e:
