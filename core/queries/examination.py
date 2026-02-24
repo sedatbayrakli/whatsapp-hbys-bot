@@ -35,7 +35,7 @@ PERSONAL_RANDEVU_QUERY = """
             WHERE S_APT.Resource_Key = @rkey
               AND S_APT.Start_Date >= @dt1
               AND S_APT.Start_Date < DATEADD(day, 1, CAST(@dt1 AS DATE))
-              AND S_APT.Subject IS NOT NULL AND LTRIM(RTRIM(S_APT.Subject)) <> ''
+              AND LEN(ISNULL(S_APT.Subject, '')) > 2
             ORDER BY S_APT.Start_Date
             FOR XML PATH(''), TYPE).value('.', 'NVARCHAR(MAX)'), 1, 2, ''), N'')
     AS [__RAW__RandevularimListesi]
@@ -43,7 +43,7 @@ PERSONAL_RANDEVU_QUERY = """
     WHERE APT.Resource_Key = @rkey
       AND APT.Start_Date >= @dt1
       AND APT.Start_Date < DATEADD(day, 1, CAST(@dt1 AS DATE))
-      AND APT.Subject IS NOT NULL AND LTRIM(RTRIM(APT.Subject)) <> ''
+      AND LEN(ISNULL(APT.Subject, '')) > 2
 """
 
 EXAMINATION_QUERIES = {
@@ -174,7 +174,7 @@ EXAMINATION_QUERIES = {
                 WHERE APT.Start_Date >= @dt1 AND APT.Start_Date < DATEADD(day, 1, @dt2)
                 AND APT.Type IN (0,1,2,3,4)
                 AND APTM.Appointment_Type IN (0, 2, 3)
-                AND APT.Subject IS NOT NULL AND LTRIM(RTRIM(APT.Subject)) <> ''
+                AND LEN(ISNULL(APT.Subject, '')) > 2
                 GROUP BY BM.Description
             )
             SELECT 
