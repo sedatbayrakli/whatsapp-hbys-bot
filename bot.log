@@ -1514,6 +1514,51 @@ INFO:     Started server process [33860]
 INFO:     Waiting for application startup.
 2026-02-24 22:55:03,650 - WhatsAppBot - INFO - WhatsApp MSSQL Botu başlatılıyor...
 2026-02-24 22:55:03,695 - watchfiles.main - INFO - 4 changes detected
-ıyor...
-2026-02-24 22:55:03,650 - WhatsAppBot - INFO - WhatsApp MSSQL Botu başlatılıyor...
-2026-02-24 22:55:03,695 - watchfiles.main - INFO - 4 changes detected
+2026-02-24 22:55:19,051 - watchfiles.main - INFO - 93 changes detected
+2026-02-24 22:55:20,270 - watchfiles.main - INFO - 4 changes detected
+2026-02-24 22:55:33,660 - Database - ERROR - MSSQL bağlantısı başarısız: (20009, b'DB-Lib error message 20009, severity 9:\nUnable to connect: Adaptive Server is unavailable or does not exist (195.175.92.134)\nNet-Lib error during Operation timed out (60)\nDB-Lib error message 20009, severity 9:\nUnable to connect: Adaptive Server is unavailable or does not exist (195.175.92.134)\nNet-Lib error during Operation timed out (60)\n')
+2026-02-24 22:55:33,661 - WhatsAppBot - WARNING - Veritabanı bağlantısı başarısız - bazı özellikler çalışmayabilir
+2026-02-24 22:55:33,704 - EvolutionAPI - ERROR - Oturum bilgisi alınamadı: HTTPSConnectionPool(host='evoapi.istekbilisim.com', port=443): Max retries exceeded with url: /instance/fetchInstances (Caused by SSLError(SSLError(1, '[SSL: TLSV1_UNRECOGNIZED_NAME] tlsv1 unrecognized name (_ssl.c:1028)')))
+2026-02-24 22:55:33,704 - WhatsAppBot - WARNING - Evolution API bağlantı kontrolü başarısız
+INFO:     Application startup complete.
+2026-02-24 22:56:43,250 - watchfiles.main - INFO - 1 change detected
+2026-02-24 22:56:44,131 - watchfiles.main - INFO - 5 changes detected
+2026-02-24 22:59:44,191 - watchfiles.main - INFO - 1 change detected
+2026-02-24 22:59:45,132 - watchfiles.main - INFO - 5 changes detected
+2026-02-24 23:02:45,166 - watchfiles.main - INFO - 1 change detected
+2026-02-24 23:02:46,051 - watchfiles.main - INFO - 5 changes detected
+2026-02-24 23:05:46,106 - watchfiles.main - INFO - 1 change detected
+2026-02-24 23:05:47,003 - watchfiles.main - INFO - 5 changes detected
+2026-02-24 23:08:47,029 - watchfiles.main - INFO - 1 change detected
+2026-02-24 23:08:47,815 - watchfiles.main - INFO - 5 changes detected
+2026-02-24 23:11:33,035 - watchfiles.main - INFO - 1 change detected
+WARNING:  WatchFiles detected changes in 'core/commands.py'. Reloading...
+INFO:     Shutting down
+INFO:     Waiting for application shutdown.
+2026-02-24 23:11:33,274 - WhatsAppBot - INFO - Kapatılıyor...
+INFO:     Application shutdown complete.
+INFO:     Finished server process [33860]
+INFO:     Started server process [34630]
+INFO:     Waiting for application startup.
+2026-02-24 23:11:33,586 - WhatsAppBot - INFO - WhatsApp MSSQL Botu başlatılıyor...
+2026-02-24 23:11:33,641 - watchfiles.main - INFO - 4 changes detected
+2026-02-24 23:11:47,875 - watchfiles.main - INFO - 1 change detected
+2026-02-24 23:11:48,711 - watchfiles.main - INFO - 5 changes detected
+2026-02-24 23:12:03,596 - Database - ERROR - MSSQL bağlantısı başarısız: (20009, b'DB-Lib error message 20009, severity 9:\nUnable to connect: Adaptive Server is unavailable or does not exist (195.175.92.134)\nNet-Lib error during Operation timed out (60)\nDB-Lib error message 20009, severity 9:\nUnable to connect: Adaptive Server is unavailable or does not exist (195.175.92.134)\nNet-Lib error during Operation timed out (60)\n')
+2026-02-24 23:12:03,596 - WhatsAppBot - WARNING - Veritabanı bağlantısı başarısız - bazı özellikler çalışmayabilir
+2026-02-24 23:12:03,637 - EvolutionAPI - ERROR - Oturum bilgisi alınamadı: HTTPSConnectionPool(host='evoapi.istekbilisim.com', port=443): Max retries exceeded with url: /instance/fetchInstances (Caused by SSLError(SSLError(1, '[SSL: TLSV1_UNRECOGNIZED_NAME] tlsv1 unrecognized name (_ssl.c:1028)')))
+2026-02-24 23:12:03,637 - WhatsAppBot - WARNING - Evolution API bağlantı kontrolü başarısız
+INFO:     Application startup complete.
+2026-02-24 23:14:48,763 - watchfiles.main - INFO - 1 change detected
+2026-02-24 23:14:49,654 - watchfiles.main - INFO - 5 changes detected
+2026-02-24 23:16:02,566 - watchfiles.main - INFO - 2 changes detected
+2026-02-24 23:17:49,739 - watchfiles.main - INFO - 1 change detected
+2026-02-24 23:17:50,734 - watchfiles.main - INFO - 5 changes detected
+2026-02-24 23:19:46,456 - watchfiles.main - INFO - 1 change detected
+2026-02-24 23:19:47,414 - watchfiles.main - INFO - 3 changes detected
+9,654 - watchfiles.main - INFO - 5 changes detected
+2026-02-24 23:16:02,566 - watchfiles.main - INFO - 2 changes detected
+2026-02-24 23:17:49,739 - watchfiles.main - INFO - 1 change detected
+2026-02-24 23:17:50,734 - watchfiles.main - INFO - 5 changes detected
+2026-02-24 23:19:46,456 - watchfiles.main - INFO - 1 change detected
+2026-02-24 23:19:47,414 - watchfiles.main - INFO - 3 changes detected

@@ -82,38 +82,34 @@ class CommandProcessor:
         # Önceden tanımlanmış sorguları kontrol et
         for query_name, config in self.queries.items():
             if command in config["keywords"]:
-                # Özel durum: !randevu
+                # Özel durum: !randevu (Kişisel/Genel ayrımı)
                 if command in ["!randevu", "!randevular", "!appointment"]:
-                    # Önce isimle arama yapılıp yapılmadığını kontrol et
-                    target_doctor = None
-                    remaining_args = args
+                    # 1. Önce numara eşleşmesiyle doktor mu bak
+                    doctor = doctor_lookup.find_doctor(sender)
+                    if doctor:
+                        return self._execute_doctor_appointments(doctor, args, sender)
                     
-                    if args:
-                        # İlk argüman bir tarih anahtar kelimesi değilse isim araması yap
-                        date_keywords = ["dun", "dün", "yesterday", "yarin", "yarın", "tomorrow", "hafta", "buhafta", "week", "ay", "buay", "month"]
-                        first_arg = args[0].lower()
-                        
-                        # Tarih formatı (YYYY-MM-DD) veya anahtar kelime değilse isim aramasıdır
-                        is_date = first_arg in date_keywords or "-" in first_arg or ":" in first_arg or "/" in first_arg
-                        
-                        if not is_date:
-                            doctors = doctor_lookup.find_doctors_by_name(args[0])
-                            if doctors:
-                                target_doctor = doctors[0] # İlk eşleşeni al
-                                remaining_args = args[1:] # İsim argümanını çıkar
-                            else:
-                                return f"🔍 '{args[0]}' isminde bir doktor bulunamadı."
+                    # 2. Eğer doktor değilse ancak ADMIN ise genel raporu dön
+                    if sender in settings.ADMIN_NUMBERS:
+                        return self._execute_predefined_query(query_name, config, args, sender)
                     
-                    # Eğer isimle bulunamadıysa (veya isim verilmediyse) gönderen numarasına bak
-                    if not target_doctor:
-                        target_doctor = doctor_lookup.find_doctor(sender)
-                    
-                    if target_doctor:
-                        return self._execute_doctor_appointments(
-                            target_doctor, remaining_args, sender
-                        )
-                
+                    # 3. İkisi de değilse güvenlik hatası dön
+                    return "❌ Güvenlik kontrolü başarısız. Telefon numaranız sistemde doktor veya yönetici olarak kayıtlı değil."
+
                 return self._execute_predefined_query(query_name, config, args, sender)
+
+        # Yeni Komut: !randevudr (İsimle doktor sorgulama)
+        if command in ["!randevudr", "/randevudr"]:
+            if not args:
+                return "Kullanım: !randevudr <doktor_adı>\nÖrnek: !randevudr ahmet"
+            
+            doctors = doctor_lookup.find_doctors_by_name(args[0])
+            if doctors:
+                target_doctor = doctors[0] # İlk eşleşeni al
+                remaining_args = args[1:]
+                return self._execute_doctor_appointments(target_doctor, remaining_args, sender)
+            else:
+                return f"🔍 '{args[0]}' isminde bir doktor bulunamadı."
         
         # Eşleşen komut yok
         return None
@@ -133,13 +129,12 @@ class CommandProcessor:
         help_text += "👉 `!kurum` (Kurum bazlı tahakkuk/tahsilat hakediş özeti)\n"
         help_text += "👉 `!kurum 2024-05-01:2024-05-15` (İki tarih arası hakediş özeti - Maks 1 Ay)\n\n"
         
-        help_text += "🏥 *MUAYENE VE HASTA SAYILARI*\n"
+        help_text += "🏥 *MUAYENE VE RANDEVU*\n"
         help_text += "👉 `!muayene` (Bugünkü poliklinik hasta sayılarını gruplu getirir)\n"
-        help_text += "👉 `!muayene dün` (Dünkü kayıtları getirir)\n"
         help_text += "👉 `!hasta` (Bugünkü toplam hasta ve birim sayılarını getirir)\n"
         help_text += "👉 `!tahsilat` (Bugünkü tahsilat ve hasta özeti)\n"
-        help_text += "👉 `!randevu ahmet` (Ahmet isimli doktorun bugünkü randevuları)\n"
-        help_text += "👉 `!randevu ahmet dün` (Ahmet isimli doktorun dünkü randevuları)\n\n"
+        help_text += "👉 `!randevu` (Doktor iseniz kendi hastalarınız, Admin iseniz genel özet)\n"
+        help_text += "👉 `!randevudr ahmet` (İsimle doktor randevusu sorgulama)\n\n"
         
         help_text += "📦 *STOK SORGULAMA*\n"
         help_text += "👉 `!stok parol` (İçinde 'parol' geçen tüm ilaçların depolarını ve miktarlarını getirir)\n"
