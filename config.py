@@ -45,6 +45,8 @@ class Config:
         _admin_raw = _cfg.get("admin_numbers") or os.getenv("ADMIN_NUMBERS", "")
         self.ADMIN_NUMBERS = [n.strip() for n in _admin_raw.split(",") if n.strip()]
 
+        self.COMMAND_PERMISSIONS = _cfg.get("command_permissions") or {}
+
         # Webhook Ayarları
         self.WEBHOOK_VERIFY_TOKEN = _cfg.get("webhook_verify_token") or os.getenv("WEBHOOK_VERIFY_TOKEN", "default_token")
 

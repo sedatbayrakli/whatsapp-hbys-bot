@@ -34,6 +34,7 @@ def _env_defaults() -> dict:
         "db_name": os.getenv("DB_NAME", "HBYS_DB"),
         "allowed_numbers": os.getenv("ALLOWED_NUMBERS", ""),
         "admin_numbers": os.getenv("ADMIN_NUMBERS", ""),
+        "command_permissions": {}, # Dict: { "905...": ["!ciro", "!hasta"] }
         "webhook_verify_token": os.getenv("WEBHOOK_VERIFY_TOKEN", "default_token"),
         "admin_username": os.getenv("ADMIN_USERNAME", "admin"),
         "admin_password": os.getenv("ADMIN_PASSWORD", "hbys_admin_2024"),

@@ -479,6 +479,7 @@
                 <a onclick="showPage('evolution')">📡 Evolution API</a>
                 <a onclick="showPage('database')">🗄️ Veritabanı</a>
                 <a onclick="showPage('security')">🔒 Güvenlik</a>
+                <a onclick="showPage('permissions')">🔑 Yetkilendirme</a>
                 <a onclick="showPage('admin-account')">👤 Admin Hesabı</a>
             </nav>
             <div class="sidebar-footer">
@@ -634,6 +635,29 @@
                 </div>
             </div>
 
+            <!-- PERMISSIONS -->
+            <div class="page" id="page-permissions">
+                <h2>Yetkilendirme</h2>
+                <p class="subtitle">Numara bazlı özel komut yetkileri</p>
+                <div class="card">
+                    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:20px">
+                        <h3>Özel Yetki Listesi</h3>
+                        <button class="btn-save" style="padding:6px 14px;font-size:12px" onclick="addPermissionRow()">+ Yeni Numara Ekle</button>
+                    </div>
+                    <div id="permissions-container">
+                        <!-- Dynamic rows will be added here -->
+                    </div>
+                    <div class="hint" style="margin-top:20px; color:var(--text3)">
+                        💡 Admin numaraları tüm komutlara otomatik erişime sahiptir.<br>
+                        💡 Buraya eklenen numaralar sadece seçtiğiniz komutları kullanabilir.
+                    </div>
+                </div>
+                <div class="save-bar">
+                    <button class="btn-save" onclick="saveAll()">💾 Kaydet</button>
+                    <span class="save-status" id="save-status-permissions"></span>
+                </div>
+            </div>
+
             <!-- ADMIN ACCOUNT -->
             <div class="page" id="page-admin-account">
                 <h2>Admin Hesabı</h2>
@@ -663,6 +687,16 @@
     <script>
         let token = localStorage.getItem('hbys_token');
         let cfg = {};
+        const ALL_COMMANDS = [
+            { cmd: '!ciro', label: 'Ciro' },
+            { cmd: '!muayene', label: 'Muayene' },
+            { cmd: '!hasta', label: 'Hasta' },
+            { cmd: '!tahsilat', label: 'Tahsilat' },
+            { cmd: '!randevu', label: 'Randevu' },
+            { cmd: '!randevudr', label: 'Dr. Randevu' },
+            { cmd: '!kurum', label: 'Kurum' },
+            { cmd: '!stok', label: 'Stok' }
+        ];
 
         if (token) showApp();
 
@@ -723,6 +757,63 @@
 
             document.getElementById('admin-username').value = cfg.admin_username || 'admin';
             document.getElementById('admin-password').value = '';
+            
+            renderPermissions();
+        }
+
+        function renderPermissions() {
+            const container = document.getElementById('permissions-container');
+            container.innerHTML = '';
+            const perms = cfg.command_permissions || {};
+            
+            Object.entries(perms).forEach(([num, allowedCmds]) => {
+                container.appendChild(createPermissionRow(num, allowedCmds));
+            });
+            
+            if (Object.keys(perms).length === 0) {
+                container.innerHTML = '<div style="text-align:center;padding:20px;color:var(--text3);font-size:13px">Henüz özel yetki tanımlanmamış.</div>';
+            }
+        }
+
+        function createPermissionRow(number = '', allowedCmds = []) {
+            const row = document.createElement('div');
+            row.className = 'permission-row';
+            row.style = 'background:var(--surface2);border:1px solid var(--border);border-radius:12px;padding:16px;margin-bottom:12px';
+            
+            let cmdCheckboxes = ALL_COMMANDS.map(c => `
+                <label style="display:flex;align-items:center;gap:6px;font-size:12px;cursor:pointer;background:var(--surface);padding:4px 8px;border-radius:6px;border:1px solid var(--border)">
+                    <input type="checkbox" data-cmd="${c.cmd}" ${allowedCmds.includes(c.cmd) ? 'checked' : ''}>
+                    ${c.label}
+                </label>
+            `).join('');
+
+            row.innerHTML = `
+                <div style="display:flex;justify-content:space-between;margin-bottom:12px">
+                    <input type="text" class="perm-number" value="${number}" placeholder="905..." style="width:180px;padding:6px 10px;font-size:13px">
+                    <button onclick="this.parentElement.parentElement.remove()" style="background:none;border:none;color:var(--danger);cursor:pointer;font-size:12px">❌ Sil</button>
+                </div>
+                <div style="display:flex;flex-wrap:wrap;gap:8px">
+                    ${cmdCheckboxes}
+                </div>
+            `;
+            return row;
+        }
+
+        function addPermissionRow() {
+            const container = document.getElementById('permissions-container');
+            if (container.querySelector('div[style*="text-align:center"]')) container.innerHTML = '';
+            container.appendChild(createPermissionRow());
+        }
+
+        function getPermissionsFromUI() {
+            const perms = {};
+            document.querySelectorAll('.permission-row').forEach(row => {
+                const num = row.querySelector('.perm-number').value.trim();
+                if (!num) return;
+                const selected = Array.from(row.querySelectorAll('input[type="checkbox"]:checked')).map(cb => cb.dataset.cmd);
+                perms[num] = selected;
+            });
+            return perms;
         }
 
         function updateDashboard() {
@@ -759,6 +850,7 @@
                 db_name: document.getElementById('db-name').value,
                 allowed_numbers: document.getElementById('allowed-numbers').value.split('\n').filter(Boolean).join(','),
                 admin_numbers: document.getElementById('admin-numbers').value.split('\n').filter(Boolean).join(','),
+                command_permissions: getPermissionsFromUI(),
                 webhook_verify_token: document.getElementById('webhook-token').value,
                 admin_username: document.getElementById('admin-username').value,
                 admin_password: newPass || cfg.admin_password,

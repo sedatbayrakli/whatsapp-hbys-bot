@@ -63,6 +63,11 @@ class CommandProcessor:
                 logger.warning(f"Unauthorized access from {sender}")
                 return "Yetkisiz erişim. Bu botu kullanma izniniz yok."
         
+        # 2. Komut bazlı özel yetki kontrolü
+        if not self._is_authorized(command, sender):
+            logger.warning(f"Permission denied for {sender} on command {command}")
+            return f"❌ '{command}' komutunu kullanma yetkiniz bulunmuyor."
+        
         # Yardım komutu
         if command in ["!help", "!yardim", "!yardım", "!komutlar"]:
             return self._get_help_text(sender)
@@ -152,6 +157,35 @@ class CommandProcessor:
         help_text += "👉 `/` veya `!` ile komut başlatabilirsiniz.\n"
         
         return help_text
+
+    def _is_authorized(self, command: str, sender: str) -> bool:
+        """Kullanıcının belirtilen komutu çalıştırma yetkisi olup olmadığını kontrol eder"""
+        # Adminler her şeyi yapabilir
+        if sender in settings.ADMIN_NUMBERS:
+            return True
+            
+        # Yardım, test ve randevu (doktor kontrolü içerde yapılıyor) komutları temel komutlardır
+        if command in ["!yardim", "!help", "!yardım", "!komutlar", "!test"]:
+            return True
+        
+        if command in ["!randevu", "!randevular", "!appointment"]:
+            # Randevu için ya admin olmalı ya da sistemde kayıtlı doktor
+            return doctor_lookup.find_doctor(sender) is not None
+            
+        # Özel tanımlanmış yetkileri kontrol et
+        allowed_cmds = settings.COMMAND_PERMISSIONS.get(sender, [])
+        if command in allowed_cmds:
+            return True
+            
+        # Bazı komutların aliaslarını (keywords) kontrol et
+        for query_name, config in self.queries.items():
+            if command in config["keywords"]:
+                # Bu query'nin ana keyword'ü listede var mı?
+                main_keyword = config["keywords"][0]
+                if main_keyword in allowed_cmds:
+                    return True
+        
+        return False
     
     def _test_connection(self) -> str:
         """Veritabanı ve API bağlantılarını test eder"""
