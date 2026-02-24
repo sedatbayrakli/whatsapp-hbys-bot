@@ -16,15 +16,15 @@ PERSONAL_RANDEVU_QUERY = """
     SELECT 
         @Header + CHAR(13) + CHAR(10) +
         N'----------------------------------' + CHAR(13) + CHAR(10) +
-        N'✅ Geldi: *' + CAST(ISNULL(SUM(CASE WHEN APT.Status = 2 THEN 1 ELSE 0 END), 0) AS varchar) +
+        N'✅ Geldi: *' + CAST(ISNULL(SUM(CASE WHEN APT.Status = 1 THEN 1 ELSE 0 END), 0) AS varchar) +
         N'*  |  📋 Toplam: *' + CAST(ISNULL(COUNT(APT.Keyfield), 0) AS varchar) + N'*' + CHAR(13) + CHAR(10) +
         N'----------------------------------' + CHAR(13) + CHAR(10) +
         ISNULL(STUFF((
             SELECT CHAR(13) + CHAR(10) +
             CONVERT(varchar(5), S_APT.Start_Date, 108) + N' ' +
             CASE S_APT.Status
-                WHEN 2 THEN N'✅'
-                WHEN 1 THEN N'⏳'
+                WHEN 1 THEN N'✅'
+                WHEN 2 THEN N'⏳'
                 WHEN 0 THEN N'📋'
                 ELSE N'❓'
             END + N' ' +
@@ -163,7 +163,7 @@ EXAMINATION_QUERIES = {
                 SELECT 
                     ISNULL(BM.Description, N'Tanımsız Branş') AS Brans,
                     COUNT(APT.Keyfield) AS Toplam,
-                    SUM(CASE WHEN APT.Status = 2 THEN 1 ELSE 0 END) AS Geldi
+                    SUM(CASE WHEN APT.Status = 1 THEN 1 ELSE 0 END) AS Geldi
                 FROM T_AppointmentsTra APT WITH (NOLOCK)
                 LEFT JOIN T_AppointmentTypeMast APTM WITH (NOLOCK) ON APTM.Keyfield = APT.Appointment_Type_Key
                 LEFT JOIN T_ResourceMast RM WITH (NOLOCK) ON RM.Keyfield = APT.Resource_Key
