@@ -31,8 +31,7 @@ PERSONAL_RANDEVU_QUERY = """
             END + N' ' +
             ISNULL(S_PM.Name + N' ' + S_PM.Surname, N'Bilinmiyor')
             FROM T_AppointmentsTra S_APT WITH (NOLOCK)
-            LEFT JOIN T_PatientCase S_PC WITH (NOLOCK) ON S_PC.PTN = S_APT.Patient_Key
-            LEFT JOIN T_PatientMast S_PM WITH (NOLOCK) ON S_PM.Keyfield = S_PC.Patient_Key
+            LEFT JOIN T_PatientMast S_PM WITH (NOLOCK) ON S_PM.Code = S_APT.Patient_Code
             WHERE S_APT.Resource_Key = @rkey
               AND S_APT.Start_Date >= @dt1
               AND S_APT.Start_Date < DATEADD(day, 1, CAST(@dt1 AS DATE))
