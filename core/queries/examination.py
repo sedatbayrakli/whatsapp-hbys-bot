@@ -16,8 +16,8 @@ PERSONAL_RANDEVU_QUERY = """
     SELECT 
         @Header + CHAR(13) + CHAR(10) +
         N'----------------------------------' + CHAR(13) + CHAR(10) +
-        N'✅ Geldi: *' + CAST(SUM(CASE WHEN APT.Status = 2 THEN 1 ELSE 0 END) AS varchar) +
-        N'*  |  📋 Toplam: *' + CAST(COUNT(APT.Keyfield) AS varchar) + N'*' + CHAR(13) + CHAR(10) +
+        N'✅ Geldi: *' + CAST(ISNULL(SUM(CASE WHEN APT.Status = 2 THEN 1 ELSE 0 END), 0) AS varchar) +
+        N'*  |  📋 Toplam: *' + CAST(ISNULL(COUNT(APT.Keyfield), 0) AS varchar) + N'*' + CHAR(13) + CHAR(10) +
         N'----------------------------------' + CHAR(13) + CHAR(10) +
         ISNULL(STUFF((
             SELECT CHAR(13) + CHAR(10) +
@@ -34,16 +34,14 @@ PERSONAL_RANDEVU_QUERY = """
             LEFT JOIN T_PatientMast S_PM WITH (NOLOCK) ON S_PM.Keyfield = S_PC.Patient_Key
             WHERE S_APT.Resource_Key = @rkey
               AND S_APT.Start_Date >= @dt1
-              AND S_APT.Start_Date < DATEADD(day, 1, @dt2)
-              AND S_APT.Type IN (0,1,2,3,4)
+              AND S_APT.Start_Date < DATEADD(day, 1, CAST(@dt1 AS DATE))
             ORDER BY S_APT.Start_Date
             FOR XML PATH(''), TYPE).value('.', 'NVARCHAR(MAX)'), 1, 2, ''), N'')
     AS [__RAW__RandevularimListesi]
     FROM T_AppointmentsTra APT WITH (NOLOCK)
     WHERE APT.Resource_Key = @rkey
       AND APT.Start_Date >= @dt1
-      AND APT.Start_Date < DATEADD(day, 1, @dt2)
-      AND APT.Type IN (0,1,2,3,4)
+      AND APT.Start_Date < DATEADD(day, 1, CAST(@dt1 AS DATE))
 """
 
 EXAMINATION_QUERIES = {

@@ -1373,4 +1373,147 @@ INFO:     Waiting for application startup.
 2026-02-24 22:25:38,199 - watchfiles.main - INFO - 4 changes detected
 2026-02-24 22:25:46,255 - watchfiles.main - INFO - 1 change detected
 WARNING:  WatchFiles detected changes in 'config.py'. Reloading...
-- INFO - 1 change detected
+2026-02-24 22:26:38,146 - Database - ERROR - Failed to connect to MSSQL: (20009, b'DB-Lib error message 20009, severity 9:\nUnable to connect: Adaptive Server is unavailable or does not exist (195.175.92.134)\nNet-Lib error during Operation timed out (60)\nDB-Lib error message 20009, severity 9:\nUnable to connect: Adaptive Server is unavailable or does not exist (195.175.92.134)\nNet-Lib error during Operation timed out (60)\n')
+2026-02-24 22:26:38,147 - WhatsAppBot - WARNING - Veritabanı bağlantısı başarısız - bazı özellikler çalışmayabilir
+2026-02-24 22:26:38,196 - EvolutionAPI - ERROR - Error getting instance info: HTTPSConnectionPool(host='evoapi.istekbilisim.com', port=443): Max retries exceeded with url: /instance/fetchInstances (Caused by SSLError(SSLError(1, '[SSL: TLSV1_UNRECOGNIZED_NAME] tlsv1 unrecognized name (_ssl.c:1028)')))
+2026-02-24 22:26:38,196 - WhatsAppBot - WARNING - Evolution API bağlantı kontrolü başarısız
+INFO:     Application startup complete.
+INFO:     Shutting down
+INFO:     Waiting for application shutdown.
+2026-02-24 22:26:38,306 - WhatsAppBot - INFO - Kapatılıyor...
+INFO:     Application shutdown complete.
+INFO:     Finished server process [30158]
+INFO:     Started server process [30539]
+INFO:     Waiting for application startup.
+2026-02-24 22:26:38,631 - WhatsAppBot - INFO - WhatsApp MSSQL Botu başlatılıyor...
+2026-02-24 22:26:38,671 - watchfiles.main - INFO - 183 changes detected
+WARNING:  WatchFiles detected changes in 'core/auth.py', 'core/database.py', 'core/doctor_lookup.py', 'core/admin_config.py', 'core/evolution.py'. Reloading...
+2026-02-24 22:27:38,642 - Database - ERROR - MSSQL bağlantısı başarısız: (20009, b'DB-Lib error message 20009, severity 9:\nUnable to connect: Adaptive Server is unavailable or does not exist (195.175.92.134)\nNet-Lib error during Operation timed out (60)\nDB-Lib error message 20009, severity 9:\nUnable to connect: Adaptive Server is unavailable or does not exist (195.175.92.134)\nNet-Lib error during Operation timed out (60)\n')
+2026-02-24 22:27:38,644 - WhatsAppBot - WARNING - Veritabanı bağlantısı başarısız - bazı özellikler çalışmayabilir
+2026-02-24 22:27:38,689 - EvolutionAPI - ERROR - Oturum bilgisi alınamadı: HTTPSConnectionPool(host='evoapi.istekbilisim.com', port=443): Max retries exceeded with url: /instance/fetchInstances (Caused by SSLError(SSLError(1, '[SSL: TLSV1_UNRECOGNIZED_NAME] tlsv1 unrecognized name (_ssl.c:1028)')))
+2026-02-24 22:27:38,689 - WhatsAppBot - WARNING - Evolution API bağlantı kontrolü başarısız
+INFO:     Application startup complete.
+INFO:     Shutting down
+INFO:     Waiting for application shutdown.
+2026-02-24 22:27:38,791 - WhatsAppBot - INFO - Kapatılıyor...
+INFO:     Application shutdown complete.
+INFO:     Finished server process [30539]
+INFO:     Started server process [30635]
+INFO:     Waiting for application startup.
+2026-02-24 22:27:39,097 - WhatsAppBot - INFO - WhatsApp MSSQL Botu başlatılıyor...
+2026-02-24 22:27:39,168 - watchfiles.main - INFO - 1 change detected
+2026-02-24 22:28:39,109 - Database - ERROR - MSSQL bağlantısı başarısız: (20009, b'DB-Lib error message 20009, severity 9:\nUnable to connect: Adaptive Server is unavailable or does not exist (195.175.92.134)\nNet-Lib error during Operation timed out (60)\nDB-Lib error message 20009, severity 9:\nUnable to connect: Adaptive Server is unavailable or does not exist (195.175.92.134)\nNet-Lib error during Operation timed out (60)\n')
+2026-02-24 22:28:39,110 - WhatsAppBot - WARNING - Veritabanı bağlantısı başarısız - bazı özellikler çalışmayabilir
+2026-02-24 22:28:39,152 - EvolutionAPI - ERROR - Oturum bilgisi alınamadı: HTTPSConnectionPool(host='evoapi.istekbilisim.com', port=443): Max retries exceeded with url: /instance/fetchInstances (Caused by SSLError(SSLError(1, '[SSL: TLSV1_UNRECOGNIZED_NAME] tlsv1 unrecognized name (_ssl.c:1028)')))
+2026-02-24 22:28:39,152 - WhatsAppBot - WARNING - Evolution API bağlantı kontrolü başarısız
+INFO:     Application startup complete.
+2026-02-24 22:29:34,878 - watchfiles.main - INFO - 1 change detected
+2026-02-24 22:29:35,879 - watchfiles.main - INFO - 5 changes detected
+2026-02-24 22:31:34,360 - watchfiles.main - INFO - 1 change detected
+WARNING:  WatchFiles detected changes in 'core/doctor_lookup.py'. Reloading...
+INFO:     Shutting down
+INFO:     Waiting for application shutdown.
+2026-02-24 22:31:34,466 - WhatsAppBot - INFO - Kapatılıyor...
+INFO:     Application shutdown complete.
+INFO:     Finished server process [30635]
+INFO:     Started server process [30771]
+INFO:     Waiting for application startup.
+2026-02-24 22:31:34,768 - WhatsAppBot - INFO - WhatsApp MSSQL Botu başlatılıyor...
+2026-02-24 22:31:34,833 - watchfiles.main - INFO - 4 changes detected
+2026-02-24 22:31:54,580 - watchfiles.main - INFO - 1 change detected
+WARNING:  WatchFiles detected changes in 'core/commands.py'. Reloading...
+2026-02-24 22:32:34,780 - Database - ERROR - MSSQL bağlantısı başarısız: (20009, b'DB-Lib error message 20009, severity 9:\nUnable to connect: Adaptive Server is unavailable or does not exist (195.175.92.134)\nNet-Lib error during Operation timed out (60)\nDB-Lib error message 20009, severity 9:\nUnable to connect: Adaptive Server is unavailable or does not exist (195.175.92.134)\nNet-Lib error during Operation timed out (60)\n')
+2026-02-24 22:32:34,782 - WhatsAppBot - WARNING - Veritabanı bağlantısı başarısız - bazı özellikler çalışmayabilir
+2026-02-24 22:32:34,879 - EvolutionAPI - ERROR - Oturum bilgisi alınamadı: HTTPSConnectionPool(host='evoapi.istekbilisim.com', port=443): Max retries exceeded with url: /instance/fetchInstances (Caused by SSLError(SSLError(1, '[SSL: TLSV1_UNRECOGNIZED_NAME] tlsv1 unrecognized name (_ssl.c:1028)')))
+2026-02-24 22:32:34,879 - WhatsAppBot - WARNING - Evolution API bağlantı kontrolü başarısız
+INFO:     Application startup complete.
+INFO:     Shutting down
+INFO:     Waiting for application shutdown.
+2026-02-24 22:32:34,991 - WhatsAppBot - INFO - Kapatılıyor...
+INFO:     Application shutdown complete.
+INFO:     Finished server process [30771]
+INFO:     Started server process [31025]
+INFO:     Waiting for application startup.
+2026-02-24 22:32:35,332 - WhatsAppBot - INFO - WhatsApp MSSQL Botu başlatılıyor...
+2026-02-24 22:32:35,384 - watchfiles.main - INFO - 45 changes detected
+2026-02-24 22:32:35,904 - watchfiles.main - INFO - 1 change detected
+2026-02-24 22:32:36,627 - watchfiles.main - INFO - 5 changes detected
+2026-02-24 22:33:35,345 - Database - ERROR - MSSQL bağlantısı başarısız: (20009, b'DB-Lib error message 20009, severity 9:\nUnable to connect: Adaptive Server is unavailable or does not exist (195.175.92.134)\nNet-Lib error during Operation timed out (60)\nDB-Lib error message 20009, severity 9:\nUnable to connect: Adaptive Server is unavailable or does not exist (195.175.92.134)\nNet-Lib error during Operation timed out (60)\n')
+2026-02-24 22:33:35,347 - WhatsAppBot - WARNING - Veritabanı bağlantısı başarısız - bazı özellikler çalışmayabilir
+2026-02-24 22:33:35,481 - EvolutionAPI - ERROR - Oturum bilgisi alınamadı: HTTPSConnectionPool(host='evoapi.istekbilisim.com', port=443): Max retries exceeded with url: /instance/fetchInstances (Caused by SSLError(SSLError(1, '[SSL: TLSV1_UNRECOGNIZED_NAME] tlsv1 unrecognized name (_ssl.c:1028)')))
+2026-02-24 22:33:35,481 - WhatsAppBot - WARNING - Evolution API bağlantı kontrolü başarısız
+INFO:     Application startup complete.
+2026-02-24 22:35:36,650 - watchfiles.main - INFO - 1 change detected
+2026-02-24 22:35:37,441 - watchfiles.main - INFO - 5 changes detected
+2026-02-24 22:38:37,501 - watchfiles.main - INFO - 1 change detected
+2026-02-24 22:38:38,336 - watchfiles.main - INFO - 5 changes detected
+2026-02-24 22:41:38,394 - watchfiles.main - INFO - 1 change detected
+2026-02-24 22:41:39,337 - watchfiles.main - INFO - 5 changes detected
+2026-02-24 22:44:39,395 - watchfiles.main - INFO - 1 change detected
+2026-02-24 22:44:40,288 - watchfiles.main - INFO - 5 changes detected
+2026-02-24 22:46:51,849 - watchfiles.main - INFO - 1 change detected
+WARNING:  WatchFiles detected changes in 'core/doctor_lookup.py'. Reloading...
+INFO:     Shutting down
+INFO:     Waiting for application shutdown.
+2026-02-24 22:46:51,956 - WhatsAppBot - INFO - Kapatılıyor...
+INFO:     Application shutdown complete.
+INFO:     Finished server process [31025]
+INFO:     Started server process [32342]
+INFO:     Waiting for application startup.
+2026-02-24 22:46:52,267 - WhatsAppBot - INFO - WhatsApp MSSQL Botu başlatılıyor...
+2026-02-24 22:46:52,317 - watchfiles.main - INFO - 4 changes detected
+2026-02-24 22:47:02,095 - watchfiles.main - INFO - 1 change detected
+WARNING:  WatchFiles detected changes in 'core/doctor_lookup.py'. Reloading...
+2026-02-24 22:47:52,279 - Database - ERROR - MSSQL bağlantısı başarısız: (20009, b'DB-Lib error message 20009, severity 9:\nUnable to connect: Adaptive Server is unavailable or does not exist (195.175.92.134)\nNet-Lib error during Operation timed out (60)\nDB-Lib error message 20009, severity 9:\nUnable to connect: Adaptive Server is unavailable or does not exist (195.175.92.134)\nNet-Lib error during Operation timed out (60)\n')
+2026-02-24 22:47:52,281 - WhatsAppBot - WARNING - Veritabanı bağlantısı başarısız - bazı özellikler çalışmayabilir
+2026-02-24 22:47:52,331 - EvolutionAPI - ERROR - Oturum bilgisi alınamadı: HTTPSConnectionPool(host='evoapi.istekbilisim.com', port=443): Max retries exceeded with url: /instance/fetchInstances (Caused by SSLError(SSLError(1, '[SSL: TLSV1_UNRECOGNIZED_NAME] tlsv1 unrecognized name (_ssl.c:1028)')))
+2026-02-24 22:47:52,331 - WhatsAppBot - WARNING - Evolution API bağlantı kontrolü başarısız
+INFO:     Application startup complete.
+INFO:     Shutting down
+INFO:     Waiting for application shutdown.
+2026-02-24 22:47:52,435 - WhatsAppBot - INFO - Kapatılıyor...
+INFO:     Application shutdown complete.
+INFO:     Finished server process [32342]
+INFO:     Started server process [32689]
+INFO:     Waiting for application startup.
+2026-02-24 22:47:52,743 - WhatsAppBot - INFO - WhatsApp MSSQL Botu başlatılıyor...
+2026-02-24 22:47:52,804 - watchfiles.main - INFO - 9 changes detected
+2026-02-24 22:48:52,753 - Database - ERROR - MSSQL bağlantısı başarısız: (20009, b'DB-Lib error message 20009, severity 9:\nUnable to connect: Adaptive Server is unavailable or does not exist (195.175.92.134)\nNet-Lib error during Operation timed out (60)\nDB-Lib error message 20009, severity 9:\nUnable to connect: Adaptive Server is unavailable or does not exist (195.175.92.134)\nNet-Lib error during Operation timed out (60)\n')
+2026-02-24 22:48:52,756 - WhatsAppBot - WARNING - Veritabanı bağlantısı başarısız - bazı özellikler çalışmayabilir
+2026-02-24 22:48:52,803 - EvolutionAPI - ERROR - Oturum bilgisi alınamadı: HTTPSConnectionPool(host='evoapi.istekbilisim.com', port=443): Max retries exceeded with url: /instance/fetchInstances (Caused by SSLError(SSLError(1, '[SSL: TLSV1_UNRECOGNIZED_NAME] tlsv1 unrecognized name (_ssl.c:1028)')))
+2026-02-24 22:48:52,803 - WhatsAppBot - WARNING - Evolution API bağlantı kontrolü başarısız
+INFO:     Application startup complete.
+2026-02-24 22:50:41,244 - watchfiles.main - INFO - 1 change detected
+2026-02-24 22:50:42,248 - watchfiles.main - INFO - 5 changes detected
+2026-02-24 22:53:42,252 - watchfiles.main - INFO - 1 change detected
+2026-02-24 22:53:43,196 - watchfiles.main - INFO - 5 changes detected
+2026-02-24 22:54:32,706 - watchfiles.main - INFO - 1 change detected
+WARNING:  WatchFiles detected changes in 'core/database.py'. Reloading...
+INFO:     Shutting down
+INFO:     Waiting for application shutdown.
+2026-02-24 22:54:32,880 - WhatsAppBot - INFO - Kapatılıyor...
+INFO:     Application shutdown complete.
+INFO:     Finished server process [32689]
+INFO:     Started server process [33841]
+INFO:     Waiting for application startup.
+2026-02-24 22:54:33,177 - WhatsAppBot - INFO - WhatsApp MSSQL Botu başlatılıyor...
+2026-02-24 22:54:33,243 - watchfiles.main - INFO - 4 changes detected
+2026-02-24 22:54:47,912 - watchfiles.main - INFO - 1 change detected
+WARNING:  WatchFiles detected changes in 'core/queries/examination.py'. Reloading...
+2026-02-24 22:55:03,187 - Database - ERROR - MSSQL bağlantısı başarısız: (20009, b'DB-Lib error message 20009, severity 9:\nUnable to connect: Adaptive Server is unavailable or does not exist (195.175.92.134)\nNet-Lib error during Operation timed out (60)\nDB-Lib error message 20009, severity 9:\nUnable to connect: Adaptive Server is unavailable or does not exist (195.175.92.134)\nNet-Lib error during Operation timed out (60)\n')
+2026-02-24 22:55:03,188 - WhatsAppBot - WARNING - Veritabanı bağlantısı başarısız - bazı özellikler çalışmayabilir
+2026-02-24 22:55:03,224 - EvolutionAPI - ERROR - Oturum bilgisi alınamadı: HTTPSConnectionPool(host='evoapi.istekbilisim.com', port=443): Max retries exceeded with url: /instance/fetchInstances (Caused by SSLError(SSLError(1, '[SSL: TLSV1_UNRECOGNIZED_NAME] tlsv1 unrecognized name (_ssl.c:1028)')))
+2026-02-24 22:55:03,224 - WhatsAppBot - WARNING - Evolution API bağlantı kontrolü başarısız
+INFO:     Application startup complete.
+INFO:     Shutting down
+INFO:     Waiting for application shutdown.
+2026-02-24 22:55:03,326 - WhatsAppBot - INFO - Kapatılıyor...
+INFO:     Application shutdown complete.
+INFO:     Finished server process [33841]
+INFO:     Started server process [33860]
+INFO:     Waiting for application startup.
+2026-02-24 22:55:03,650 - WhatsAppBot - INFO - WhatsApp MSSQL Botu başlatılıyor...
+2026-02-24 22:55:03,695 - watchfiles.main - INFO - 4 changes detected
+ıyor...
+2026-02-24 22:55:03,650 - WhatsAppBot - INFO - WhatsApp MSSQL Botu başlatılıyor...
+2026-02-24 22:55:03,695 - watchfiles.main - INFO - 4 changes detected

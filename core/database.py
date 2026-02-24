@@ -30,7 +30,9 @@ class MSSQLDatabase:
                 user=self.user,
                 password=self.password,
                 database=self.database,
-                charset='utf8'
+                charset='utf8',
+                login_timeout=30,
+                timeout=30
             )
             logger.info(f"MSSQL bağlantısı kuruldu: {self.server}:{self.port}/{self.database}")
             return True
