@@ -17,21 +17,21 @@ PERSONAL_RANDEVU_QUERY = """
         @Header + CHAR(13) + CHAR(10) +
         N'----------------------------------' + CHAR(13) + CHAR(10) +
         N'✅ Geldi: *' + CAST(ISNULL(SUM(CASE WHEN APT.Status = 1 THEN 1 ELSE 0 END), 0) AS varchar) +
-        N'*  |  ❌ İptal: *' + CAST(ISNULL(SUM(CASE WHEN APT.Status = 2 THEN 1 ELSE 0 END), 0) AS varchar) +
+        N'*  |  🚫 Gelmedi: *' + CAST(ISNULL(SUM(CASE WHEN APT.Status = 0 AND APT.Start_Date < GETDATE() THEN 1 ELSE 0 END), 0) AS varchar) +
         N'*  |  📋 Toplam: *' + CAST(ISNULL(COUNT(APT.Keyfield), 0) AS varchar) + N'*' + CHAR(13) + CHAR(10) +
         N'----------------------------------' + CHAR(13) + CHAR(10) +
         ISNULL(STUFF((
             SELECT CHAR(13) + CHAR(10) +
             CONVERT(varchar(5), S_APT.Start_Date, 108) + N' ' +
-            CASE S_APT.Status
-                WHEN 1 THEN N'✅'
-                WHEN 0 THEN N'⏳'
-                WHEN 2 THEN N'❌'
+            CASE 
+                WHEN S_APT.Status = 1 THEN N'✅'
+                WHEN S_APT.Status = 2 THEN N'❌'
+                WHEN S_APT.Status = 0 AND S_APT.Start_Date < GETDATE() THEN N'🚫'
+                WHEN S_APT.Status = 0 THEN N'⏳'
                 ELSE N'❓'
             END + N' ' +
-            ISNULL(S_PM.Name + N' ' + S_PM.Surname, N'Bilinmiyor')
+            ISNULL(LTRIM(RTRIM(S_APT.Subject)), N'İsimsiz')
             FROM T_AppointmentsTra S_APT WITH (NOLOCK)
-            LEFT JOIN T_PatientMast S_PM WITH (NOLOCK) ON S_PM.Code = S_APT.Patient_Code
             WHERE S_APT.Resource_Key = @rkey
               AND S_APT.Start_Date >= @dt1
               AND S_APT.Start_Date < DATEADD(day, 1, CAST(@dt1 AS DATE))
