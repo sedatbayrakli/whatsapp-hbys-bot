@@ -42,7 +42,7 @@ PERSONAL_RANDEVU_QUERY = """
     AS [__RAW__RandevularimListesi]
     FROM T_AppointmentsTra APT WITH (NOLOCK)
     WHERE APT.Resource_Key = @rkey
-      AND APT.Start_Date >= @dt1
+      AND APT.Start_Date >= CAST(@dt1 AS DATE)
       AND APT.Start_Date < DATEADD(day, 1, CAST(@dt1 AS DATE))
       AND LEN(LTRIM(RTRIM(ISNULL(APT.Subject, '')))) > 2
 """
@@ -70,7 +70,8 @@ EXAMINATION_QUERIES = {
                     From T_PatientCase PC With (NOLOCK)
                     Left Join T_PatientCaseIns PCIns With (NOLOCK) On PCIns.PTN=PC.PTN And PCIns.Type_=0
                     Left Join T_MedulaTra MTra With (NOLOCK) On MTra.Prv_No=PCIns.Prv_No
-                    Where PC.Open_Date>=@dtStart And Pc.Open_Date<DATEADD(day, 1, @dtEnd)
+                    Where PC.Open_Date >= CAST(@dtStart AS DATE) 
+                      And PC.Open_Date < DATEADD(day, 1, CAST(@dtEnd AS DATE))
                     Group By PC.Unit_Key,PC.Doctor_Key,PC.Patient_Class,PCIns.Ins_Comp_Key,Month(PC.Open_Date)
             ) T
             Join T_UnitMast U On U.Keyfield=T.Unit_Key
@@ -142,7 +143,8 @@ EXAMINATION_QUERIES = {
                 COUNT(*) as HASTA_SAYISI,
                 COUNT(DISTINCT Unit_Key) as BIRIM_SAYISI
             FROM T_PatientCase WITH (NOLOCK)
-            WHERE Open_Date >= '{START_DATE}' AND Open_Date < DATEADD(day, 1, '{END_DATE}')
+            WHERE Open_Date >= CAST('{START_DATE}' AS DATE) 
+              AND Open_Date < DATEADD(day, 1, CAST('{END_DATE}' AS DATE))
         """,
         "procedure": None,
         "format": "patient_count"

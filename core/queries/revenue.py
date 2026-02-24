@@ -58,7 +58,7 @@ REVENUE_QUERIES = {
                 KREDI_KARTI = ISNULL(SUM(CC_Total), 0),
                 HASTA_SAYISI = COUNT(DISTINCT Patient_Code)
             FROM T_SafeDeposit WITH (NOLOCK)
-            WHERE Date_ >= '{START_DATE}' AND Date_ < DATEADD(day, 1, '{END_DATE}')
+            WHERE Date_ >= CAST('{START_DATE}' AS DATE) AND Date_ < DATEADD(day, 1, CAST('{END_DATE}' AS DATE))
         """,
         "procedure": None,
         "format": "collection"
@@ -99,7 +99,9 @@ REVENUE_QUERIES = {
             JOIN T_PatientCase PC With (Nolock) on PC.PTN=PCI.PTN 
             JOIN T_PatientMast PM With (Nolock) on PM.Code = PC.Patient_Code 
             JOIN T_MedicMast MM With (Nolock) on MM.Keyfield=PCTra.Medic_Key 
-            WHERE PCTra.Medication_Date >= @dt1 And PCTra.Medication_Date < DATEADD(day, 1, @dt2) And Pctra.Medic_Key <> @addPriceKey 
+            WHERE PCTra.Medication_Date >= CAST(@dt1 AS DATE) 
+              And PCTra.Medication_Date < DATEADD(day, 1, CAST(@dt2 AS DATE)) 
+              And Pctra.Medic_Key <> @addPriceKey 
             GROUP BY PC.Patient_Code, PC.PTN, PCI.Ins_Comp_Key, PCTra.Appointment_Type, MM.Type_, PC.Treatment_Kind, PM.Insert_Date;
 
             /* 2. Aşama: WhatsApp Formatında Tek Satır Metin Oluşturma */
