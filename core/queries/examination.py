@@ -164,20 +164,15 @@ EXAMINATION_QUERIES = {
 
             ;WITH BransOzet AS (
                 SELECT 
-                    ISNULL(BM.Description, N'Tanımsız Branş') AS Brans,
+                    ISNULL(RM.Description, N'Tanımsız Bölüm') AS Brans,
                     COUNT(APT.Keyfield) AS Toplam,
                     SUM(CASE WHEN APT.Status = 1 THEN 1 ELSE 0 END) AS Geldi,
                     SUM(CASE WHEN APT.Status = 2 THEN 1 ELSE 0 END) AS Iptal
                 FROM T_AppointmentsTra APT WITH (NOLOCK)
-                LEFT JOIN T_AppointmentTypeMast APTM WITH (NOLOCK) ON APTM.Keyfield = APT.Appointment_Type_Key
                 LEFT JOIN T_ResourceMast RM WITH (NOLOCK) ON RM.Keyfield = APT.Resource_Key
-                LEFT JOIN T_PersonMast PcPm WITH (NOLOCK) ON PcPm.Resource_Key = RM.Keyfield
-                LEFT JOIN T_BranchMast BM WITH (NOLOCK) ON BM.Keyfield = PcPm.Branch_Key
                 WHERE APT.Start_Date >= @dt1 AND APT.Start_Date < DATEADD(day, 1, @dt2)
-                AND APT.Type IN (0,1,2,3,4)
-                AND APTM.Appointment_Type IN (0, 2, 3)
                 AND LEN(LTRIM(RTRIM(ISNULL(APT.Subject, '')))) > 2
-                GROUP BY BM.Description
+                GROUP BY RM.Description
             )
             SELECT 
                 @Header + CHAR(13) + CHAR(10) +
@@ -186,7 +181,7 @@ EXAMINATION_QUERIES = {
                 N'* |  ❌ İptal: *' + CAST(SUM(Iptal) AS varchar) + 
                 N'* |  📋 Toplam: *' + CAST(SUM(Toplam) AS varchar) + N'*' + CHAR(13) + CHAR(10) +
                 N'----------------------------------' + CHAR(13) + CHAR(10) +
-                N'🏥 *BRANŞ DETAYLARI*' + CHAR(13) + CHAR(10) +
+                N'🏥 *BÖLÜM DETAYLARI*' + CHAR(13) + CHAR(10) +
                 ISNULL(STUFF((
                     SELECT CHAR(13) + CHAR(10) + N'• ' + Brans + N': ' + 
                            CAST(Geldi AS varchar) + N'G / ' + 
