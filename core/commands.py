@@ -241,7 +241,10 @@ class CommandProcessor:
     
     def _get_now(self) -> datetime:
         """Sistem saatini TIMEZONE_OFFSET ile yerel saate çevirir"""
-        return datetime.utcnow() + timedelta(hours=settings.TIMEZONE_OFFSET)
+        now_utc = datetime.utcnow()
+        local_now = now_utc + timedelta(hours=settings.TIMEZONE_OFFSET)
+        logger.info(f"Timezone Check: UTC={now_utc}, Offset={settings.TIMEZONE_OFFSET}, Local={local_now}")
+        return local_now
 
     def _execute_doctor_appointments(
         self,
@@ -281,6 +284,8 @@ class CommandProcessor:
         query = query.replace("{END_DATE}", end_date.strftime("%Y-%m-%d 23:59:59"))
         query = query.replace("{RESOURCE_KEY}", str(doctor["resource_key"]))
         query = query.replace("{DOCTOR_NAME}", doctor.get("name", "Dr."))
+        
+        logger.info(f"Executing Doctor Appointments: Doctor={doctor.get('name')}, Start={start_date}, End={end_date}")
 
         try:
             results = db.execute_query(query)
