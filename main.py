@@ -248,6 +248,66 @@ async def admin_get_config(request: Request):
     return safe
 
 
+@app.get("/admin/api/logs")
+async def admin_get_logs_list(request: Request):
+    """Mevcut log dosyalarının listesini döner (JWT gereklidir)"""
+    auth = request.headers.get("Authorization", "")
+    if not auth.startswith("Bearer ") or not verify_token(auth[7:]):
+        raise HTTPException(status_code=401, detail="Yetkisiz erişim")
+    
+    log_dir = "logs"
+    if not os.path.exists(log_dir):
+        return {"logs": []}
+    
+    log_files = []
+    for f in os.listdir(log_dir):
+        if f.startswith("bot.log"):
+            filepath = os.path.join(log_dir, f)
+            size = os.path.getsize(filepath)
+            mtime = os.path.getmtime(filepath)
+            log_files.append({
+                "filename": f,
+                "size_bytes": size,
+                "size_mb": round(size / (1024 * 1024), 2),
+                "modified_at": datetime.fromtimestamp(mtime).isoformat()
+            })
+    
+    # İsme göre tersten sırala (en yeniler üstte)
+    log_files.sort(key=lambda x: x["filename"], reverse=True)
+    return {"logs": log_files}
+
+
+@app.get("/admin/api/logs/{filename}")
+async def admin_get_log_content(request: Request, filename: str):
+    """Belirtilen log dosyasının içeriğini döner (JWT gereklidir)"""
+    auth = request.headers.get("Authorization", "")
+    if not auth.startswith("Bearer ") or not verify_token(auth[7:]):
+        raise HTTPException(status_code=401, detail="Yetkisiz erişim")
+    
+    # Path traversal güvenliği
+    if ".." in filename or "/" in filename or "\\" in filename or not filename.startswith("bot.log"):
+        raise HTTPException(status_code=400, detail="Geçersiz dosya adı")
+        
+    filepath = os.path.join("logs", filename)
+    if not os.path.exists(filepath):
+        raise HTTPException(status_code=404, detail="Log dosyası bulunamadı")
+        
+    try:
+        with open(filepath, "r", encoding="utf-8") as f:
+            # Sadece son 5000 satırı (veya ~500KB) okuyarak tarayıcıyı dondurmayı önle
+            lines = f.readlines()
+            content = "".join(lines[-5000:]) if len(lines) > 5000 else "".join(lines)
+            
+            # İçerik çok uzunsa baştan kırpıldığını belirt
+            if len(lines) > 5000:
+                content = f"--- DOSYA ÇOK UZUN, YALNIZCA SON 5000 SATIR GÖSTERİLİYOR ---\n\n{content}"
+                
+            return HTMLResponse(content, media_type="text/plain")
+    except Exception as e:
+        logger.error(f"Log okuma hatası: {e}")
+        raise HTTPException(status_code=500, detail="Log dosyası okunamadı")
+
+
 @app.post("/admin/config")
 async def admin_save_config(request: Request):
     """Konfigürasyonu kalıcı JSON dosyasına kaydeder (JWT gereklidir)"""

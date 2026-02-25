@@ -476,6 +476,7 @@
             </div>
             <nav>
                 <a class="active" onclick="showPage('dashboard')">📊 Dashboard</a>
+                <a onclick="showPage('logs')">📝 Kayıtlar (Logs)</a>
                 <a onclick="showPage('evolution')">📡 Evolution API</a>
                 <a onclick="showPage('database')">🗄️ Veritabanı</a>
                 <a onclick="showPage('security')">🔒 Güvenlik</a>
@@ -530,6 +531,27 @@
                             <td id="info-allowed" style="color:var(--text)">-</td>
                         </tr>
                     </table>
+                </div>
+            </div>
+
+            <!-- LOGS -->
+            <div class="page" id="page-logs">
+                <h2>Sistem Kayıtları</h2>
+                <p class="subtitle">Bot işlem loglarını görüntüleyin</p>
+                <div class="card" style="display:flex;flex-direction:column;height:calc(100vh - 180px)">
+                    <div style="display:flex;gap:12px;margin-bottom:16px;align-items:center">
+                        <select id="log-selector"
+                            style="padding:10px 16px;background:var(--surface2);border:1px solid var(--border);border-radius:8px;color:var(--text);font-family:inherit;font-size:14px;outline:none;flex:1"
+                            onchange="loadLogContent(this.value)">
+                            <option value="">Yükleniyor...</option>
+                        </select>
+                        <button class="btn-primary" style="width:auto;padding:10px 16px"
+                            onclick="loadLogContent()">Yenile</button>
+                    </div>
+                    <div id="log-viewer"
+                        style="flex:1;background:#0d1117;border:1px solid var(--border);border-radius:8px;padding:16px;overflow-y:auto;font-family:monospace;font-size:13px;line-height:1.5;color:#c9d1d9;white-space:pre-wrap;word-wrap:break-word">
+                        Log dosyası seçin...
+                    </div>
                 </div>
             </div>
 
@@ -894,6 +916,58 @@
             document.getElementById('page-' + name).classList.add('active');
             event.currentTarget.classList.add('active');
             if (name === 'dashboard') updateDashboard();
+            if (name === 'logs') loadLogsList();
+        }
+
+        async function loadLogsList() {
+            const selector = document.getElementById('log-selector');
+            try {
+                const r = await fetch('/admin/api/logs', { headers: { 'Authorization': 'Bearer ' + token } });
+                if (!r.ok) throw new Error('Yüklenemedi');
+                const d = await r.json();
+                selector.innerHTML = '';
+
+                if (d.logs.length === 0) {
+                    selector.innerHTML = '<option value="">Log dosyası bulunamadı</option>';
+                    return;
+                }
+
+                d.logs.forEach(log => {
+                    const opt = document.createElement('option');
+                    opt.value = log.filename;
+                    opt.textContent = `${log.filename} (${log.size_mb} MB)`;
+                    selector.appendChild(opt);
+                });
+
+                // İlk log dosyasını otomatik yükle
+                if (d.logs.length > 0) {
+                    loadLogContent(d.logs[0].filename);
+                }
+            } catch (err) {
+                selector.innerHTML = '<option value="">HATA: Loglar getirilemedi</option>';
+            }
+        }
+
+        async function loadLogContent(filename) {
+            const viewer = document.getElementById('log-viewer');
+            const selector = document.getElementById('log-selector');
+            const targetFile = filename || selector.value;
+
+            if (!targetFile) return;
+
+            viewer.innerHTML = '<span style="color:var(--text3)">Yükleniyor...</span>';
+            try {
+                const r = await fetch('/admin/api/logs/' + targetFile, { headers: { 'Authorization': 'Bearer ' + token } });
+                if (!r.ok) throw new Error('Yüklenemedi');
+                const content = await r.text();
+                // Escape HTML
+                const p = document.createElement('div');
+                p.textContent = content;
+                viewer.innerHTML = p.innerHTML || '<span style="color:var(--text3)">Dosya boş.</span>';
+                viewer.scrollTop = viewer.scrollHeight;
+            } catch (err) {
+                viewer.innerHTML = '<span style="color:var(--danger)">HATA: İçerik okunamadı.</span>';
+            }
         }
 
         async function restartBot() {
