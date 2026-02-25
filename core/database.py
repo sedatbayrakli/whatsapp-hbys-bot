@@ -85,6 +85,19 @@ class MSSQLDatabase:
                 logger.debug(f"Sorgu yürütüldü, {len(results)} satır döndü")
                 return results
                 
+        except (pymssql.OperationalError, pymssql.InterfaceError) as conn_err:
+            logger.warning(f"Bağlantı düştü, yeniden bağlanılıyor... ({conn_err})")
+            self.disconnect()
+            self.connect()
+            # 1 kere tekrar dene
+            with self.get_cursor(as_dict=True) as cursor:
+                if params:
+                    cursor.execute(query, params)
+                else:
+                    cursor.execute(query)
+                results = cursor.fetchall()
+                return results
+
         except Exception as e:
             logger.error(f"Sorgu yürütme hatası: {e}")
             raise
@@ -156,6 +169,18 @@ class MSSQLDatabase:
                 logger.debug(f"Sorgu (non-query) yürütüldü, {affected} satır etkilendi")
                 return affected
                 
+        except (pymssql.OperationalError, pymssql.InterfaceError) as conn_err:
+            logger.warning(f"Bağlantı düştü, yeniden bağlanılıyor... ({conn_err})")
+            self.disconnect()
+            self.connect()
+            with self.get_cursor(as_dict=False) as cursor:
+                if params:
+                    cursor.execute(query, params)
+                else:
+                    cursor.execute(query)
+                self._conn.commit()
+                return cursor.rowcount
+
         except Exception as e:
             if self._conn:
                 self._conn.rollback()
