@@ -10,7 +10,7 @@ from core.database import db
 from config import settings
 from core.queries import QUERIES
 from core.queries.examination import PERSONAL_RANDEVU_QUERY
-from core.queries.auth import GET_USER_BY_SSN, UPDATE_PASSWORD
+from core.queries.auth import GET_USER_BY_INPUT, UPDATE_PASSWORD
 from core.sessions import sessions, SessionState
 from core.utils import md5_hash, generate_2fa_code
 from core.evolution import evolution
@@ -210,6 +210,17 @@ class CommandProcessor:
             users = data.get("users", [])
             if text.isdigit() and 1 <= int(text) <= len(users):
                 selected_user = users[int(text) - 1]
+                
+                # Telefon Numarası Doğrulaması (Admin hariç)
+                if sender not in settings.ADMIN_NUMBERS:
+                    db_phone = str(selected_user.get("Phone", ""))
+                    norm_db_phone = doctor_lookup._normalize_phone(db_phone)
+                    norm_sender = doctor_lookup._normalize_phone(sender)
+                    
+                    if not norm_db_phone or norm_db_phone != norm_sender:
+                        sessions.clear_session(sender)
+                        return "❌ *Güvenlik Onayı Başarısız*\nSeçilen hesabın Mernis/İletişim numarası ile işlemin yapıldığı WhatsApp numarası eşleşmiyor. Lütfen sistemdeki telefon bilginizi güncelletiniz."
+                
                 code = generate_2fa_code()
                 sessions.update_session(sender, SessionState.WAITING_CODE, {"code": code, "user": selected_user})
                 

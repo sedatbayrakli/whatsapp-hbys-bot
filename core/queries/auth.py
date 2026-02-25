@@ -7,6 +7,7 @@ GET_USER_BY_INPUT = """
 SELECT 
     CAST(ISNULL(pm.Name, '') + ' ' + ISNULL(pm.Surname, '') AS NVARCHAR(MAX)) as FullName,
     pm.SSN,
+    ISNULL(pm.Mobile_Tel1, '') AS Phone,
     um.Code,
     um.Description,
     um.Person_Key as UserKey
