@@ -7,6 +7,7 @@ from fastapi.responses import JSONResponse, HTMLResponse
 from fastapi.templating import Jinja2Templates
 import uvicorn
 import logging
+import logging.handlers
 from datetime import datetime
 from typing import Optional
 import os
@@ -20,12 +21,13 @@ from core.auth import create_token, verify_token, verify_credentials
 from core import doctor_lookup
 
 # Loglama Ayarları
+os.makedirs("logs", exist_ok=True)
 logging.basicConfig(
     level=logging.INFO,
     format="%(asctime)s - %(name)s - %(levelname)s - %(message)s",
     handlers=[
         logging.StreamHandler(),
-        logging.FileHandler("bot.log", encoding="utf-8")
+        logging.handlers.TimedRotatingFileHandler("logs/bot.log", when="midnight", interval=1, backupCount=30, encoding="utf-8")
     ]
 )
 logger = logging.getLogger("WhatsAppBot")

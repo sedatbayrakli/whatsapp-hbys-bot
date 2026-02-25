@@ -219,7 +219,7 @@ class CommandProcessor:
                     
                     if not norm_db_phone or norm_db_phone != norm_sender:
                         sessions.clear_session(sender)
-                        return "❌ *Güvenlik Onayı Başarısız*\nSeçilen hesabın Mernis/İletişim numarası ile işlemin yapıldığı WhatsApp numarası eşleşmiyor. Lütfen sistemdeki telefon bilginizi güncelletiniz."
+                        return "❌ *Güvenlik Onayı Başarısız*\nSeçilen hesabın İletişim numarası ile işlemin yapıldığı WhatsApp numarası eşleşmiyor. Lütfen Bilgi işlem birimi ile iletişime geçip sistemdeki telefon bilginizi güncelletiniz."
                 
                 code = generate_2fa_code()
                 sessions.update_session(sender, SessionState.WAITING_CODE, {"code": code, "user": selected_user})
