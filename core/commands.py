@@ -182,23 +182,28 @@ class CommandProcessor:
                     sessions.clear_session(sender)
                     return "❌ Kayıt bulunamadı. Lütfen bilgilerinizi kontrol edip tekrar `!pass` yazınız."
                 
-                user_info = results[0]
-                sessions.update_session(sender, SessionState.WAITING_CONFIRM, {"user": user_info})
-                return f"👤 *{user_info['FullName']}* - Bilgiler size mi ait?\n\nLütfen *Evet* veya *Hayır* yazınız."
+                sessions.update_session(sender, SessionState.WAITING_ACCOUNT, {"users": results})
+                msg = f"👤 *{results[0]['FullName']}*\n\nHangi hesabı sıfırlamak istiyorsunuz?\n"
+                for idx, user in enumerate(results):
+                    msg += f"{idx + 1}. Hesap Kodu: {user.get('Code', 'Bilinmiyor')}\n"
+                msg += "\nLütfen bir hesap numarası tuşlayınız (örn: 1):"
+                return msg
             except Exception as e:
                 logger.error(f"TC query error: {e}", exc_info=True)
                 return f"❌ Bir hata oluştu. Hata Detayı:\n`{str(e)}`"
 
-        elif state == SessionState.WAITING_CONFIRM:
-            if text.lower() in ["evet", "ok", "tamam", "doğru"]:
+        elif state == SessionState.WAITING_ACCOUNT:
+            users = data.get("users", [])
+            if text.isdigit() and 1 <= int(text) <= len(users):
+                selected_user = users[int(text) - 1]
                 code = generate_2fa_code()
-                sessions.update_session(sender, SessionState.WAITING_CODE, {"code": code})
+                sessions.update_session(sender, SessionState.WAITING_CODE, {"code": code, "user": selected_user})
+                
                 # Kodu WhatsApp ile gönder
                 evolution.send_text(sender + "@s.whatsapp.net", f"🔐 Medware şifre sıfırlama kodunuz: *{code}*")
-                return f"🔐 6 haneli doğrulama kodu telefonunuza WhatsApp ile gönderildi. Lütfen kodu buraya yazınız:"
+                return f"✅ Hesap seçildi: *{selected_user.get('Code', '')}*\n\n🔐 6 haneli doğrulama kodu telefonunuza WhatsApp ile gönderildi. Lütfen kodu buraya yazınız:"
             else:
-                sessions.clear_session(sender)
-                return "İşlem iptal edildi."
+                return "❌ Geçersiz seçim. Lütfen listedeki hesap numaralarından birini tuşlayınız."
 
         elif state == SessionState.WAITING_CODE:
             expected_code = data.get("code")

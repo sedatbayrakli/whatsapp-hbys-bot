@@ -7,7 +7,7 @@ logger = logging.getLogger("SessionManager")
 class SessionState:
     IDLE = "IDLE"
     WAITING_TC = "WAITING_TC"
-    WAITING_CONFIRM = "WAITING_CONFIRM"
+    WAITING_ACCOUNT = "WAITING_ACCOUNT"
     WAITING_CODE = "WAITING_CODE"
     WAITING_NEW_PASS = "WAITING_NEW_PASS"
 
