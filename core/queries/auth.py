@@ -2,8 +2,8 @@
 Şifre sıfırlama ve kimlik doğrulama ile ilgili SQL sorguları.
 """
 
-# TCKN ile kullanıcıyı ve bilgilerini bul
-GET_USER_BY_SSN = """
+# TCKN veya Kullanıcı Adı (Code) ile kullanıcıyı bul
+GET_USER_BY_INPUT = """
 SELECT 
     CAST(ISNULL(pm.Name, '') + ' ' + ISNULL(pm.Surname, '') AS NVARCHAR(MAX)) as FullName,
     pm.SSN,
@@ -12,7 +12,7 @@ SELECT
     um.Person_Key as UserKey
 FROM T_UserMast um WITH (NOLOCK)
 LEFT JOIN T_PersonMast pm WITH (NOLOCK) ON um.Person_Key = pm.Keyfield
-WHERE pm.SSN = '{SSN}' AND pm.Is_Active = 1
+WHERE (pm.SSN = '{INPUT}' OR um.Code = '{INPUT}') AND pm.Is_Active = 1
 """
 
 # Şifre güncelleme

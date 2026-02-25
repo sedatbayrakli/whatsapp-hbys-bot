@@ -163,7 +163,7 @@ class CommandProcessor:
     def _handle_pass_flow(self, sender: str) -> str:
         """Şifre sıfırlama akışını başlatır"""
         sessions.create_session(sender, SessionState.WAITING_TC)
-        return "🏥 *Medware Sistemine Hoş Geldiniz*\n\nLütfen T.C. Kimlik Numaranızı giriniz:"
+        return "🏥 *Medware Sistemine Hoş Geldiniz*\n\nLütfen T.C. Kimlik Numaranızı veya Kullanıcı Kodunuzu giriniz:"
 
     def _handle_session_reply(self, sender: str, session: dict, text: str) -> str:
         """Aktif oturumdaki kullanıcı yanıtlarını işler"""
@@ -171,12 +171,15 @@ class CommandProcessor:
         data = session["data"]
         text = text.strip()
 
+        if state == "EXPIRED":
+            return "❌ 45 saniye içinde işlem yapmadığınız için işleminiz zaman aşımına uğradı ve iptal edildi. Baştan başlamak için lütfen tekrar komut giriniz."
+
         if state == SessionState.WAITING_TC:
-            if not text.isdigit() or len(text) != 11:
-                return "❌ Geçersiz T.C. Kimlik Numarası. Lütfen 11 haneli rakam giriniz:"
+            if len(text) < 3:
+                return "❌ Çok kısa bir giriş yaptınız. Lütfen geçerli bir T.C. Kimlik Numarası veya Kullanıcı Kodu giriniz:"
             
             try:
-                query = GET_USER_BY_SSN.replace('{SSN}', text)
+                query = GET_USER_BY_INPUT.replace('{INPUT}', text)
                 results = db.execute_query(query)
                 if not results:
                     sessions.clear_session(sender)
@@ -184,9 +187,13 @@ class CommandProcessor:
                 
                 sessions.update_session(sender, SessionState.WAITING_ACCOUNT, {"users": results})
                 msg = f"👤 *{results[0]['FullName']}*\n\nHangi hesabı sıfırlamak istiyorsunuz?\n"
+                msg += "0. Seçimi İptal Et\n"
                 for idx, user in enumerate(results):
                     code_val = user.get('Code', 'Bilinmiyor')
                     desc_val = user.get('Description', '')
+                    # Bozuk Medware karakterlerini düzelt ve Title Case yap
+                    desc_val = desc_val.replace('Ý', 'İ').replace('Þ', 'Ş').replace('Ð', 'Ğ').replace('ý', 'i').replace('þ', 'ş').replace('ð', 'ğ').title()
+                    
                     display_text = f"{code_val} ({desc_val})" if desc_val else code_val
                     msg += f"{idx + 1}. Kullanıcı Adı: *{display_text}*\n"
                 msg += "\nLütfen bir hesap numarası tuşlayınız (örn: 1):"
@@ -196,6 +203,10 @@ class CommandProcessor:
                 return f"❌ Bir hata oluştu. Hata Detayı:\n`{str(e)}`"
 
         elif state == SessionState.WAITING_ACCOUNT:
+            if text == "0":
+                sessions.clear_session(sender)
+                return "İşlem iptal edildi."
+                
             users = data.get("users", [])
             if text.isdigit() and 1 <= int(text) <= len(users):
                 selected_user = users[int(text) - 1]

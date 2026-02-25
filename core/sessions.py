@@ -14,18 +14,18 @@ class SessionState:
 class SessionManager:
     """WhatsApp kullanıcı oturumlarını (state) yönetir"""
     
-    def __init__(self, expiry_minutes: int = 5):
+    def __init__(self, expiry_seconds: int = 45):
         self.sessions: Dict[str, Dict[str, Any]] = {}
-        self.expiry_seconds = expiry_minutes * 60
+        self.expiry_seconds = expiry_seconds
 
     def get_session(self, sender: str) -> Optional[Dict[str, Any]]:
-        """Kullanıcının mevcut oturumunu döner, süresi dolmuşsa siler"""
+        """Kullanıcının mevcut oturumunu döner, süresi dolmuşsa EXPIRED döner"""
         if sender in self.sessions:
             session = self.sessions[sender]
             if time.time() - session["last_activity"] > self.expiry_seconds:
                 logger.info(f"Oturum zaman aşımına uğradı: {sender}")
                 del self.sessions[sender]
-                return None
+                return {"state": "EXPIRED"}
             return session
         return None
 
@@ -61,5 +61,5 @@ class SessionManager:
             return self.sessions[sender]["attempts"]
         return 0
 
-# Global session manager instance
-sessions = SessionManager(expiry_minutes=5)
+# Global session manager instance (45 saniye timeout)
+sessions = SessionManager(expiry_seconds=45)
