@@ -7,7 +7,7 @@ GET_USER_BY_SSN = """
 SELECT 
     CAST(ISNULL(pm.Name, '') + ' ' + ISNULL(pm.Surname, '') AS NVARCHAR(MAX)) as FullName,
     pm.SSN,
-    um.Keyfield as UserKey
+    um.Person_Key as UserKey
 FROM T_UserMast um WITH (NOLOCK)
 LEFT JOIN T_PersonMast pm WITH (NOLOCK) ON um.Person_Key = pm.Keyfield
 WHERE pm.SSN = '{SSN}' AND pm.Is_Active = 1
@@ -17,5 +17,5 @@ WHERE pm.SSN = '{SSN}' AND pm.Is_Active = 1
 UPDATE_PASSWORD = """
 UPDATE T_UserMast
 SET Login_Password = '{NEW_PASSWORD}'
-WHERE Keyfield = {USER_KEY}
+WHERE Person_Key = {USER_KEY}
 """
