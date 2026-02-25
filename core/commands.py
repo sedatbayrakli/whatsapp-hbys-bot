@@ -185,7 +185,10 @@ class CommandProcessor:
                 sessions.update_session(sender, SessionState.WAITING_ACCOUNT, {"users": results})
                 msg = f"👤 *{results[0]['FullName']}*\n\nHangi hesabı sıfırlamak istiyorsunuz?\n"
                 for idx, user in enumerate(results):
-                    msg += f"{idx + 1}. Hesap Kodu: {user.get('Code', 'Bilinmiyor')}\n"
+                    code_val = user.get('Code', 'Bilinmiyor')
+                    desc_val = user.get('Description', '')
+                    display_text = f"{code_val} ({desc_val})" if desc_val else code_val
+                    msg += f"{idx + 1}. Kullanıcı Adı: *{display_text}*\n"
                 msg += "\nLütfen bir hesap numarası tuşlayınız (örn: 1):"
                 return msg
             except Exception as e:
