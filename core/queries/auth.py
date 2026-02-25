@@ -7,7 +7,6 @@ GET_USER_BY_SSN = """
 SELECT 
     CAST(ISNULL(pm.Name, '') + ' ' + ISNULL(pm.Surname, '') AS NVARCHAR(MAX)) as FullName,
     pm.SSN,
-    um.Login_Name,
     um.Keyfield as UserKey
 FROM T_UserMast um WITH (NOLOCK)
 LEFT JOIN T_PersonMast pm WITH (NOLOCK) ON um.Person_Key = pm.Keyfield
