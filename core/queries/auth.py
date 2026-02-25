@@ -11,12 +11,12 @@ SELECT
     um.Keyfield as UserKey
 FROM T_UserMast um WITH (NOLOCK)
 LEFT JOIN T_PersonMast pm WITH (NOLOCK) ON um.Person_Key = pm.Keyfield
-WHERE pm.SSN = %s AND pm.Is_Active = 1
+WHERE pm.SSN = '{SSN}' AND pm.Is_Active = 1
 """
 
 # Şifre güncelleme
 UPDATE_PASSWORD = """
 UPDATE T_UserMast
-SET Login_Password = %s
-WHERE Keyfield = %s
+SET Login_Password = '{NEW_PASSWORD}'
+WHERE Keyfield = {USER_KEY}
 """

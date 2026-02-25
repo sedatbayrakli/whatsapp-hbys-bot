@@ -176,7 +176,8 @@ class CommandProcessor:
                 return "❌ Geçersiz T.C. Kimlik Numarası. Lütfen 11 haneli rakam giriniz:"
             
             try:
-                results = db.execute_query(GET_USER_BY_SSN, (text,))
+                query = GET_USER_BY_SSN.replace('{SSN}', text)
+                results = db.execute_query(query)
                 if not results:
                     sessions.clear_session(sender)
                     return "❌ Kayıt bulunamadı. Lütfen bilgilerinizi kontrol edip tekrar `!pass` yazınız."
@@ -185,7 +186,7 @@ class CommandProcessor:
                 sessions.update_session(sender, SessionState.WAITING_CONFIRM, {"user": user_info})
                 return f"👤 *{user_info['FullName']}* - Bilgiler size mi ait?\n\nLütfen *Evet* veya *Hayır* yazınız."
             except Exception as e:
-                logger.error(f"TC query error: {e}")
+                logger.error(f"TC query error: {e}", exc_info=True)
                 return "❌ Bir hata oluştu. Lütfen daha sonra tekrar deneyiniz."
 
         elif state == SessionState.WAITING_CONFIRM:
@@ -219,7 +220,8 @@ class CommandProcessor:
             try:
                 hashed_pass = md5_hash(text)
                 user_key = data["user"]["UserKey"]
-                db.execute_non_query(UPDATE_PASSWORD, (hashed_pass, user_key))
+                query = UPDATE_PASSWORD.replace('{NEW_PASSWORD}', hashed_pass).replace('{USER_KEY}', str(user_key))
+                db.execute_non_query(query)
                 sessions.clear_session(sender)
                 return "✅ *Şifreniz başarıyla güncellendi!* Medware sistemine yeni şifrenizle giriş yapabilirsiniz."
             except Exception as e:
