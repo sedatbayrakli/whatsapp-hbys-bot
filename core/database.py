@@ -51,7 +51,8 @@ class MSSQLDatabase:
     def get_cursor(self, as_dict: bool = True):
         """Veritabanı imleci (cursor) için context manager"""
         if not self._conn:
-            self.connect()
+            if not self.connect():
+                raise ConnectionError("Veritabanı sunucusuna bağlanılamadı.")
         
         cursor = self._conn.cursor(as_dict=as_dict)
         try:
