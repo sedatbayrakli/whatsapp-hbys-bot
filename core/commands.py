@@ -223,13 +223,17 @@ class CommandProcessor:
                     if not norm_db_phone or norm_db_phone != norm_sender:
                         sessions.clear_session(sender)
                         return "❌ *Güvenlik Onayı Başarısız*\nSeçilen hesabın İletişim numarası ile işlemin yapıldığı WhatsApp numarası eşleşmiyor. Lütfen Bilgi işlem birimi ile iletişime geçip sistemdeki telefon bilginizi güncelletiniz."
-                
-                code = generate_2fa_code()
-                sessions.update_session(sender, SessionState.WAITING_CODE, {"code": code, "user": selected_user})
-                
-                # Kodu WhatsApp ile gönder
-                evolution.send_text(sender + "@s.whatsapp.net", f"🔐 Medware şifre sıfırlama kodunuz: *{code}*")
-                return f"✅ Hesap seçildi: *{selected_user.get('Code', '')}*\n\n🔐 6 haneli doğrulama kodu telefonunuza WhatsApp ile gönderildi. Lütfen kodu buraya yazınız:"
+                    
+                    code = generate_2fa_code()
+                    sessions.update_session(sender, SessionState.WAITING_CODE, {"code": code, "user": selected_user})
+                    
+                    # Kodu WhatsApp ile gönder
+                    evolution.send_text(sender + "@s.whatsapp.net", f"🔐 Medware şifre sıfırlama kodunuz: *{code}*")
+                    return f"✅ Hesap seçildi: *{selected_user.get('Code', '')}*\n\n🔐 6 haneli doğrulama kodu telefonunuza WhatsApp ile gönderildi. Lütfen kodu buraya yazınız:"
+                else:
+                    # Admin yetkisi: 2FA Kod atla, doğrudan şifre sorma ekranına geç
+                    sessions.update_session(sender, SessionState.WAITING_NEW_PASS, {"user": selected_user})
+                    return f"✅ Hesap seçildi: *{selected_user.get('Code', '')}*\n\n🛠️ *Admin Yetkisiyle 2FA Doğrulaması Atlandı.*\n\nLütfen *yeni şifrenizi* giriniz:\n• En az 6 karakter\n• En az 1 büyük harf\n• En az 1 rakam"
             else:
                 return "❌ Geçersiz seçim. Lütfen listedeki hesap numaralarından birini tuşlayınız."
 
