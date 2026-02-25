@@ -39,13 +39,15 @@ class SessionManager:
         }
         logger.info(f"Yeni oturum başladı: {sender} - State: {state}")
 
-    def update_session(self, sender: str, state: str = None, data_update: Dict[str, Any] = None):
+    def update_session(self, sender: str, state: str = None, data_update: Dict[str, Any] = None, reset_attempts: bool = True):
         """Oturumun durumunu veya verisini günceller"""
         if sender in self.sessions:
             if state:
                 self.sessions[sender]["state"] = state
             if data_update:
                 self.sessions[sender]["data"].update(data_update)
+            if reset_attempts:
+                self.sessions[sender]["attempts"] = 0
             self.sessions[sender]["last_activity"] = time.time()
 
     def clear_session(self, sender: str):

@@ -182,8 +182,11 @@ class CommandProcessor:
                 query = GET_USER_BY_INPUT.replace('{INPUT}', text)
                 results = db.execute_query(query)
                 if not results:
-                    sessions.clear_session(sender)
-                    return "❌ Kayıt bulunamadı. Lütfen bilgilerinizi kontrol edip tekrar `!pass` yazınız."
+                    attempts = sessions.increment_attempts(sender)
+                    if attempts >= 3:
+                        sessions.clear_session(sender)
+                        return "❌ 3 kez hatalı giriş yaptınız. Güvenlik nedeniyle işleminiz iptal edildi. `!pass` yazarak baştan başlayabilirsiniz."
+                    return f"❌ Kayıt bulunamadı. Lütfen bilgilerinizi kontrol edip tekrar giriniz (Kalan hak: {3-attempts}):"
                 
                 sessions.update_session(sender, SessionState.WAITING_ACCOUNT, {"users": results})
                 msg = f"👤 *{results[0]['FullName']}*\n\nHangi hesabı sıfırlamak istiyorsunuz?\n"
