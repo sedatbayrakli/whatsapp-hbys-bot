@@ -190,7 +190,6 @@ class CommandProcessor:
                 
                 sessions.update_session(sender, SessionState.WAITING_ACCOUNT, {"users": results})
                 msg = f"👤 *{results[0]['FullName']}*\n\nHangi hesabı sıfırlamak istiyorsunuz?\n"
-                msg += "0. Seçimi İptal Et\n"
                 for idx, user in enumerate(results):
                     code_val = user.get('Code', 'Bilinmiyor')
                     desc_val = user.get('Description', '')
@@ -199,7 +198,8 @@ class CommandProcessor:
                     
                     display_text = f"{code_val} ({desc_val})" if desc_val else code_val
                     msg += f"{idx + 1}. Kullanıcı Adı: *{display_text}*\n"
-                msg += "\nLütfen bir hesap numarası tuşlayınız (örn: 1):"
+                msg += "0. Seçimi İptal Et\n"
+                msg += "\nLütfen bir hesap numarası tuşlayınız (örn: 1 veya 0):"
                 return msg
             except Exception as e:
                 logger.error(f"TC query error: {e}", exc_info=True)
