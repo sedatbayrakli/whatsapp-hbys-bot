@@ -187,7 +187,7 @@ class CommandProcessor:
                 return f"👤 *{user_info['FullName']}* - Bilgiler size mi ait?\n\nLütfen *Evet* veya *Hayır* yazınız."
             except Exception as e:
                 logger.error(f"TC query error: {e}", exc_info=True)
-                return "❌ Bir hata oluştu. Lütfen daha sonra tekrar deneyiniz."
+                return f"❌ Bir hata oluştu. Hata Detayı:\n`{str(e)}`"
 
         elif state == SessionState.WAITING_CONFIRM:
             if text.lower() in ["evet", "ok", "tamam", "doğru"]:
