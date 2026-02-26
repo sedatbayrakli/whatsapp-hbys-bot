@@ -2,3 +2,8 @@ logs/
 *.log
 __pycache__/
 .env
+.env.dev
+venv/
+.vscode/
+.idea/
+docker-compose.override.yml

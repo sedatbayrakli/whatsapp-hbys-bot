@@ -454,6 +454,11 @@
             <div class="logo">🤖</div>
             <h1>HBYS Bot Admin</h1>
             <p>Yönetim paneline erişmek için giriş yapın</p>
+            {% if version %}
+            <div
+                style="font-size: 11px; color: var(--text3); margin-top: -10px; margin-bottom: 15px; text-align: center;">
+                v{{ version }}</div>
+            {% endif %}
             <div class="error-msg" id="login-error">Kullanıcı adı veya şifre hatalı</div>
             <div class="field">
                 <label>Kullanıcı Adı</label>

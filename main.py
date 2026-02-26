@@ -220,7 +220,11 @@ async def _handle_connection_update(payload: dict) -> dict:
 @app.get("/admin", response_class=HTMLResponse)
 async def admin_panel(request: Request):
     """Yönetim paneli HTML'ini sunar"""
-    return templates.TemplateResponse("admin.html", {"request": request})
+    version = app.version
+    if os.getenv("APP_ENV", "prod") == "dev":
+        version = f"DEV {version}"
+    return templates.TemplateResponse("admin.html", {"request": request, "version": version})
+
 
 
 @app.post("/admin/login")
