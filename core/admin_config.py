@@ -44,18 +44,17 @@ def _env_defaults() -> dict:
 
 def get_config() -> dict:
     """Yapılandırmayı JSON dosyasından okur, yoksa varsayılanlara (env) başvurur"""
+    defaults = _env_defaults()
     try:
         if os.path.exists(CONFIG_FILE):
             with open(CONFIG_FILE, "r", encoding="utf-8") as f:
                 stored = json.load(f)
                 # Varsayılanlarla birleştir (kayıtlı değerler önceliklidir)
-                defaults = _env_defaults()
                 defaults.update(stored)
-                return defaults
     except Exception as e:
         logger.warning(f"Yapılandırma dosyası okunamadı: {e}")
     
-    return _env_defaults()
+    return defaults
 
 
 def save_config(data: dict) -> bool:
