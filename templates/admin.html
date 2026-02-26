@@ -477,7 +477,15 @@
         <aside class="sidebar">
             <div class="sidebar-logo">
                 <div class="icon">🤖</div>
-                <div><span>HBYS Bot</span><small>Admin Panel</small></div>
+                <div>
+                    <span>HBYS Bot</span><small>Admin Panel</small>
+                    {% if version %}
+                    <small
+                        style="color: {% if 'DEV' in version %}#f59e0b{% else %}var(--text3){% endif %}; font-weight: 600; margin-top: 2px;">
+                        v{{ version }}
+                    </small>
+                    {% endif %}
+                </div>
             </div>
             <nav>
                 <a class="active" onclick="showPage('dashboard')">📊 Dashboard</a>
