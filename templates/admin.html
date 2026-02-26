@@ -497,8 +497,15 @@
                 <a onclick="showPage('admin-account')">👤 Admin Hesabı</a>
             </nav>
             <div class="sidebar-footer">
-                <div style="font-size:12px;color:var(--text3);margin-bottom:12px">
-                    <span class="status-dot"></span>Sistem Çalışıyor
+                <div
+                    style="font-size:12px;color:var(--text3);margin-bottom:12px;display:flex;justify-content:space-between;align-items:center;">
+                    <div><span class="status-dot"></span>Sistem Çalışıyor</div>
+                    {% if version %}
+                    <div
+                        style="color: {% if 'DEV' in version %}#f59e0b{% else %}var(--text3){% endif %}; font-weight: 600;">
+                        v{{ version }}
+                    </div>
+                    {% endif %}
                 </div>
                 <button class="logout-btn" style="color:#f59e0b" onclick="restartBot()">🔄 Botu Yeniden Başlat</button>
                 <button class="logout-btn" onclick="logout()">🚪 Çıkış Yap</button>
