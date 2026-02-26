@@ -225,8 +225,6 @@ async def admin_panel(request: Request):
         version = f"DEV {version}"
     return templates.TemplateResponse("admin.html", {"request": request, "version": version})
 
-
-
 @app.post("/admin/login")
 async def admin_login(request: Request):
     """Admin kimlik doğrulaması yapar ve JWT token döner"""
