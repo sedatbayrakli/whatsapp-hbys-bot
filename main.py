@@ -32,11 +32,17 @@ logging.basicConfig(
 )
 logger = logging.getLogger("WhatsAppBot")
 
+# Ortam bilgisi
+env = os.getenv("APP_ENV", "prod")
+
 # FastAPI uygulamasını oluştur
 app = FastAPI(
     title="WhatsApp MSSQL Botu",
     description="Evolution API üzerinden MSSQL veritabanı sorguları için WhatsApp botu",
-    version="1.0.0"
+    version=os.getenv("APP_VERSION", "1.0.1"),
+    docs_url="/docs" if env == "dev" else None,
+    redoc_url="/redoc" if env == "dev" else None,
+    openapi_url="/openapi.json" if env == "dev" else None
 )
 
 # Şablonlar (Templates)
